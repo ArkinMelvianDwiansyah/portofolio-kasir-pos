@@ -15,6 +15,7 @@ class Category extends Model
         'parent_id',
         'name',
         'slug',
+        'icon',
     ];
 
     public function parent(): BelongsTo

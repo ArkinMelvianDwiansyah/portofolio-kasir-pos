@@ -9,17 +9,20 @@
     modalMode: '{{ old('_method') == 'PUT' ? 'edit' : 'add' }}',
     editId: '{{ old('id') ?? '' }}',
     formName: '{{ addslashes(old('name', '')) }}',
+    formIcon: '{{ addslashes(old('icon', '')) }}',
     isSubmitting: false,
     openAddModal() {
         this.modalMode = 'add';
         this.editId = null;
         this.formName = '';
+        this.formIcon = '';
         this.isModalOpen = true;
     },
     openEditModal(category) {
         this.modalMode = 'edit';
         this.editId = category.id;
         this.formName = category.name;
+        this.formIcon = category.icon || '';
         this.isModalOpen = true;
         this.isSubmitting = false;
     }
@@ -69,7 +72,17 @@
                     @forelse($categories as $category)
                     <tr class="hover:bg-slate-50/70 transition-colors">
                         <td class="px-6 py-4 font-bold text-slate-800">
-                            {{ $category->name }}
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-lg flex items-center justify-center border shrink-0 {{ $category->icon ? 'bg-emerald-50 border-emerald-200 text-emerald-600' : 'bg-slate-100 border-slate-200 text-slate-400' }}">
+                                    <x-category-icon :icon="$category->icon" class="w-4 h-4" />
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-800">{{ $category->name }}</p>
+                                    @if($category->icon && isset($categoryIcons[$category->icon]))
+                                        <p class="text-[11px] font-normal text-slate-400">{{ $categoryIcons[$category->icon]['label'] }}</p>
+                                    @endif
+                                </div>
+                            </div>
                         </td>
                         <td class="px-6 py-4 text-center">
                             <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-slate-700 bg-slate-100 rounded-full">
@@ -93,7 +106,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="px-6 py-8 text-center text-slate-500">
+                        <td colspan="3" class="px-6 py-8 text-center text-slate-500">
                             Belum ada kategori.
                         </td>
                     </tr>
@@ -121,7 +134,7 @@
          x-transition:leave-end="opacity-0"
          style="display: none;">
         
-        <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden" @click.away="isModalOpen = false"
+        <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-xl overflow-hidden mx-4" @click.away="isModalOpen = false"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
              x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
@@ -129,7 +142,7 @@
              x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
              x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95">
             
-            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0">
                 <h3 class="text-lg font-bold text-slate-800" x-text="modalMode == 'add' ? 'Tambah Kategori' : 'Edit Kategori'"></h3>
                 <button @click="isModalOpen = false" class="text-slate-400 hover:text-slate-600 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -137,16 +150,39 @@
             </div>
 
             <!-- Formulir dinamis berdasarkan mode -->
-            <form :action="modalMode == 'add' ? '{{ route('categories.store') }}' : '{{ url('categories') }}/' + editId" method="POST" class="px-6 py-4" @submit="isSubmitting = true">
+            <form :action="modalMode == 'add' ? '{{ route('categories.store') }}' : '{{ url('categories') }}/' + editId" method="POST" class="px-6 py-4 overflow-y-auto" @submit="isSubmitting = true">
                 @csrf
                 <!-- Mengubah x-if menjadi disabled binding untuk memastikan nilai tidak hilang saat submit form -->
                 <input type="hidden" name="_method" value="PUT" x-bind:disabled="modalMode == 'add'">
                 <input type="hidden" name="id" x-bind:value="editId">
+                <input type="hidden" name="icon" x-bind:value="formIcon">
                 
                 <div class="space-y-4">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">Nama Kategori <span class="text-red-500">*</span></label>
                         <input type="text" name="name" x-model="formName" required class="block w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-sm font-medium text-slate-700">Ikon Kategori <span class="text-xs font-normal text-slate-400">(Opsional)</span></label>
+                            <button type="button" x-show="formIcon !== ''" @click="formIcon = ''" style="display: none;" class="text-xs text-slate-500 hover:text-red-600 transition-colors">
+                                Reset ke Default
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-4 sm:grid-cols-5 gap-2">
+                            @foreach($categoryIcons as $iconKey => $iconMeta)
+                            <button type="button"
+                                    @click="formIcon = formIcon === '{{ $iconKey }}' ? '' : '{{ $iconKey }}'"
+                                    :class="formIcon === '{{ $iconKey }}' ? 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-2 ring-emerald-500/20' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'"
+                                    class="flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl border transition-all text-center"
+                                    title="{{ $iconMeta['label'] }}"
+                                    aria-label="{{ $iconMeta['label'] }}">
+                                <x-category-icon :icon="$iconKey" class="w-5 h-5 shrink-0" />
+                                <span class="text-[10px] leading-tight line-clamp-1 w-full">{{ $iconMeta['label'] }}</span>
+                            </button>
+                            @endforeach
+                        </div>
                     </div>
                 </div>
 

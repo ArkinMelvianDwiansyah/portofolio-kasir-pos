@@ -38,6 +38,26 @@ class Product extends Model
         'alt_sell_price' => 'decimal:0',
     ];
 
+    protected $appends = [
+        'photo_url',
+    ];
+
+    /**
+     * Resolve public URL for the stored product photo.
+     */
+    public function getPhotoUrlAttribute(): ?string
+    {
+        if (! $this->photo) {
+            return null;
+        }
+
+        if (str_starts_with($this->photo, 'http://') || str_starts_with($this->photo, 'https://')) {
+            return $this->photo;
+        }
+
+        return asset('storage/' . ltrim($this->photo, '/'));
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);

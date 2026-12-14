@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Support\CategoryIcon;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
@@ -18,16 +20,15 @@ class CategoryController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        return view('categories.index', compact('categories'));
+        $categoryIcons = CategoryIcon::all();
+
+        return view('categories.index', compact('categories', 'categoryIcons'));
     }
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:100|unique:categories',
-        ]);
-
-        $validated['slug'] = \Illuminate\Support\Str::slug($validated['name']);
+        $validated = $this->validateCategory($request);
+        $validated['slug'] = Str::slug($validated['name']);
 
         $category = Category::create($validated);
 
@@ -44,11 +45,8 @@ class CategoryController extends Controller
 
     public function update(Request $request, Category $category)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:100|unique:categories,name,' . $category->id,
-        ]);
-
-        $validated['slug'] = \Illuminate\Support\Str::slug($validated['name']);
+        $validated = $this->validateCategory($request, $category);
+        $validated['slug'] = Str::slug($validated['name']);
 
         $category->update($validated);
         return back()->with('success', 'Kategori berhasil diperbarui.');
@@ -62,5 +60,22 @@ class CategoryController extends Controller
 
         $category->delete();
         return back()->with('success', 'Kategori berhasil dihapus.');
+    }
+
+    /**
+     * Validate category payload consistently for store and update.
+     */
+    private function validateCategory(Request $request, ?Category $category = null): array
+    {
+        $uniqueRule = 'required|string|max:100|unique:categories,name' . ($category ? ',' . $category->id : '');
+
+        $validated = $request->validate([
+            'name' => $uniqueRule,
+            'icon' => ['nullable', 'string', 'max:50', Rule::in(CategoryIcon::keys())],
+        ]);
+
+        $validated['icon'] = ! empty($validated['icon']) ? $validated['icon'] : null;
+
+        return $validated;
     }
 }

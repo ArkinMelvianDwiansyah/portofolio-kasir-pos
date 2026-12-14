@@ -75,7 +75,7 @@ class PosController extends Controller
     {
         return Product::select([
                 'id', 'category_id', 'unit_id', 'alt_unit_id', 'sku', 'barcode',
-                'name', 'sell_price', 'min_stock', 'is_multi_unit', 'conversion_rate', 'alt_sell_price',
+                'name', 'photo', 'sell_price', 'min_stock', 'is_multi_unit', 'conversion_rate', 'alt_sell_price',
             ])
             ->with([
                 'productStocks' => fn ($query) => $query->select(['id', 'product_id', 'store_id', 'qty'])->where('store_id', $storeId),
@@ -92,6 +92,7 @@ class PosController extends Controller
             'name' => $product->name,
             'sku' => $product->sku ?? '',
             'barcode' => $product->barcode ?? '',
+            'photo_url' => $product->photo_url,
             'price' => $product->sell_price ?? 0,
             'category_id' => (string) $product->category_id,
             'stock' => (float) $product->productStocks->sum('qty'),

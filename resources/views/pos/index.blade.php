@@ -33,14 +33,16 @@
             <div class="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
                 <button @click="selectedCategory = 'all'" 
                         :class="selectedCategory === 'all' ? 'bg-emerald-500 text-white always-white border-emerald-500' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'"
-                        class="px-4 py-1.5 rounded-full border text-sm font-medium whitespace-nowrap transition-colors">
-                    Semua
+                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border text-sm font-medium whitespace-nowrap transition-colors shrink-0">
+                    <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                    <span>Semua</span>
                 </button>
                 @foreach($categories as $category)
                 <button @click="selectedCategory = '{{ $category->id }}'" 
                         :class="selectedCategory === '{{ $category->id }}' ? 'bg-emerald-500 text-white always-white border-emerald-500' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'"
-                        class="px-4 py-1.5 rounded-full border text-sm font-medium whitespace-nowrap transition-colors">
-                    {{ $category->name }}
+                        class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border text-sm font-medium whitespace-nowrap transition-colors shrink-0">
+                    <x-category-icon :icon="$category->icon" class="w-4 h-4 shrink-0" />
+                    <span>{{ $category->name }}</span>
                 </button>
                 @endforeach
             </div>
@@ -62,10 +64,17 @@
                         <div class="h-32 w-full bg-slate-700 relative overflow-hidden transition-all" 
                              :class="product.stock > 0 ? 'cursor-pointer' : 'cursor-not-allowed grayscale opacity-50'"
                              @click="product.stock > 0 && !product.is_multi_unit ? addToCart(product, 'base') : null">
-                            <div class="absolute inset-0 flex items-center justify-center text-slate-500 font-medium transition-transform duration-500"
-                                 :class="product.stock > 0 ? 'group-hover:scale-110' : ''">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                            </div>
+                            <template x-if="product.photo_url">
+                                <img :src="product.photo_url" :alt="product.name" loading="lazy" width="240" height="128"
+                                     class="w-full h-full object-cover transition-transform duration-500"
+                                     :class="product.stock > 0 ? 'group-hover:scale-110' : ''">
+                            </template>
+                            <template x-if="!product.photo_url">
+                                <div class="absolute inset-0 flex items-center justify-center text-slate-500 font-medium transition-transform duration-500"
+                                     :class="product.stock > 0 ? 'group-hover:scale-110' : ''">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                </div>
+                            </template>
                         </div>
                         
                         <!-- Info Produk -->

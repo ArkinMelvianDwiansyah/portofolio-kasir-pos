@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Services\ProductImportService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -46,29 +47,14 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'sku' => 'required|string|max:50|unique:products,sku',
-            'buy_price' => 'nullable|numeric|min:0',
-            'sell_price' => 'required|numeric|min:0',
-            'min_stock' => 'nullable|integer|min:0',
-            'category_id' => 'required|exists:categories,id',
-            'unit_id' => 'required|exists:units,id',
-            
-            // Multi-unit fields
-            'is_multi_unit' => 'nullable|boolean',
-            'alt_unit_id' => 'required_if:is_multi_unit,1|nullable|exists:units,id',
-            'conversion_rate' => 'required_if:is_multi_unit,1|nullable|numeric|min:0.01',
-            'alt_buy_price' => 'nullable|numeric|min:0',
-            'alt_sell_price' => 'required_if:is_multi_unit,1|nullable|numeric|min:0',
-        ]);
-        
-        $validated['is_multi_unit'] = $request->has('is_multi_unit');
-        $validated['buy_price'] = $validated['buy_price'] ?? 0;
-        $validated['min_stock'] = $validated['min_stock'] ?? 0;
+        $validated = $this->validateProduct($request);
+
+        if ($request->hasFile('photo')) {
+            $validated['photo'] = $request->file('photo')->store('products', 'public');
+        }
 
         $product = Product::create($validated);
-        
+
         // Buat data stok awal (0) di gudang default
         $storeId = $request->user()->store_id ?? (\App\Models\Store::first()->id ?? 1);
         \App\Models\ProductStock::create([
@@ -90,30 +76,21 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'sku' => 'required|string|max:50|unique:products,sku,' . $product->id,
-            'buy_price' => 'nullable|numeric|min:0',
-            'sell_price' => 'required|numeric|min:0',
-            'min_stock' => 'nullable|integer|min:0',
-            'category_id' => 'required|exists:categories,id',
-            'unit_id' => 'required|exists:units,id',
-            
-            // Multi-unit fields
-            'is_multi_unit' => 'nullable|boolean',
-            'alt_unit_id' => 'required_if:is_multi_unit,1|nullable|exists:units,id',
-            'conversion_rate' => 'required_if:is_multi_unit,1|nullable|numeric|min:0.01',
-            'alt_buy_price' => 'nullable|numeric|min:0',
-            'alt_sell_price' => 'required_if:is_multi_unit,1|nullable|numeric|min:0',
-        ]);
-        
-        $validated['is_multi_unit'] = $request->has('is_multi_unit');
-        $validated['buy_price'] = $validated['buy_price'] ?? 0;
-        $validated['min_stock'] = $validated['min_stock'] ?? 0;
+        $validated = $this->validateProduct($request, $product);
 
-        $oldSnapshot = $product->only(['name', 'sku', 'buy_price', 'sell_price', 'min_stock', 'is_multi_unit', 'alt_sell_price']);
+        if ($request->hasFile('photo')) {
+            $this->deletePhotoFile($product->photo);
+            $validated['photo'] = $request->file('photo')->store('products', 'public');
+        } elseif ($request->boolean('remove_photo')) {
+            $this->deletePhotoFile($product->photo);
+            $validated['photo'] = null;
+        } else {
+            unset($validated['photo']);
+        }
+
+        $oldSnapshot = $product->only(['name', 'sku', 'buy_price', 'sell_price', 'min_stock', 'is_multi_unit', 'alt_sell_price', 'photo']);
         $product->update($validated);
-        $newSnapshot = $product->only(['name', 'sku', 'buy_price', 'sell_price', 'min_stock', 'is_multi_unit', 'alt_sell_price']);
+        $newSnapshot = $product->only(['name', 'sku', 'buy_price', 'sell_price', 'min_stock', 'is_multi_unit', 'alt_sell_price', 'photo']);
 
         \App\Services\ActivityLogger::log(
             'product.update',
@@ -135,11 +112,60 @@ class ProductController extends Controller
         if (\App\Models\TransactionItem::where('product_id', $product->id)->exists()) {
             return back()->with('error', 'Produk tidak bisa dihapus karena terdapat di dalam riwayat transaksi.');
         }
-        
+
         $snapshot = $product->only(['name', 'sku', 'sell_price']);
+        $this->deletePhotoFile($product->photo);
+        if ($product->photo !== null) {
+            $product->photo = null;
+            $product->saveQuietly();
+        }
         $product->delete();
         \App\Services\ActivityLogger::log('product.delete', "Menghapus produk {$snapshot['name']} (SKU: {$snapshot['sku']})", $product, $snapshot, null);
         return redirect()->route('products.index')->with('success', 'Produk berhasil dihapus.');
+    }
+
+    /**
+     * Validate product form payload consistently for store and update.
+     */
+    private function validateProduct(Request $request, ?Product $product = null): array
+    {
+        $skuRule = 'required|string|max:50|unique:products,sku' . ($product ? ',' . $product->id : '');
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'sku' => $skuRule,
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'remove_photo' => 'nullable|boolean',
+            'buy_price' => 'nullable|numeric|min:0',
+            'sell_price' => 'required|numeric|min:0',
+            'min_stock' => 'nullable|integer|min:0',
+            'category_id' => 'required|exists:categories,id',
+            'unit_id' => 'required|exists:units,id',
+
+            // Multi-unit fields
+            'is_multi_unit' => 'nullable|boolean',
+            'alt_unit_id' => 'required_if:is_multi_unit,1|nullable|exists:units,id',
+            'conversion_rate' => 'required_if:is_multi_unit,1|nullable|numeric|min:0.01',
+            'alt_buy_price' => 'nullable|numeric|min:0',
+            'alt_sell_price' => 'required_if:is_multi_unit,1|nullable|numeric|min:0',
+        ]);
+
+        unset($validated['remove_photo']);
+        $validated['is_multi_unit'] = $request->has('is_multi_unit');
+        $validated['buy_price'] = $validated['buy_price'] ?? 0;
+        $validated['min_stock'] = $validated['min_stock'] ?? 0;
+
+        return $validated;
+    }
+
+    /**
+     * Delete a stored product photo from the public disk when present.
+     */
+    private function deletePhotoFile(?string $path): void
+    {
+        if ($path && Storage::disk('public')->exists($path)) {
+            Storage::disk('public')->delete($path);
+        }
     }
 
     public function import(Request $request)

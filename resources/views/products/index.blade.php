@@ -23,6 +23,9 @@
     formAltBuyPriceFormatted: '{{ old('alt_buy_price') ? number_format(old('alt_buy_price'), 0, '', '') : '' }}',
     formAltSellPrice: '{{ addslashes(old('alt_sell_price', '')) }}',
     formAltSellPriceFormatted: '{{ old('alt_sell_price') ? number_format(old('alt_sell_price'), 0, '', '') : '' }}',
+    formPhotoPreview: '',
+    formRemovePhoto: false,
+    photoBlobUrl: null,
     isSubmitting: false,
     openAddModal() {
         this.modalMode = 'add';
@@ -42,6 +45,7 @@
         this.formAltBuyPriceFormatted = '';
         this.formAltSellPrice = '';
         this.formAltSellPriceFormatted = '';
+        this.clearPhotoState(false);
         this.isModalOpen = true;
         this.isSubmitting = false;
     },
@@ -63,8 +67,31 @@
         this.formAltBuyPriceFormatted = product.alt_buy_price ? new Intl.NumberFormat('id-ID').format(product.alt_buy_price) : '';
         this.formAltSellPrice = product.alt_sell_price || '';
         this.formAltSellPriceFormatted = product.alt_sell_price ? new Intl.NumberFormat('id-ID').format(product.alt_sell_price) : '';
+        this.clearPhotoState(false);
+        this.formPhotoPreview = product.photo_url || '';
         this.isModalOpen = true;
         this.isSubmitting = false;
+    },
+    handlePhotoChange(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        if (this.photoBlobUrl) {
+            URL.revokeObjectURL(this.photoBlobUrl);
+        }
+        this.photoBlobUrl = URL.createObjectURL(file);
+        this.formPhotoPreview = this.photoBlobUrl;
+        this.formRemovePhoto = false;
+    },
+    clearPhotoState(markRemoved = true) {
+        if (this.photoBlobUrl) {
+            URL.revokeObjectURL(this.photoBlobUrl);
+            this.photoBlobUrl = null;
+        }
+        this.formPhotoPreview = '';
+        this.formRemovePhoto = markRemoved;
+        if (this.$refs.photoInput) {
+            this.$refs.photoInput.value = '';
+        }
     },
     formatRupiahInput(val) {
         val = val.toString().replace(/\D/g, '');
@@ -162,9 +189,13 @@
                     <tr class="hover:bg-slate-50/70 transition-colors">
                         <td class="px-6 py-4">
                             <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center border border-slate-200 shrink-0 text-slate-400">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                                </div>
+                                @if($product->photo_url)
+                                    <img src="{{ $product->photo_url }}" alt="{{ $product->name }}" loading="lazy" width="40" height="40" class="w-10 h-10 rounded-lg object-cover border border-slate-200 shrink-0 bg-white">
+                                @else
+                                    <div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center border border-slate-200 shrink-0 text-slate-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                                    </div>
+                                @endif
                                 <div>
                                     <p class="font-bold text-slate-800">{{ $product->name }}</p>
                                     <p class="text-xs text-slate-500 mt-0.5">SKU: {{ $product->sku }}</p>
@@ -172,7 +203,10 @@
                             </div>
                         </td>
                         <td class="px-6 py-4">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+                                @if($product->category)
+                                    <x-category-icon :icon="$product->category->icon" class="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                                @endif
                                 {{ $product->category->name ?? 'Tanpa Kategori' }}
                             </span>
                         </td>
@@ -257,7 +291,7 @@
          x-transition:leave-end="opacity-0"
          style="display: none;">
         
-        <div class="bg-white rounded-2xl w-full max-w-lg shadow-xl overflow-hidden" @click.away="isModalOpen = false"
+        <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-xl overflow-hidden mx-4" @click.away="isModalOpen = false"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
              x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
@@ -265,19 +299,48 @@
              x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
              x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95">
             
-            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0">
                 <h3 class="text-lg font-bold text-slate-800" x-text="modalMode == 'add' ? 'Tambah Produk Baru' : 'Edit Produk'"></h3>
                 <button @click="isModalOpen = false" class="text-slate-400 hover:text-slate-600 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                 </button>
             </div>
 
-            <form :action="modalMode == 'add' ? '{{ route('products.store') }}' : '{{ url('products') }}/' + editId" method="POST" class="px-6 py-4" @submit="isSubmitting = true">
+            <form :action="modalMode == 'add' ? '{{ route('products.store') }}' : '{{ url('products') }}/' + editId" method="POST" enctype="multipart/form-data" class="px-6 py-4 overflow-y-auto" @submit="isSubmitting = true">
                 @csrf
                 <!-- Mengubah x-if menjadi disabled binding -->
                 <input type="hidden" name="_method" value="PUT" x-bind:disabled="modalMode == 'add'">
                 <input type="hidden" name="id" x-bind:value="editId">
+                <input type="hidden" name="remove_photo" :value="formRemovePhoto ? '1' : '0'">
                 <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1.5">Foto Produk <span class="text-xs font-normal text-slate-400">(Opsional)</span></label>
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-xl border-2 bg-slate-50 flex items-center justify-center overflow-hidden shrink-0"
+                                 :class="formPhotoPreview ? 'border-emerald-200 border-solid' : 'border-dashed border-slate-200'">
+                                <template x-if="formPhotoPreview">
+                                    <img :src="formPhotoPreview" alt="Preview foto produk" class="w-full h-full object-cover">
+                                </template>
+                                <template x-if="!formPhotoPreview">
+                                    <svg class="w-6 h-6 text-slate-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" /></svg>
+                                </template>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <label class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-medium rounded-lg cursor-pointer transition-colors">
+                                        <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" /></svg>
+                                        <span x-text="formPhotoPreview ? 'Ganti Foto' : 'Pilih Foto'"></span>
+                                        <input type="file" name="photo" x-ref="photoInput" accept="image/jpeg,image/png,image/jpg,image/webp" @change="handlePhotoChange($event)" class="hidden">
+                                    </label>
+                                    <button type="button" x-show="formPhotoPreview" @click="clearPhotoState(true)" style="display: none;" class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 border border-red-200 rounded-lg transition-colors">
+                                        Hapus Foto
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-slate-400 mt-1.5">Format JPG, PNG, atau WEBP (maks. 2 MB).</p>
+                            </div>
+                        </div>
+                    </div>
+
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">Nama Produk</label>
                         <input type="text" name="name" x-model="formName" required class="block w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">

@@ -12,19 +12,19 @@ class ImportDataSeeder extends Seeder
     public function run(): void
     {
         $categories = [
-            'Vitamin Hewan',
-            'Pakan Ayam',
-            'Pakan Ikan',
-            'Obat Hewan',
-            'Pupuk',
-            'Pakan Burung',
-            'Alat Ternak',
+            ['name' => 'Vitamin Hewan', 'icon' => 'pill'],
+            ['name' => 'Pakan Ayam', 'icon' => 'package'],
+            ['name' => 'Pakan Ikan', 'icon' => 'fish'],
+            ['name' => 'Obat Hewan', 'icon' => 'pill'],
+            ['name' => 'Pupuk', 'icon' => 'sprout'],
+            ['name' => 'Pakan Burung', 'icon' => 'paw'],
+            ['name' => 'Alat Ternak', 'icon' => 'wrench'],
         ];
 
         foreach ($categories as $cat) {
             Category::firstOrCreate(
-                ['slug' => Str::slug($cat)],
-                ['name' => $cat]
+                ['slug' => Str::slug($cat['name'])],
+                ['name' => $cat['name'], 'icon' => $cat['icon']]
             );
         }
 
