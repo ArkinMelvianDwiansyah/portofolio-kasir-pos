@@ -8,6 +8,21 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
+// Pengalih Tema Portfolio (tersedia di halaman login maupun terautentikasi)
+Route::post('/theme', function (\Illuminate\Http\Request $request) {
+    $validated = $request->validate([
+        'theme' => ['required', 'string', \Illuminate\Validation\Rule::in(\App\Support\ThemeManager::keys())],
+    ]);
+
+    $request->session()->put(\App\Support\ThemeManager::SESSION_KEY, $validated['theme']);
+
+    if ($request->expectsJson()) {
+        return response()->json(['success' => true, 'theme' => $validated['theme']]);
+    }
+
+    return back();
+})->name('theme.switch');
+
 // Autentikasi
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');

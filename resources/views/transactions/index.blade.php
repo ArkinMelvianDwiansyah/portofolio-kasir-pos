@@ -93,7 +93,19 @@
                     @forelse($transactions as $trx)
                     <tr class="hover:bg-slate-50/70 transition-colors">
                         <td class="px-6 py-4 font-medium text-slate-800">
-                            {{ $trx->receipt_number }}
+                            <div>{{ $trx->receipt_number }}</div>
+                            @if($trx->order_type_label || $trx->guest_name)
+                                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                    @if($trx->order_type_label)
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                                            {{ $trx->order_type_label }}@if($trx->table_number) · Meja {{ $trx->table_number }}@endif
+                                        </span>
+                                    @endif
+                                    @if($trx->guest_name)
+                                        <span class="text-[11px] text-slate-500">Tamu: {{ $trx->guest_name }}</span>
+                                    @endif
+                                </div>
+                            @endif
                         </td>
                         <td class="px-6 py-4">
                             {{ $trx->created_at->format('d M Y - H:i') }}

@@ -55,7 +55,12 @@ class Product extends Model
             return $this->photo;
         }
 
-        return asset('storage/' . ltrim($this->photo, '/'));
+        $normalized = ltrim($this->photo, '/');
+        if (str_starts_with($normalized, 'images/')) {
+            return asset($normalized);
+        }
+
+        return asset('storage/' . $normalized);
     }
 
     public function category(): BelongsTo

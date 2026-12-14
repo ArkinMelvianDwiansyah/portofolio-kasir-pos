@@ -217,6 +217,16 @@ class ProductPhotoAndCategoryIconTest extends TestCase
         $category = Category::where('slug', 'snack-roti')->firstOrFail();
         $this->assertSame('cookie', $category->icon);
 
+        Product::create([
+            'category_id' => $category->id,
+            'unit_id' => $this->unit->id,
+            'sku' => 'SNK-001',
+            'name' => 'Croissant Keju',
+            'buy_price' => 10000,
+            'sell_price' => 20000,
+            'min_stock' => 2,
+        ]);
+
         // Rendered in categories list and POS filter bar
         $this->actingAs($this->admin)
             ->get(route('categories.index'))

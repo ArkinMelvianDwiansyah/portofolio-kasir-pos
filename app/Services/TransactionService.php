@@ -32,10 +32,19 @@ class TransactionService
             $subtotal = 0;
 
             // 3. Create Transaction Record
+            $orderType = $data['order_type'] ?? null;
+            $tableNumber = $orderType === 'takeaway'
+                ? null
+                : (trim((string) ($data['table_number'] ?? '')) ?: null);
+            $guestName = trim((string) ($data['guest_name'] ?? '')) ?: null;
+
             $transaction = Transaction::create([
                 'shift_id' => $data['shift_id'],
                 'user_id' => $data['user_id'],
                 'customer_id' => $data['customer_id'] ?? null,
+                'order_type' => $orderType,
+                'table_number' => $tableNumber,
+                'guest_name' => $guestName,
                 'receipt_number' => $this->generateReceiptNumber($storeId),
                 'idempotency_key' => $idempotencyKey,
                 'payment_method' => $paymentMethod,
@@ -97,6 +106,8 @@ class TransactionService
                 $itemSubtotal = round($sellPrice * $inputQty);
                 $subtotal += $itemSubtotal;
 
+                $notes = trim((string) ($item['notes'] ?? '')) ?: null;
+
                 // Create Transaction Item (harga dikunci dari master produk di server)
                 $transactionItem = TransactionItem::create([
                     'transaction_id' => $transaction->id,
@@ -107,6 +118,7 @@ class TransactionService
                     'buy_price_snapshot' => $buyPrice,
                     'sell_price_snapshot' => $sellPrice,
                     'subtotal' => $itemSubtotal,
+                    'notes' => $notes,
                 ]);
 
                 // Create Stock Movement (Ledger/Buku Besar)

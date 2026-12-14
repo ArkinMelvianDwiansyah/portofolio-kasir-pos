@@ -237,6 +237,9 @@
         @include('transactions.partials.receipt_header')
         @foreach($transaction->items as $item)
             <div class="item-name">{{ $item->product->name ?? 'Produk Terhapus' }}</div>
+            @if($item->notes)
+            <div style="font-size: 7pt; color: #333; padding-left: 6px; font-style: italic;">Catatan: {{ $item->notes }}</div>
+            @endif
             <div class="item-detail">
               <span class="qty-price">{{ $item->formatted_qty }} x Rp{{ number_format($item->sell_price_snapshot, 0, ',', '.') }}</span>
               <span class="line-total">Rp{{ number_format($item->subtotal, 0, ',', '.') }}</span>
@@ -253,6 +256,9 @@
         @include('transactions.partials.receipt_header')
         @foreach($transaction->items as $item)
             <div class="item-name">{{ $item->product->name ?? 'Produk Terhapus' }}</div>
+            @if($item->notes)
+            <div style="font-size: 7pt; color: #333; padding-left: 6px; font-style: italic;">Catatan: {{ $item->notes }}</div>
+            @endif
             <div class="item-detail">
               <span class="qty-price">{{ $item->formatted_qty }} x Rp{{ number_format($item->sell_price_snapshot, 0, ',', '.') }}</span>
               <span class="line-total">Rp{{ number_format($item->subtotal, 0, ',', '.') }}</span>
@@ -281,7 +287,12 @@
             @foreach($transaction->items as $index => $item)
             <tr>
               <td class="col-no">{{ $index + 1 }}</td>
-              <td class="col-name">{{ $item->product->name ?? 'Produk Terhapus' }}</td>
+              <td class="col-name">
+                {{ $item->product->name ?? 'Produk Terhapus' }}
+                @if($item->notes)
+                  <div style="font-size: 6.5pt; color: #333; font-style: italic;">Catatan: {{ $item->notes }}</div>
+                @endif
+              </td>
               <td class="col-num">{{ $item->formatted_qty }}</td>
               <td class="col-num">{{ number_format($item->sell_price_snapshot, 0, ',', '.') }}</td>
               <td class="col-num">{{ number_format($item->subtotal, 0, ',', '.') }}</td>

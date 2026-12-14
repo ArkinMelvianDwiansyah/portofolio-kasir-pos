@@ -177,6 +177,9 @@
             </div>
             
             <div class="flex items-center gap-2 lg:gap-4">
+                <div class="hidden sm:block">
+                    <x-theme-switcher variant="light" />
+                </div>
                 <!-- Tombol POS -->
                 <a href="{{ route('pos.index') }}" class="px-3 lg:px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg text-sm font-medium transition-colors shadow-sm shadow-emerald-500/20 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
@@ -188,86 +191,16 @@
 
         <!-- Page Content -->
         <main class="flex-1 overflow-y-auto p-4 lg:p-6 bg-slate-50 transition-opacity duration-500" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 50)" :class="loaded ? 'opacity-100' : 'opacity-0'">
+            <div class="sm:hidden mb-4 flex justify-end">
+                <x-theme-switcher variant="light" />
+            </div>
             @yield('content')
         </main>
         
     </div>
 
-    <!-- Script Realtime AJAX Table -->
+    <!-- Script Global Notifications & Confirmations (tableAjax registered via Vite app.js) -->
     <script>
-        document.addEventListener('alpine:init', () => {
-            Alpine.data('tableAjax', (initialSearch = '', initialStatus = '') => ({
-                searchQuery: initialSearch,
-                statusFilter: initialStatus,
-                perPage: new URLSearchParams(window.location.search).get('per_page') || '10',
-                isTableLoading: false,
-                init() {
-                    this.$watch('searchQuery', (value, oldValue) => {
-                        if (value === oldValue) return;
-                        this.updateUrlAndFetch();
-                    });
-                    this.$watch('statusFilter', (value, oldValue) => {
-                        if (value === oldValue) return;
-                        this.updateUrlAndFetch();
-                    });
-                    this.$watch('perPage', (value, oldValue) => {
-                        if (value === oldValue) return;
-                        this.updateUrlAndFetch();
-                    });
-                },
-                updateUrlAndFetch() {
-                    let url = new URL(window.location.href);
-                    if (this.searchQuery) {
-                        url.searchParams.set('search', this.searchQuery);
-                    } else {
-                        url.searchParams.delete('search');
-                    }
-                    if (this.statusFilter) {
-                        url.searchParams.set('status', this.statusFilter);
-                    } else {
-                        url.searchParams.delete('status');
-                    }
-                    if (this.perPage && this.perPage !== '10') {
-                        url.searchParams.set('per_page', this.perPage);
-                    } else if (this.perPage === '10') {
-                        url.searchParams.delete('per_page');
-                    }
-                    url.searchParams.delete('page'); // Reset pagination
-                    this.fetchData(url.toString());
-                    window.history.pushState({}, '', url);
-                },
-                fetchData(url) {
-                    this.isTableLoading = true;
-                    fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-                        .then(res => res.text())
-                        .then(html => {
-                            const doc = new DOMParser().parseFromString(html, 'text/html');
-                            const newContent = doc.querySelector('#table-container');
-                            const currentContainer = document.getElementById('table-container');
-                            if (newContent && currentContainer) {
-                                currentContainer.innerHTML = newContent.innerHTML;
-                                // Re-initialize Alpine in the new DOM to ensure edit buttons work
-                                if (window.Alpine) {
-                                    window.Alpine.initTree(currentContainer);
-                                }
-                            }
-                            this.isTableLoading = false;
-                        })
-                        .catch(() => {
-                            this.isTableLoading = false;
-                        });
-                },
-                handlePaginationClick(event) {
-                    const link = event.target.closest('nav[role=navigation] a');
-                    if (link) {
-                        event.preventDefault();
-                        this.fetchData(link.href);
-                        window.history.pushState({}, '', link.href);
-                    }
-                }
-            }));
-        });
-
         // SweetAlert2 Global Configurations
         const Toast = Swal.mixin({
             toast: true,

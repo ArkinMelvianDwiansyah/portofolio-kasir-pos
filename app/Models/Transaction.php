@@ -15,6 +15,9 @@ class Transaction extends Model
         'shift_id',
         'user_id',
         'customer_id',
+        'order_type',
+        'table_number',
+        'guest_name',
         'receipt_number',
         'idempotency_key',
         'subtotal',
@@ -53,5 +56,14 @@ class Transaction extends Model
     public function items(): HasMany
     {
         return $this->hasMany(TransactionItem::class);
+    }
+
+    public function getOrderTypeLabelAttribute(): ?string
+    {
+        return match ($this->order_type) {
+            'dine_in' => 'Dine-In',
+            'takeaway' => 'Takeaway',
+            default => null,
+        };
     }
 }

@@ -20,6 +20,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         require_once app_path('Helpers/TerbilangHelper.php');
+        \Illuminate\Support\Facades\View::share('activeTheme', \App\Support\ThemeManager::DEFAULT_THEME);
+        \Illuminate\Support\Facades\View::share('availableThemes', \App\Support\ThemeManager::all());
         try {
             \Illuminate\Support\Facades\View::share('globalStore', \App\Models\Store::first());
         } catch (\Exception $e) {

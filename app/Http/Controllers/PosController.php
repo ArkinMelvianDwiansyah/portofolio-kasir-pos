@@ -31,14 +31,32 @@ class PosController extends Controller
         $storeId = $request->user()->store_id ?? (\App\Models\Store::first()->id ?? 1);
         $posProducts = $this->loadPosProducts($storeId)->map(fn (Product $product) => $this->mapPosProduct($product))->values();
 
-        $categories = Category::all();
+        $categories = Category::whereHas('products')->orderBy('name')->get();
         $customers = Customer::where('is_active', true)->orderBy('name')->get();
         $units = \App\Models\Unit::orderBy('name')->get();
         $store = \App\Models\Store::with('bankAccounts')->first() ?? new \App\Models\Store();
         $taxConfig = \App\Services\AppSettingService::getTaxDiscountConfig();
         $isOwner = (bool) $request->user()?->hasRole('Owner');
 
-        return view('pos.index', compact('posProducts', 'categories', 'customers', 'activeShift', 'units', 'store', 'taxConfig', 'isOwner'));
+        $posConfig = [
+            'allProducts' => $posProducts,
+            'routes' => [
+                'products' => route('api.pos.products'),
+                'stockSync' => route('api.pos.stock-sync'),
+                'checkout' => route('checkout'),
+            ],
+            'defaultPrintMethod' => $store->receipt_print_method ?? 'browser',
+            'autoPrint' => (bool) $store->receipt_auto_print,
+            'qzPrinterName' => $store->receipt_qz_printer_name ?? '',
+            'taxEnabled' => ! empty($taxConfig['tax_enabled']),
+            'taxName' => $taxConfig['tax_name'] ?? 'PPN',
+            'taxRate' => (float) ($taxConfig['tax_rate'] ?? 0),
+            'maxDiscountPercent' => (float) ($taxConfig['max_discount_percent'] ?? 100),
+            'isOwner' => $isOwner,
+            'primaryBankAccountId' => $store->bankAccounts->where('is_primary', true)->first()?->id,
+        ];
+
+        return view('pos.index', compact('posProducts', 'categories', 'customers', 'activeShift', 'units', 'store', 'taxConfig', 'isOwner', 'posConfig'));
     }
 
     public function getProducts(Request $request)
