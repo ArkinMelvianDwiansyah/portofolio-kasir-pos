@@ -207,7 +207,7 @@
                             <td class="px-6 py-3.5 text-center">
                                 @php $totalStock = $product->productStocks->sum('qty'); @endphp
                                 @if($totalStock > 10)
-                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">{{ $product->formatted_stock }}</span>
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-green-50 text-green-700 border border-green-200 tabular-nums">{{ $product->formatted_stock }}</span>
                                 @elseif($totalStock > 0)
                                     <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 tabular-nums">{{ $product->formatted_stock }}</span>
                                 @else

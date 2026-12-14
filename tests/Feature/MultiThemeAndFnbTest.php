@@ -83,17 +83,23 @@ class MultiThemeAndFnbTest extends TestCase
             ->assertSee('Detail Order')
             ->assertSee('Dine-In')
             ->assertSee('Takeaway')
+            ->assertSee('Buka Menu Navigasi')
+            ->assertDontSee('posNavCompact')
+            ->assertDontSee('Ciutkan / Lebarkan Sidebar')
             ->assertDontSee('Pilih Tema UI');
 
         $this->actingAs($this->owner)
             ->get(route('dashboard'))
             ->assertStatus(200)
-            ->assertSee('Ringkasan Outlet F&amp;B', false);
+            ->assertSee('Ringkasan Outlet F&amp;B', false)
+            ->assertSee('theme-fnb-tave')
+            ->assertSee('badgeClass(');
 
         $this->actingAs($this->owner)
             ->get(route('categories.index'))
             ->assertStatus(200)
-            ->assertSee('F&amp;B POS Edition', false);
+            ->assertSee('F&amp;B POS Edition', false)
+            ->assertSee('theme-fnb-tave');
 
         // Switch back to classic via POST /theme
         $this->actingAs($this->owner)

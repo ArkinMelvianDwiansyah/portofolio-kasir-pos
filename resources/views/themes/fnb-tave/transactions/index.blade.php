@@ -102,7 +102,7 @@
                         </td>
                         <td class="px-6 py-4">
                             @if($trx->payment_method == 'cash')
-                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 uppercase">TUNAI</span>
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-green-50 text-green-700 border border-green-200 uppercase">TUNAI</span>
                             @elseif($trx->payment_method == 'qris')
                                 <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200 uppercase">QRIS</span>
                             @else

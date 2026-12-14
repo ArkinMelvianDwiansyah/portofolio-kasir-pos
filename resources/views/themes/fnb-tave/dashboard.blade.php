@@ -11,7 +11,7 @@
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
         <div>
             <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">Ringkasan Outlet F&amp;B</p>
-            <h1 class="text-2xl font-extrabold text-slate-900 mt-0.5">Selamat datang, {{ auth()->user()->name ?? 'Administrator' }}</h1>
+            <h1 class="text-2xl font-bold text-slate-900 mt-0.5 tracking-tight">Selamat datang, {{ trim(auth()->user()->name ?? 'Administrator') }}</h1>
             <p class="text-sm text-slate-600 mt-1">Periode aktif: <span class="font-semibold text-slate-900" x-text="label"></span></p>
         </div>
 
@@ -45,7 +45,7 @@
             </div>
             <p class="text-2xl font-extrabold text-slate-900 mt-3 tabular-nums" x-text="formatRp(summary.revenue)"></p>
             <div class="mt-3 flex items-center gap-2 text-xs">
-                <span class="px-2 py-0.5 rounded-md font-bold tabular-nums" :class="summary.revenue_change >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'" x-text="(summary.revenue_change >= 0 ? '+' : '-') + Math.abs(summary.revenue_change) + '%'"></span>
+                <span class="px-2 py-0.5 rounded-md font-bold tabular-nums" :class="badgeClass(summary.revenue_change)" x-text="badgeLabel(summary.revenue_change)"></span>
                 <span class="text-slate-500">vs periode lalu</span>
             </div>
         </div>
@@ -60,7 +60,7 @@
             </div>
             <p class="text-2xl font-extrabold text-slate-900 mt-3 tabular-nums" x-text="formatNumber(summary.transactions)"></p>
             <div class="mt-3 flex items-center gap-2 text-xs">
-                <span class="px-2 py-0.5 rounded-md font-bold tabular-nums" :class="summary.transactions_change >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'" x-text="(summary.transactions_change >= 0 ? '+' : '-') + Math.abs(summary.transactions_change) + '%'"></span>
+                <span class="px-2 py-0.5 rounded-md font-bold tabular-nums" :class="badgeClass(summary.transactions_change)" x-text="badgeLabel(summary.transactions_change)"></span>
                 <span class="text-slate-500">vs periode lalu</span>
             </div>
         </div>
@@ -75,7 +75,7 @@
             </div>
             <p class="text-2xl font-extrabold text-slate-900 mt-3 tabular-nums" x-text="formatNumber(summary.items_sold)"></p>
             <div class="mt-3 flex items-center gap-2 text-xs">
-                <span class="px-2 py-0.5 rounded-md font-bold tabular-nums" :class="summary.items_sold_change >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'" x-text="(summary.items_sold_change >= 0 ? '+' : '-') + Math.abs(summary.items_sold_change) + '%'"></span>
+                <span class="px-2 py-0.5 rounded-md font-bold tabular-nums" :class="badgeClass(summary.items_sold_change)" x-text="badgeLabel(summary.items_sold_change)"></span>
                 <span class="text-slate-500">vs periode lalu</span>
             </div>
         </div>
@@ -101,32 +101,66 @@
     <!-- Charts Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <!-- Tren Omzet -->
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col">
-            <div class="flex items-center justify-between mb-5">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 flex flex-col">
+            <div class="flex items-center justify-between mb-4">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Tren Penjualan</h3>
                     <p class="text-xs text-slate-500 mt-0.5">Perbandingan omzet harian/bulanan</p>
                 </div>
+                <span x-show="maxTrend > 0"
+                      style="display: none;"
+                      class="text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-100 px-2.5 py-1 rounded-lg tabular-nums">
+                    Puncak: <span x-text="formatRp(maxTrend)"></span>
+                </span>
             </div>
 
-            <div class="flex-1 w-full overflow-x-auto pb-2">
-                <div class="flex flex-col justify-end min-h-[270px] min-w-[440px]">
-                    <div class="h-60 w-full flex items-end justify-between gap-2 px-2 relative">
-                        <div x-show="trendData.current.length > 0 && Math.max(...trendData.current) === 0" class="absolute inset-0 flex items-center justify-center">
-                            <span class="text-slate-500 text-sm">Belum ada data penjualan di periode ini</span>
+            <div class="flex-1 w-full overflow-x-auto pb-1">
+                <div class="flex flex-col justify-end min-h-[225px] min-w-[440px]">
+                    <div class="h-48 w-full flex gap-3 relative">
+                        <!-- Y-Axis Labels when data exists -->
+                        <div x-show="maxTrend > 0"
+                             style="display: none;"
+                             class="flex flex-col justify-between items-end pr-2 text-[11px] font-medium text-slate-400 tabular-nums select-none shrink-0 pb-1">
+                            <span x-text="formatShortRp(maxTrend)"></span>
+                            <span x-text="formatShortRp(Math.round(maxTrend / 2))"></span>
+                            <span>0</span>
                         </div>
-                        <template x-for="(value, index) in trendData.current" :key="index">
-                            <div class="w-full h-full flex flex-col justify-end relative">
-                                <div class="w-full rounded-t-xl relative group transition-all duration-300"
-                                     :class="getBarClass(value)"
-                                     :style="`height: ${getBarHeight(value)}%; min-height: 6px;`">
-                                    <div class="absolute -top-9 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs py-1 px-2.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 pointer-events-none shadow-md tabular-nums"
-                                         x-text="trendData.labels[index] + ': ' + formatRp(value)"></div>
-                                </div>
+
+                        <!-- Plot Area -->
+                        <div class="flex-1 h-full relative flex items-end justify-between gap-2 px-2 border-b border-slate-200">
+                            <!-- Subtle Horizontal Gridlines -->
+                            <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                                <div class="border-t border-dashed border-slate-100 w-full"></div>
+                                <div class="border-t border-dashed border-slate-100 w-full"></div>
+                                <div></div>
                             </div>
-                        </template>
+
+                            <!-- Clean Empty State -->
+                            <div x-show="trendData.current.length > 0 && maxTrend === 0"
+                                 style="display: none;"
+                                 class="absolute inset-0 flex flex-col items-center justify-center gap-2 z-10 px-4 text-center">
+                                <p class="text-sm font-medium text-slate-600">Belum ada transaksi pada periode ini</p>
+                                <a href="{{ route('pos.index') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold transition-colors border border-sky-200/80">
+                                    Mulai Order di Kasir &rarr;
+                                </a>
+                            </div>
+
+                            <!-- Slender Capsule Bars -->
+                            <template x-for="(value, index) in trendData.current" :key="index">
+                                <div class="flex-1 h-full flex flex-col justify-end items-center relative z-10">
+                                    <div x-show="maxTrend > 0 && value > 0"
+                                         class="w-full max-w-[34px] rounded-t-lg relative group transition-all duration-300"
+                                         :class="getBarClass(value)"
+                                         :style="`height: ${getBarHeight(value)}%;`">
+                                        <div class="hidden group-hover:block absolute -top-9 right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 bg-slate-900 text-white text-xs py-1 px-2.5 rounded-lg whitespace-nowrap z-50 pointer-events-none shadow-md tabular-nums"
+                                             x-text="trendData.labels[index] + ': ' + formatRp(value)"></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
                     </div>
-                    <div class="flex justify-between mt-3 px-2 text-xs text-slate-500 font-medium">
+
+                    <div class="flex mt-2.5 text-xs text-slate-500 font-medium" :class="maxTrend > 0 ? 'pl-14 pr-2' : 'px-2'">
                         <template x-for="(lbl, index) in trendData.labels" :key="index">
                             <span x-text="lbl" class="flex-1 text-center truncate" :class="isMax(trendData.current[index]) ? 'text-sky-700 font-bold' : ''"></span>
                         </template>
@@ -136,10 +170,10 @@
         </div>
 
         <!-- Top Menu -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 flex flex-col">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 flex flex-col">
             <h3 class="text-base font-bold text-slate-900 mb-1">5 Menu Terlaris</h3>
             <p class="text-xs text-slate-500 mb-4">Berdasarkan total omzet</p>
-            <div class="relative flex-1 w-full min-h-[260px]">
+            <div class="relative flex-1 w-full min-h-[210px]">
                 <canvas id="topProductsChart"></canvas>
             </div>
         </div>
@@ -224,8 +258,26 @@ function taveDashboardData() {
         formatRp(val) {
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(val || 0);
         },
+        formatShortRp(val) {
+            const num = Number(val || 0);
+            if (num >= 1000000) return 'Rp ' + (num / 1000000).toFixed(1).replace(/\.0$/, '') + 'jt';
+            if (num >= 1000) return 'Rp ' + Math.round(num / 1000) + 'rb';
+            return 'Rp ' + num;
+        },
         formatNumber(val) {
             return new Intl.NumberFormat('id-ID').format(val || 0);
+        },
+        badgeClass(val) {
+            const num = Number(val || 0);
+            if (num > 0) return 'bg-green-50 text-green-700';
+            if (num < 0) return 'bg-red-50 text-red-700';
+            return 'bg-slate-100 text-slate-600';
+        },
+        badgeLabel(val) {
+            const num = Number(val || 0);
+            if (num > 0) return '+' + Math.abs(num) + '%';
+            if (num < 0) return '-' + Math.abs(num) + '%';
+            return '0%';
         },
 
         async fetchData() {
@@ -295,19 +347,31 @@ function taveDashboardData() {
 
             taveCharts.topProducts = new Chart(document.getElementById('topProductsChart'), {
                 type: 'bar',
-                data: { labels: [], datasets: [{ label: 'Omzet', data: [], backgroundColor: '#0284c7', borderRadius: 6 }] },
+                data: { labels: [], datasets: [{ label: 'Omzet', data: [], backgroundColor: '#0284c7', borderRadius: 6, barPercentage: 0.55, maxBarThickness: 26 }] },
                 options: {
                     indexAxis: 'y',
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => this.formatRp(ctx.raw) } } },
-                    scales: { x: { beginAtZero: true, grid: { display: false }, ticks: { callback: (val) => 'Rp ' + (val / 1000) + 'k' } }, y: { grid: { display: false } } }
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { display: false },
+                            ticks: {
+                                maxTicksLimit: 4,
+                                autoSkipPadding: 14,
+                                font: { size: 10 },
+                                callback: (val) => val === 0 ? '0' : (val >= 1000000 ? (val / 1000000).toFixed(1).replace(/\.0$/, '') + 'jt' : Math.round(val / 1000) + 'rb')
+                            }
+                        },
+                        y: { grid: { display: false } }
+                    }
                 }
             });
 
             taveCharts.peakHours = new Chart(document.getElementById('peakHoursChart'), {
                 type: 'bar',
-                data: { labels: [], datasets: [{ label: 'Transaksi', data: [], backgroundColor: '#0ea5e9', borderRadius: 6 }] },
+                data: { labels: [], datasets: [{ label: 'Transaksi', data: [], backgroundColor: '#0ea5e9', borderRadius: 6, maxBarThickness: 32 }] },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,

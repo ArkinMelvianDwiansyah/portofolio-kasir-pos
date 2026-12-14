@@ -13,18 +13,32 @@
 
         <!-- Top Bar -->
         <header class="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
-            <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <button type="button"
                         @click="posNavOpen = true"
-                        class="lg:hidden inline-flex items-center justify-center w-11 h-11 -ml-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
+                        class="inline-flex items-center justify-center w-10 h-10 -ml-1 rounded-xl border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors shrink-0"
+                        title="Buka Menu Navigasi"
                         aria-label="Buka Navigasi">
                     <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                 </button>
-                <h1 class="text-base sm:text-lg font-bold text-slate-900 whitespace-nowrap">Order</h1>
+                <div class="flex items-center gap-2 min-w-0">
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 whitespace-nowrap">Order</h1>
+                    @if(isset($globalStore) && $globalStore->name)
+                        <span class="hidden md:inline-block text-xs font-medium text-slate-400 truncate max-w-[200px]">&middot; {{ $globalStore->name }}</span>
+                    @endif
+                </div>
+                @hasrole('Owner|Admin Toko')
+                    <a href="{{ route('dashboard') }}"
+                       class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#F4F6F9] hover:bg-slate-200/70 text-xs font-semibold text-slate-700 transition-colors shrink-0 ml-1"
+                       title="Kembali ke Overview">
+                        <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                        <span>Overview</span>
+                    </a>
+                @endhasrole
             </div>
 
             <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                <div class="relative w-40 sm:w-52 xl:w-60">
+                <div class="relative w-40 sm:w-60 xl:w-72">
                     <label for="pos-menu-search" class="sr-only">Cari menu, SKU, atau scan barcode</label>
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                         <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
@@ -71,8 +85,8 @@
         </div>
 
         <!-- Product Grid -->
-        <div class="flex-1 overflow-y-auto p-4 sm:p-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 pb-24 lg:pb-4">
+        <div class="flex-1 overflow-y-auto p-4 sm:p-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 pb-24 lg:pb-4">
                 <template x-for="product in paginatedProducts" :key="product.id">
                     <article class="bg-white rounded-2xl border p-4 flex flex-col transition-all relative group"
                              :class="product.stock == 0 ? 'border-slate-200/70 opacity-75' : (getProductCartQty(product.id) > 0 ? 'border-sky-300 shadow-sm' : 'border-slate-200/80 hover:border-sky-300 hover:shadow-md')">
@@ -103,7 +117,7 @@
                                 :disabled="product.stock == 0 || product.is_multi_unit"
                                 @click="if (product.stock > 0 && !product.is_multi_unit) addToCart(product, 'base')"
                                 :class="product.stock > 0 && !product.is_multi_unit ? 'cursor-pointer' : 'cursor-default'"
-                                class="h-40 w-full rounded-xl bg-white flex items-center justify-center overflow-hidden my-1 focus-visible:outline-2 focus-visible:outline-sky-600 relative">
+                                class="h-36 w-full rounded-xl bg-white flex items-center justify-center overflow-hidden my-1 focus-visible:outline-2 focus-visible:outline-sky-600 relative">
                             <template x-if="product.photo_url">
                                 <img :src="product.photo_url"
                                      :alt="product.name"
@@ -530,7 +544,7 @@
                 <div x-show="paymentMethod === 'cash' && cart.length > 0" style="display: none;" class="flex justify-between text-slate-600">
                     <span x-text="cashReceived === 0 ? 'Pembayaran Tunai' : (changeAmount < 0 ? 'Kurang Bayar' : 'Kembalian')"></span>
                     <span class="font-bold tabular-nums"
-                          :class="cashReceived === 0 ? 'text-sky-700' : (changeAmount >= 0 ? 'text-emerald-600' : 'text-red-600')"
+                          :class="cashReceived === 0 ? 'text-sky-700' : (changeAmount >= 0 ? 'text-green-600' : 'text-red-600')"
                           x-text="cashReceived === 0 ? ('Uang Pas (' + formatRupiah(total) + ')') : formatRupiah(Math.abs(changeAmount))"></span>
                 </div>
                 <div class="flex justify-between items-center pt-1.5 border-t border-slate-100">

@@ -35,27 +35,25 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/qz-tray@2.2.4/qz-tray.min.js"></script>
 </head>
-<body class="bg-[#F6F8FB] text-slate-900 overflow-hidden h-dvh w-screen flex selection:bg-sky-600 selection:text-white"
-      x-data="{ posNavOpen: false, posNavCompact: localStorage.getItem('tavePosNavCompact') === '1' }"
-      x-init="$watch('posNavCompact', val => localStorage.setItem('tavePosNavCompact', val ? '1' : '0'))">
+<body class="bg-[#F6F8FB] text-slate-900 overflow-hidden h-dvh w-screen flex selection:bg-sky-600 selection:text-white theme-fnb-tave"
+      x-data="{ posNavOpen: false }"
+      @keydown.escape.window="posNavOpen = false">
 
     @php
         $storeTitle = isset($globalStore) && $globalStore->name ? $globalStore->name : config('app.name', 'Tave POS');
     @endphp
 
-    <!-- Mobile Sidebar Backdrop -->
+    <!-- Slide-over Drawer Backdrop (All Viewports) -->
     <div x-show="posNavOpen"
          x-transition.opacity
          @click="posNavOpen = false"
-         class="fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-40 lg:hidden"
+         class="fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-40"
          style="display: none;"></div>
 
-    <!-- Left Tave Sidebar inside POS -->
-    <aside :class="[
-               posNavOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
-               posNavCompact ? 'lg:w-[76px]' : 'lg:w-56'
-           ]"
-           class="fixed inset-y-0 left-0 z-50 w-56 bg-white border-r border-slate-200/90 flex flex-col shrink-0 transition-all duration-200 ease-out lg:static">
+    <!-- On-demand Slide-over Navigation Drawer for POS Focus Mode -->
+    <aside :class="posNavOpen ? 'translate-x-0' : '-translate-x-full'"
+           aria-label="Navigasi Kasir"
+           class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/90 shadow-2xl flex flex-col shrink-0 transition-transform duration-200 ease-out">
 
         <!-- Brand -->
         <div class="h-16 flex items-center justify-between px-4 border-b border-slate-100 shrink-0">
@@ -69,55 +67,48 @@
                         {{ strtoupper(substr($storeTitle, 0, 1)) }}
                     </div>
                 @endif
-                <div x-show="!posNavCompact" class="min-w-0">
-                    <span class="block font-bold text-sm text-slate-900 truncate">{{ $storeTitle }}</span>
+                <div class="min-w-0">
+                    <span class="block font-bold text-[13px] leading-tight text-slate-900 line-clamp-2">{{ $storeTitle }}</span>
                     <span class="block text-[11px] font-medium text-sky-600 truncate">F&amp;B Point of Sale</span>
                 </div>
             </div>
 
             <button type="button"
-                    @click="posNavCompact = !posNavCompact"
-                    class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
-                    title="Ciutkan / Lebarkan Sidebar"
-                    aria-label="Toggle Sidebar POS">
-                <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
-            </button>
-
-            <button type="button"
                     @click="posNavOpen = false"
-                    class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+                    class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 shrink-0"
+                    title="Tutup Menu"
                     aria-label="Tutup Menu POS">
                 <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
         </div>
 
         <!-- Menu -->
-        <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-4">
             <div>
-                <p x-show="!posNavCompact" class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Menu Utama</p>
+                <p class="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Menu Utama</p>
                 <div class="space-y-1">
                     @hasrole('Owner|Admin Toko')
-                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Overview">
+                    <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Overview">
                         <svg class="w-4 h-4 shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-                        <span x-show="!posNavCompact" class="truncate">Overview</span>
+                        <span class="truncate">Overview</span>
                     </a>
                     @endhasrole
 
-                    <a href="{{ route('pos.index') }}" class="relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold bg-sky-50/90 text-slate-900 border border-sky-100" title="Order / Kasir">
+                    <a href="{{ route('pos.index') }}" class="relative flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold bg-sky-50/90 text-slate-900 border border-sky-100" title="Order / Kasir">
                         <svg class="w-4 h-4 shrink-0 text-sky-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                        <span x-show="!posNavCompact" class="truncate">Order (Kasir)</span>
+                        <span class="truncate">Order (Kasir)</span>
                         <span class="absolute right-2 w-1 h-5 rounded-full bg-sky-500"></span>
                     </a>
 
-                    <a href="{{ route('transactions.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Riwayat Order">
+                    <a href="{{ route('transactions.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Riwayat Order">
                         <svg class="w-4 h-4 shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                        <span x-show="!posNavCompact" class="truncate">Riwayat Order</span>
+                        <span class="truncate">Riwayat Order</span>
                     </a>
 
                     @hasrole('Owner|Admin Toko')
-                    <a href="{{ route('products.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Kelola Menu">
+                    <a href="{{ route('products.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Kelola Menu">
                         <svg class="w-4 h-4 shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-                        <span x-show="!posNavCompact" class="truncate">Kelola Menu</span>
+                        <span class="truncate">Kelola Menu</span>
                     </a>
                     @endhasrole
                 </div>
@@ -125,19 +116,19 @@
 
             @hasrole('Owner|Admin Toko')
             <div>
-                <p x-show="!posNavCompact" class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Keuangan &amp; Laporan</p>
+                <p class="px-3 mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Keuangan &amp; Toko</p>
                 <div class="space-y-1">
-                    <a href="{{ route('settings.payment') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Metode Pembayaran">
+                    <a href="{{ route('settings.payment') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Metode Pembayaran">
                         <svg class="w-4 h-4 shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-                        <span x-show="!posNavCompact" class="truncate">Pembayaran</span>
+                        <span class="truncate">Pembayaran</span>
                     </a>
-                    <a href="{{ route('reports.sales') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Laporan Penjualan">
+                    <a href="{{ route('reports.sales') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Laporan Penjualan">
                         <svg class="w-4 h-4 shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                        <span x-show="!posNavCompact" class="truncate">Laporan</span>
+                        <span class="truncate">Laporan</span>
                     </a>
-                    <a href="{{ route('settings.index') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Pengaturan">
+                    <a href="{{ route('settings.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 transition-colors" title="Pengaturan">
                         <svg class="w-4 h-4 shrink-0 text-slate-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                        <span x-show="!posNavCompact" class="truncate">Pengaturan</span>
+                        <span class="truncate">Pengaturan</span>
                     </a>
                 </div>
             </div>
@@ -146,7 +137,7 @@
 
         <!-- Bottom Kasir Info & Logout -->
         <div class="p-3 border-t border-slate-100 space-y-2 shrink-0">
-            <div x-show="!posNavCompact" class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
+            <div class="px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center gap-2.5">
                 @php
                     $kasirInitials = collect(explode(' ', trim(auth()->user()->name ?? 'Kasir')))->filter()->map(fn ($p) => strtoupper(substr($p, 0, 1)))->take(2)->implode('');
                 @endphp
@@ -162,7 +153,7 @@
                 @csrf
                 <button type="submit" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors" title="Keluar">
                     <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                    <span x-show="!posNavCompact">Keluar</span>
+                    <span>Keluar</span>
                 </button>
             </form>
         </div>

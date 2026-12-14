@@ -184,7 +184,7 @@
                         <input type="radio" name="ui_theme" value="{{ $slug }}" x-model="selectedTheme" class="sr-only">
                         <div class="flex items-center justify-between gap-2 mb-1.5">
                             <span class="text-sm font-bold text-slate-900">{{ $meta['name'] }}</span>
-                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold {{ $slug === 'fnb-tave' ? 'bg-sky-100 text-sky-700' : 'bg-emerald-100 text-emerald-700' }}">
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold {{ $slug === 'fnb-tave' ? 'bg-sky-100 text-sky-700' : 'bg-green-100 text-green-700' }}">
                                 {{ $meta['badge'] }}
                             </span>
                         </div>
