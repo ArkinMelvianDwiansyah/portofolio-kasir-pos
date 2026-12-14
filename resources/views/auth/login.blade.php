@@ -61,7 +61,7 @@
             <div class="flex flex-col px-6 py-10 md:px-10 lg:px-12 lg:py-10 h-full w-full">
                 
                 <!-- Header / Brand (Menempel di atas) -->
-                <div class="flex items-center justify-between gap-2 mb-auto">
+                <div class="flex items-center mb-auto">
                     @if($store && $store->logo_path)
                         <img src="{{ asset('storage/' . $store->logo_path) }}" alt="Logo Toko" class="h-14 w-auto object-contain">
                     @else
@@ -72,7 +72,6 @@
                             <span class="text-xl font-bold text-slate-900 tracking-tight">{{ $storeName }}</span>
                         </div>
                     @endif
-                    <x-theme-switcher variant="light" />
                 </div>
 
                 <!-- Form Area (Tengah secara vertikal) -->

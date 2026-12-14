@@ -70,7 +70,7 @@ final class ThemeManager
             }
         }
 
-        return self::DEFAULT_THEME;
+        return \App\Services\AppSettingService::getDefaultTheme();
     }
 
     /**

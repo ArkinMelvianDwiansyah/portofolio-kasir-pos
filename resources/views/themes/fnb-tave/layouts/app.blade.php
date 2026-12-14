@@ -271,9 +271,6 @@
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                <div class="hidden sm:block">
-                    <x-theme-switcher variant="light" />
-                </div>
                 <a href="{{ route('pos.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-semibold transition-colors shadow-sm shadow-sky-600/20 whitespace-nowrap">
                     <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                     <span class="hidden sm:inline">Buka Kasir</span>
@@ -283,9 +280,6 @@
         </header>
 
         <main class="flex-1 overflow-y-auto p-4 lg:p-6 bg-[#F6F8FB]">
-            <div class="sm:hidden mb-4 flex justify-end">
-                <x-theme-switcher variant="light" />
-            </div>
             @yield('content')
         </main>
     </div>

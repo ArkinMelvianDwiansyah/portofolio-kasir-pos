@@ -64,15 +64,17 @@ class MultiThemeAndFnbTest extends TestCase
 
     public function test_theme_switcher_resolves_tema_b_and_falls_back_cleanly(): void
     {
-        // Default theme (classic)
+        // Default theme (classic) and no visible theme-switcher pills in public UI
         $this->get(route('login'))
             ->assertStatus(200)
-            ->assertDontSee('Tema B — F&amp;B Tave Edition', false);
+            ->assertDontSee('Point of Sale — F&amp;B Edition', false)
+            ->assertDontSee('Pilih Tema UI');
 
         // Switch via query parameter on login
         $this->get(route('login', ['theme' => 'fnb-tave']))
             ->assertStatus(200)
-            ->assertSee('Tema B — F&amp;B Tave Edition', false);
+            ->assertSee('Point of Sale — F&amp;B Edition', false)
+            ->assertDontSee('Pilih Tema UI');
 
         // Authenticated views render Tema B overrides and fallback pages wrap in Tema B layout
         $this->actingAs($this->owner)
@@ -80,7 +82,8 @@ class MultiThemeAndFnbTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Detail Order')
             ->assertSee('Dine-In')
-            ->assertSee('Takeaway');
+            ->assertSee('Takeaway')
+            ->assertDontSee('Pilih Tema UI');
 
         $this->actingAs($this->owner)
             ->get(route('dashboard'))
@@ -107,6 +110,33 @@ class MultiThemeAndFnbTest extends TestCase
         $this->actingAs($this->owner)
             ->post(route('theme.switch'), ['theme' => 'unknown-theme'])
             ->assertSessionHasErrors('theme');
+    }
+
+    public function test_owner_can_persist_default_theme_from_settings_page(): void
+    {
+        $this->actingAs($this->owner)
+            ->get(route('settings.index'))
+            ->assertStatus(200)
+            ->assertSee('Tema Tampilan Aplikasi');
+
+        $this->actingAs($this->owner)
+            ->post(route('settings.store.update'), [
+                'name' => $this->store->name,
+                'ui_theme' => 'fnb-tave',
+            ])
+            ->assertRedirect(route('settings.index'));
+
+        $this->assertDatabaseHas('settings', [
+            'key' => 'ui_theme',
+            'value' => 'fnb-tave',
+        ]);
+
+        // Even after logging out and clearing session (new visitor), saved setting renders Tema B by default
+        auth()->logout();
+        $this->flushSession();
+        $this->get(route('login'))
+            ->assertStatus(200)
+            ->assertSee('Point of Sale — F&amp;B Edition', false);
     }
 
     public function test_fnb_checkout_persists_order_type_table_guest_and_item_notes_on_receipts(): void

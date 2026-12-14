@@ -2,16 +2,22 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Store;
+use App\Services\AppSettingService;
+use App\Support\ThemeManager;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class SettingController extends Controller
 {
     public function index()
     {
         $store = Store::first() ?? new Store();
-        return view('settings.index', compact('store'));
+        $savedTheme = AppSettingService::getDefaultTheme();
+        $availableThemes = ThemeManager::all();
+
+        return view('settings.index', compact('store', 'savedTheme', 'availableThemes'));
     }
 
     public function updateStore(Request $request)
@@ -25,7 +31,14 @@ class SettingController extends Controller
             'receipt_footer' => 'nullable|string|max:1000',
             'logo' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'login_banner' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:4096',
+            'ui_theme' => ['nullable', 'string', Rule::in(ThemeManager::keys())],
         ]);
+
+        if (! empty($validated['ui_theme'])) {
+            $selectedTheme = AppSettingService::updateDefaultTheme($validated['ui_theme']);
+            $request->session()->put(ThemeManager::SESSION_KEY, $selectedTheme);
+        }
+        unset($validated['ui_theme']);
 
         $store = Store::first();
         if (!$store) {

@@ -44,39 +44,29 @@
                         aria-label="Refresh Stok Menu">
                     <svg :class="isRefreshing ? 'animate-spin text-sky-600' : ''" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
                 </button>
-
-                <div class="hidden xl:block shrink-0">
-                    <x-theme-switcher variant="light" />
-                </div>
             </div>
         </header>
 
         <!-- Category Tabs (Tave Clean Rectangular Pills) -->
         <div class="bg-white border-b border-slate-200/80 px-4 sm:px-6 py-3 shrink-0">
-            <div class="flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-0.5">
-                    <button type="button"
-                            @click="selectedCategory = 'all'"
-                            :class="selectedCategory === 'all' ? 'bg-sky-50 text-sky-700 border-sky-300 font-semibold shadow-2xs' : 'bg-[#F4F6F9] text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900 font-medium'"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-sm whitespace-nowrap transition-colors shrink-0">
-                        <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-                        <span>Semua</span>
-                    </button>
+            <div class="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-0.5">
+                <button type="button"
+                        @click="selectedCategory = 'all'"
+                        :class="selectedCategory === 'all' ? 'bg-sky-50 text-sky-700 border-sky-300 font-semibold shadow-2xs' : 'bg-[#F4F6F9] text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900 font-medium'"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-sm whitespace-nowrap transition-colors shrink-0">
+                    <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                    <span>Semua</span>
+                </button>
 
-                    @foreach($categories as $category)
-                    <button type="button"
-                            @click="selectedCategory = '{{ $category->id }}'"
-                            :class="selectedCategory === '{{ $category->id }}' ? 'bg-sky-50 text-sky-700 border-sky-300 font-semibold shadow-2xs' : 'bg-[#F4F6F9] text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900 font-medium'"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-sm whitespace-nowrap transition-colors shrink-0">
-                        <x-category-icon :icon="$category->icon" class="w-4 h-4 shrink-0" />
-                        <span>{{ $category->name }}</span>
-                    </button>
-                    @endforeach
-                </div>
-
-                <div class="xl:hidden shrink-0 hidden sm:block">
-                    <x-theme-switcher variant="light" />
-                </div>
+                @foreach($categories as $category)
+                <button type="button"
+                        @click="selectedCategory = '{{ $category->id }}'"
+                        :class="selectedCategory === '{{ $category->id }}' ? 'bg-sky-50 text-sky-700 border-sky-300 font-semibold shadow-2xs' : 'bg-[#F4F6F9] text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900 font-medium'"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-sm whitespace-nowrap transition-colors shrink-0">
+                    <x-category-icon :icon="$category->icon" class="w-4 h-4 shrink-0" />
+                    <span>{{ $category->name }}</span>
+                </button>
+                @endforeach
             </div>
         </div>
 

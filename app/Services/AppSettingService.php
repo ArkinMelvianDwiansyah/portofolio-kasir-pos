@@ -50,6 +50,38 @@ class AppSettingService
         return self::getTaxDiscountConfig();
     }
 
+    public static function getDefaultTheme(): string
+    {
+        try {
+            $theme = Setting::where('key', 'ui_theme')->value('value');
+        } catch (\Throwable $e) {
+            return \App\Support\ThemeManager::DEFAULT_THEME;
+        }
+
+        return is_string($theme) && \App\Support\ThemeManager::isValid($theme)
+            ? $theme
+            : \App\Support\ThemeManager::DEFAULT_THEME;
+    }
+
+    public static function updateDefaultTheme(string $theme): string
+    {
+        $resolved = \App\Support\ThemeManager::isValid($theme)
+            ? $theme
+            : \App\Support\ThemeManager::DEFAULT_THEME;
+
+        Setting::updateOrCreate(
+            ['key' => 'ui_theme'],
+            [
+                'value' => $resolved,
+                'group' => 'appearance',
+                'type' => 'string',
+                'description' => 'Tema tampilan default aplikasi POS',
+            ]
+        );
+
+        return $resolved;
+    }
+
     private static function defaultTaxDiscount(): array
     {
         return [

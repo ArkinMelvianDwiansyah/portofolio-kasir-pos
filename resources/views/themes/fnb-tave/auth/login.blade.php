@@ -25,7 +25,7 @@
         $storeName = $storeData->name ?? config('app.name', 'Tave POS');
     @endphp
 
-    <!-- Top Switcher Bar -->
+    <!-- Top Brand Bar -->
     <div class="w-full max-w-4xl flex items-center justify-between gap-3 mb-4">
         <div class="flex items-center gap-2">
             @if($storeData && $storeData->logo_path)
@@ -37,8 +37,6 @@
             @endif
             <span class="font-bold text-sm text-slate-900">{{ $storeName }}</span>
         </div>
-
-        <x-theme-switcher variant="light" />
     </div>
 
     <!-- Main Airy Split Card -->
@@ -48,7 +46,7 @@
         <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center">
             <div class="mb-7">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-100 text-xs font-semibold mb-3">
-                    Tema B — F&amp;B Tave Edition
+                    Point of Sale — F&amp;B Edition
                 </span>
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Selamat Datang</h1>
                 <p class="text-sm text-slate-600 mt-1.5">Masuk untuk mulai melayani pesanan dan memantau outlet.</p>

@@ -177,9 +177,6 @@
             </div>
             
             <div class="flex items-center gap-2 lg:gap-4">
-                <div class="hidden sm:block">
-                    <x-theme-switcher variant="light" />
-                </div>
                 <!-- Tombol POS -->
                 <a href="{{ route('pos.index') }}" class="px-3 lg:px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg text-sm font-medium transition-colors shadow-sm shadow-emerald-500/20 flex items-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
@@ -191,9 +188,6 @@
 
         <!-- Page Content -->
         <main class="flex-1 overflow-y-auto p-4 lg:p-6 bg-slate-50 transition-opacity duration-500" x-data="{ loaded: false }" x-init="setTimeout(() => loaded = true, 50)" :class="loaded ? 'opacity-100' : 'opacity-0'">
-            <div class="sm:hidden mb-4 flex justify-end">
-                <x-theme-switcher variant="light" />
-            </div>
             @yield('content')
         </main>
         
