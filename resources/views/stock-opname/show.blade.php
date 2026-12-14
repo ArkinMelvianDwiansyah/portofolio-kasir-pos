@@ -10,30 +10,30 @@
                 <a href="{{ route('stock-opname.index') }}" class="px-3 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg text-xs font-semibold text-slate-700">
                     &larr; Kembali
                 </a>
-                <h1 class="text-2xl font-bold text-slate-800">{{ $stockOpname->opname_number }}</h1>
+                <h1 class="text-2xl font-bold text-slate-900 tracking-tight">{{ $stockOpname->opname_number }}</h1>
                 @if($stockOpname->status === 'completed')
-                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Selesai</span>
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-green-50 text-green-700 border border-green-200">Selesai</span>
                 @else
-                    <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Draft</span>
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Draft</span>
                 @endif
             </div>
-            <p class="text-slate-500 text-sm mt-1">
+            <p class="text-slate-600 text-sm mt-1">
                 Petugas: <strong>{{ $stockOpname->user->name ?? 'Admin' }}</strong> &middot;
                 Total: <strong>{{ $allItemsCount }}</strong> item &middot;
-                Selisih ditemukan: <strong class="{{ $diffItemsCount > 0 ? 'text-amber-600' : 'text-emerald-600' }}">{{ $diffItemsCount }}</strong> item
+                Selisih ditemukan: <strong class="{{ $diffItemsCount > 0 ? 'text-amber-600' : 'text-green-600' }}">{{ $diffItemsCount }}</strong> item
             </p>
         </div>
     </div>
 
     <!-- Filter Pencarian Item -->
-    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
         <form method="GET" action="{{ route('stock-opname.show', $stockOpname) }}" class="flex flex-wrap items-center gap-3 flex-1">
-            <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama produk atau SKU..." class="w-full sm:w-72 px-3 py-2 border border-slate-300 rounded-lg text-sm bg-slate-50 focus:ring-emerald-500 focus:border-emerald-500">
+            <input type="text" name="search" value="{{ $search }}" placeholder="Cari nama produk atau SKU..." class="w-full sm:w-72 px-3.5 py-2 border border-slate-200 rounded-xl text-sm bg-[#F8FAFC] focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
             <label class="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
                 <input type="checkbox" name="only_diff" value="1" {{ $onlyDiff ? 'checked' : '' }} onchange="this.form.submit()" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
                 Hanya tampilkan yang berselisih
             </label>
-            <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-medium">Filter</button>
+            <button type="submit" class="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-colors">Filter</button>
             @if($search || $onlyDiff)
                 <a href="{{ route('stock-opname.show', $stockOpname) }}" class="text-sm text-slate-500 hover:text-slate-800 underline">Reset</a>
             @endif
@@ -44,7 +44,7 @@
         @csrf
         <input type="hidden" name="_method" id="opnameMethodInput" value="PUT">
 
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
             @if($stockOpname->status === 'draft')
             <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                 <input type="text" name="notes" value="{{ old('notes', $stockOpname->notes) }}" placeholder="Catatan opname..." class="w-full sm:w-96 px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">

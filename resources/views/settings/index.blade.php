@@ -30,17 +30,17 @@
               }
           }"
           @submit="isSubmitting = true"
-          class="max-w-4xl space-y-6">
+          class="w-full space-y-6">
         @csrf
 
         <!-- Section 1: Identitas Toko & Branding -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+            <div class="px-6 py-3.5 bg-[#F8FAFC] border-b border-slate-200/80">
                 <div class="flex items-center gap-2.5">
                     <div class="w-7 h-7 rounded-lg bg-emerald-100 flex items-center justify-center">
                         <svg class="w-3.5 h-3.5 text-emerald-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z" /></svg>
                     </div>
-                    <h3 class="text-sm font-semibold text-slate-700">Identitas Toko & Branding</h3>
+                    <h3 class="text-sm font-bold text-slate-800">Identitas Toko &amp; Branding</h3>
                 </div>
             </div>
             <div class="p-6 space-y-8">
@@ -107,73 +107,75 @@
                 <!-- Nama Toko -->
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">Nama Toko <span class="text-red-500">*</span></label>
-                    <input type="text" name="name" required value="{{ old('name', $store->name) }}" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
+                    <input type="text" name="name" required value="{{ old('name', $store->name) }}" class="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
                 </div>
             </div>
         </div>
 
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Section 2: Kontak & Legalitas -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+            <div class="px-6 py-3.5 bg-[#F8FAFC] border-b border-slate-200/80">
                 <div class="flex items-center gap-2.5">
                     <div class="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center">
                         <svg class="w-3.5 h-3.5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" /></svg>
                     </div>
-                    <h3 class="text-sm font-semibold text-slate-700">Kontak & Legalitas</h3>
+                    <h3 class="text-sm font-bold text-slate-800">Kontak &amp; Legalitas</h3>
                 </div>
             </div>
             <div class="p-6 space-y-5">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">Nomor Telepon / WhatsApp</label>
-                        <input type="text" name="phone" value="{{ old('phone', $store->phone) }}" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
+                        <input type="text" name="phone" value="{{ old('phone', $store->phone) }}" class="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1.5">Email Toko</label>
-                        <input type="email" name="email" value="{{ old('email', $store->email) }}" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
+                        <input type="email" name="email" value="{{ old('email', $store->email) }}" class="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">NPWP / Nomor Legal Pajak</label>
-                    <input type="text" name="tax_number" value="{{ old('tax_number', $store->tax_number) }}" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
-                    <p class="mt-1 text-xs text-slate-400">Format bebas. Tampil di struk jika diisi.</p>
+                    <input type="text" name="tax_number" value="{{ old('tax_number', $store->tax_number) }}" class="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm">
+                    <p class="mt-1 text-xs text-slate-500">Format bebas. Tampil di struk jika diisi.</p>
                 </div>
 
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">Alamat Lengkap</label>
-                    <textarea name="address" rows="2" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm resize-none">{{ old('address', $store->address) }}</textarea>
+                    <textarea name="address" rows="2" class="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm resize-none">{{ old('address', $store->address) }}</textarea>
                 </div>
             </div>
         </div>
 
         <!-- Section 3: Pengaturan Nota -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col">
+            <div class="px-6 py-3.5 bg-[#F8FAFC] border-b border-slate-200/80">
                 <div class="flex items-center gap-2.5">
                     <div class="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center">
                         <svg class="w-3.5 h-3.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" /></svg>
                     </div>
-                    <h3 class="text-sm font-semibold text-slate-700">Pengaturan Nota</h3>
+                    <h3 class="text-sm font-bold text-slate-800">Pengaturan Nota</h3>
                 </div>
             </div>
-            <div class="p-6">
+            <div class="p-6 flex-1 flex flex-col justify-between">
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">Pesan Penutup Nota</label>
-                    <textarea name="receipt_footer" rows="2" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" placeholder="Misal: Terima kasih atas kunjungan Anda, barang yang dibeli tidak dapat ditukar">{{ old('receipt_footer', $store->receipt_footer) }}</textarea>
-                    <p class="mt-1.5 text-xs text-slate-400">Teks ini akan muncul di bagian bawah struk cetak. Kosongkan untuk menggunakan pesan bawaan.</p>
+                    <textarea name="receipt_footer" rows="5" class="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm resize-none" placeholder="Misal: Terima kasih atas kunjungan Anda, selamat menikmati hidangan!">{{ old('receipt_footer', $store->receipt_footer) }}</textarea>
+                    <p class="mt-2 text-xs text-slate-500 leading-relaxed">Teks ini muncul di bagian bawah struk cetak. Kosongkan untuk menggunakan pesan bawaan sistem.</p>
                 </div>
             </div>
         </div>
+        </div>
 
         <!-- Section 4: Tema Tampilan Aplikasi (Multi-Theme) -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+            <div class="px-6 py-3.5 bg-[#F8FAFC] border-b border-slate-200/80">
                 <div class="flex items-center gap-2.5">
                     <div class="w-7 h-7 rounded-lg bg-sky-100 flex items-center justify-center">
                         <svg class="w-3.5 h-3.5 text-sky-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z" /></svg>
                     </div>
-                    <h3 class="text-sm font-semibold text-slate-700">Tema Tampilan Aplikasi</h3>
+                    <h3 class="text-sm font-bold text-slate-800">Tema Tampilan Aplikasi</h3>
                 </div>
             </div>
             <div class="p-6 space-y-4" x-data="{ selectedTheme: '{{ old('ui_theme', $savedTheme ?? $activeTheme ?? 'classic') }}' }">

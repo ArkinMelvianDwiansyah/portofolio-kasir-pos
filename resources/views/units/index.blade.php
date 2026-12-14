@@ -30,71 +30,80 @@
     
     <!-- Flash Messages (Dihapus karena sudah pindah ke SweetAlert di app.blade.php) -->
 
-    <!-- Actions & Filter -->
-    <div class="flex flex-col sm:flex-row justify-between gap-4">
-        <form @submit.prevent class="flex-1">
-            <div class="relative w-full max-w-md">
-                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                    <svg class="w-4 h-4 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <!-- Header Page -->
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Manajemen Satuan</h1>
+            <p class="text-sm text-slate-600 mt-1">Kelola satuan dasar dan simbol unit untuk stok serta konversi produk.</p>
+        </div>
+        <button type="button" @click="openAddModal()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-colors shadow-sm shadow-emerald-500/20 inline-flex items-center gap-2 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Tambah Satuan
+        </button>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+        <form @submit.prevent>
+            <div class="relative w-full md:max-w-md">
+                <label for="unit-search" class="sr-only">Cari satuan</label>
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
                 </div>
-                <input type="text" x-model.debounce.500ms="searchQuery" class="bg-white border border-slate-200 text-slate-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full pl-10 p-2.5 shadow-sm" placeholder="Cari nama satuan atau singkatan...">
+                <input id="unit-search" type="text" x-model.debounce.500ms="searchQuery" class="bg-[#F8FAFC] border border-slate-200 text-slate-900 placeholder-slate-400 text-sm rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block w-full pl-10 pr-3 py-2.5" placeholder="Cari nama satuan atau singkatan...">
             </div>
         </form>
-        <button @click="openAddModal()" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg text-sm font-medium transition-colors shadow-sm shadow-emerald-500/20 flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            Tambah Satuan
-        </button>
     </div>
 
     <!-- Data Table -->
     <div id="table-container" class="relative" @click="handlePaginationClick($event)">
         <!-- Loading overlay -->
-        <div x-show="isTableLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-white/50 backdrop-blur-sm rounded-xl" style="display: none;">
+        <div x-show="isTableLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-white/60 backdrop-blur-xs rounded-2xl" style="display: none;">
             <svg class="w-8 h-8 text-emerald-500 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
         </div>
         
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left text-slate-500">
-                <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+            <table class="w-full text-sm text-left text-slate-600">
+                <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
                     <tr>
-                        <th scope="col" class="px-6 py-4 font-semibold">Nama Satuan</th>
-                        <th scope="col" class="px-6 py-4 font-semibold">Simbol</th>
-                        <th scope="col" class="px-6 py-4 font-semibold text-center">Jumlah Produk</th>
-                        <th scope="col" class="px-6 py-4 font-semibold text-right">Aksi</th>
+                        <th scope="col" class="px-6 py-3.5 font-bold">Nama Satuan</th>
+                        <th scope="col" class="px-6 py-3.5 font-bold">Simbol</th>
+                        <th scope="col" class="px-6 py-3.5 font-bold text-center">Jumlah Produk</th>
+                        <th scope="col" class="px-6 py-3.5 font-bold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse($units as $unit)
-                    <tr class="hover:bg-slate-50/70 transition-colors">
-                        <td class="px-6 py-4 font-bold text-slate-800">
+                    <tr class="hover:bg-slate-50/80 transition-colors">
+                        <td class="px-6 py-3.5 font-bold text-slate-900">
                             {{ $unit->name }}
                         </td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-emerald-700 bg-emerald-100 border border-emerald-200 rounded">
+                        <td class="px-6 py-3.5">
+                            <span class="inline-flex items-center justify-center px-2.5 py-1 text-xs font-bold leading-none text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg">
                                 {{ $unit->abbreviation }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-center">
-                            <span class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-slate-700 bg-slate-100 rounded-full">
+                        <td class="px-6 py-3.5 text-center">
+                            <span class="inline-flex items-center justify-center px-2.5 py-1 text-xs font-semibold tabular-nums text-slate-700 bg-slate-100 rounded-lg">
                                 {{ $unit->products_count }} Produk
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-right">
-                            <div class="flex justify-end gap-2">
-                                <button @click="openEditModal({{ json_encode($unit) }})" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors tooltip-btn" title="Edit">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                        <td class="px-6 py-3.5 text-right">
+                            <div class="flex justify-end gap-1.5">
+                                <button type="button" @click="openEditModal({{ json_encode($unit) }})" class="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors tooltip-btn" title="Edit Satuan" aria-label="Edit Satuan">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                 </button>
                                 <form action="{{ route('units.destroy', $unit->id) }}" method="POST" class="inline-block" onsubmit="event.preventDefault(); confirmDelete(this, 'Satuan {{ $unit->name }}');">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors tooltip-btn" title="Hapus Satuan">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2-2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                                    <button type="submit" class="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors tooltip-btn" title="Hapus Satuan" aria-label="Hapus Satuan">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2-2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
                                     </button>
                                 </form>
                             </div>
@@ -102,7 +111,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="4" class="px-6 py-8 text-center text-slate-500">
+                        <td colspan="4" class="px-6 py-10 text-center text-slate-500">
                             Belum ada satuan.
                         </td>
                     </tr>
@@ -112,7 +121,7 @@
         </div>
         
         @if($units->hasPages())
-        <div class="p-4 border-t border-slate-200">
+        <div class="px-6 py-4 border-t border-slate-200/80 bg-[#F8FAFC]">
             {{ $units->links() }}
         </div>
         @endif

@@ -29,9 +29,9 @@
                     <h2 class="text-xl font-bold text-slate-800">{{ $customer->name }}</h2>
                     <div class="flex items-center gap-2 mt-1">
                         @if($customer->is_active)
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 tracking-wider uppercase">Aktif</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-green-100 text-green-700 tracking-wider uppercase">Aktif</span>
                         @else
-                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600 tracking-wider uppercase">Nonaktif</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 tracking-wider uppercase">Nonaktif</span>
                         @endif
                         <span class="text-xs text-slate-400">Bergabung: {{ $customer->created_at->format('M Y') }}</span>
                     </div>

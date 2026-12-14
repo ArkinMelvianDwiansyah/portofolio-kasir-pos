@@ -7,50 +7,50 @@
     @include('settings.partials.tabs')
 
     <!-- Filter -->
-    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
         <form method="GET" action="{{ route('settings.activity-logs.index') }}" class="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari deskripsi atau aksi..."
-                   class="flex-1 px-3.5 py-2 border border-slate-300 rounded-lg bg-slate-50 text-sm focus:ring-emerald-500 focus:border-emerald-500">
+                   class="flex-1 px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
 
-            <select name="user_id" onchange="this.form.submit()" class="px-3 py-2 border border-slate-300 rounded-lg bg-slate-50 text-sm md:w-48">
+            <select name="user_id" onchange="this.form.submit()" class="px-3 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-sm md:w-48 focus:ring-2 focus:ring-emerald-500">
                 <option value="">Semua Karyawan</option>
                 @foreach($users as $u)
                     <option value="{{ $u->id }}" {{ (string)request('user_id') === (string)$u->id ? 'selected' : '' }}>{{ $u->name }}</option>
                 @endforeach
             </select>
 
-            <select name="action" onchange="this.form.submit()" class="px-3 py-2 border border-slate-300 rounded-lg bg-slate-50 text-sm md:w-48">
+            <select name="action" onchange="this.form.submit()" class="px-3 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-sm md:w-48 focus:ring-2 focus:ring-emerald-500">
                 <option value="">Semua Jenis Aksi</option>
                 @foreach($actions as $act)
                     <option value="{{ $act }}" {{ request('action') === $act ? 'selected' : '' }}>{{ $act }}</option>
                 @endforeach
             </select>
 
-            <select name="per_page" onchange="this.form.submit()" class="px-3 py-2 border border-slate-300 rounded-lg bg-slate-50 text-sm md:w-36">
+            <select name="per_page" onchange="this.form.submit()" class="px-3 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-sm md:w-36 focus:ring-2 focus:ring-emerald-500">
                 <option value="20" {{ request('per_page', '20') == '20' ? 'selected' : '' }}>20 Baris</option>
                 <option value="50" {{ request('per_page') == '50' ? 'selected' : '' }}>50 Baris</option>
                 <option value="100" {{ request('per_page') == '100' ? 'selected' : '' }}>100 Baris</option>
             </select>
 
-            <button type="submit" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-medium">Filter</button>
+            <button type="submit" class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-colors">Filter</button>
             @if(request()->hasAny(['search', 'user_id', 'action']))
-                <a href="{{ route('settings.activity-logs.index') }}" class="px-4 py-2 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 text-center">Reset</a>
+                <a href="{{ route('settings.activity-logs.index') }}" class="px-4 py-2.5 border border-slate-200 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-50 text-center">Reset</a>
             @endif
         </form>
     </div>
 
     <!-- Table -->
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left text-slate-600">
-                <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+                <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
                     <tr>
-                        <th class="px-6 py-3.5 font-semibold">Waktu</th>
-                        <th class="px-6 py-3.5 font-semibold">Pengguna</th>
-                        <th class="px-6 py-3.5 font-semibold">Aksi</th>
-                        <th class="px-6 py-3.5 font-semibold">Deskripsi</th>
-                        <th class="px-6 py-3.5 font-semibold">IP</th>
-                        <th class="px-6 py-3.5 font-semibold text-right">Detail</th>
+                        <th class="px-6 py-3.5 font-bold">Waktu</th>
+                        <th class="px-6 py-3.5 font-bold">Pengguna</th>
+                        <th class="px-6 py-3.5 font-bold">Aksi</th>
+                        <th class="px-6 py-3.5 font-bold">Deskripsi</th>
+                        <th class="px-6 py-3.5 font-bold">IP</th>
+                        <th class="px-6 py-3.5 font-bold text-right">Detail</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

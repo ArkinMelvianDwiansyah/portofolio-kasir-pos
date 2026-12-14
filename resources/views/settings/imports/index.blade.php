@@ -12,20 +12,20 @@
         <!-- Kiri: Upload Form -->
         <div class="xl:col-span-2">
             <!-- Card Upload -->
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-2xl border border-slate-100 h-full">
+            <div class="bg-white overflow-hidden rounded-2xl border border-slate-200/80 h-full">
                 <div class="p-6 md:p-8">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
                         <div>
-                            <h3 class="text-lg font-bold text-slate-800">Mulai Import Data</h3>
-                            <p class="text-sm text-slate-500 mt-1">Gunakan template yang disediakan untuk memastikan format sesuai.</p>
+                            <h3 class="text-lg font-bold text-slate-900">Mulai Import Data</h3>
+                            <p class="text-sm text-slate-600 mt-1">Gunakan template yang disediakan untuk memastikan format sesuai.</p>
                         </div>
                         <div class="flex flex-col sm:flex-row xl:flex-col 2xl:flex-row gap-2 shrink-0 mt-4 md:mt-0">
-                            <a href="{{ route('settings.imports.template') }}" class="inline-flex items-center justify-center px-4 py-2 bg-slate-800 border border-transparent rounded-xl font-semibold text-xs text-white uppercase tracking-widest hover:bg-slate-700 focus:bg-slate-700 active:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150 shadow-sm w-full sm:w-auto">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            <a href="{{ route('settings.imports.template') }}" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors w-full sm:w-auto">
+                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                                 Download Template
                             </a>
-                            <a href="{{ route('settings.imports.export') }}" class="inline-flex items-center justify-center px-4 py-2 bg-white border border-slate-300 rounded-xl font-semibold text-xs text-slate-700 uppercase tracking-widest hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150 shadow-sm w-full sm:w-auto">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            <a href="{{ route('settings.imports.export') }}" class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl font-semibold text-xs sm:text-sm text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors w-full sm:w-auto">
+                                <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                                 Backup Semua Data
                             </a>
                         </div>
@@ -59,7 +59,7 @@
                             </div>
                         </div>
                         <div class="mt-4">
-                            <button type="submit" class="inline-flex items-center px-6 py-3 bg-emerald-500 border border-transparent rounded-xl font-bold text-sm text-white uppercase tracking-widest hover:bg-emerald-600 focus:bg-emerald-600 active:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition ease-in-out duration-150 shadow-md">
+                            <button type="submit" class="inline-flex items-center px-6 py-2.5 bg-emerald-500 border border-transparent rounded-xl font-semibold text-sm text-white hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 transition-colors shadow-sm shadow-emerald-500/20">
                                 Lanjut Preview Validasi
                             </button>
                         </div>
@@ -73,14 +73,14 @@
 
         <!-- Kanan: Histori -->
         <div class="xl:col-span-1">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-2xl border border-slate-100 h-full">
-                <div class="p-6 border-b border-slate-100 bg-slate-50/50">
-                    <h3 class="text-base font-bold text-slate-800">Histori Import</h3>
+            <div class="bg-white overflow-hidden rounded-2xl border border-slate-200/80 h-full">
+                <div class="px-6 py-4 border-b border-slate-200/80 bg-[#F8FAFC]">
+                    <h3 class="text-base font-bold text-slate-900">Histori Import</h3>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
-                            <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                            <tr class="bg-[#F8FAFC] text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200/80">
                                 <th class="p-4 font-semibold">Tanggal</th>
                                 <th class="p-4 font-semibold">File</th>
                                 <th class="p-4 font-semibold">User</th>

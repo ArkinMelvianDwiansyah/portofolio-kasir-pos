@@ -8,11 +8,11 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Daftar Backup -->
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="px-6 py-5 border-b border-slate-100 bg-slate-50/70 flex flex-wrap justify-between items-center gap-3">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+            <div class="px-6 py-4 border-b border-slate-200/80 bg-[#F8FAFC] flex flex-wrap justify-between items-center gap-3">
                 <div>
-                    <h2 class="text-lg font-bold text-slate-800">Arsip Backup Database</h2>
-                    <p class="text-xs text-slate-500 mt-0.5">File disimpan di folder privat server (tidak dapat diakses publik tanpa login Owner).</p>
+                    <h2 class="text-base font-bold text-slate-900">Arsip Backup Database</h2>
+                    <p class="text-xs text-slate-600 mt-0.5">File disimpan di folder privat server (tidak dapat diakses publik tanpa login Owner).</p>
                 </div>
 
                 <form action="{{ route('settings.backup.store') }}" method="POST">
@@ -77,7 +77,7 @@
                 Aplikasi sudah menjadwalkan backup harian pukul <strong>02:00</strong> (`db:backup --keep=7`). Agar jalan otomatis setiap hari di aaPanel, tambahkan 1 Cron Job bertipe <strong>Shell Script</strong> (setiap hari atau setiap menit untuk Laravel Scheduler):
             </p>
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 font-mono text-xs text-emerald-400 overflow-x-auto">
-                cd /www/wwwroot/pos.nusaindah.store &amp;&amp; php artisan db:backup --keep=7
+                cd {{ base_path() }} &amp;&amp; php artisan db:backup --keep=7
             </div>
             <p class="text-xs text-slate-400 leading-relaxed">
                 Parameter <code class="text-amber-300">--keep=7</code> otomatis menjaga hanya 7 file backup terbaru agar kapasitas disk VPS tidak penuh.

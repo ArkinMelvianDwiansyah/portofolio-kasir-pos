@@ -6,10 +6,10 @@
 <div class="space-y-6">
     @include('settings.partials.tabs')
 
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden max-w-3xl">
-        <div class="px-6 py-5 border-b border-slate-100 bg-slate-50/70">
-            <h2 class="text-lg font-bold text-slate-800">Pengaturan Pajak &amp; Batas Diskon Kasir</h2>
-            <p class="text-sm text-slate-500 mt-0.5">Atur tarif pajak transaksi (misal PPN 11%) dan batas diskon maksimal yang boleh diberikan kasir di POS.</p>
+    <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden w-full">
+        <div class="px-6 py-4 border-b border-slate-200/80 bg-[#F8FAFC]">
+            <h2 class="text-base font-bold text-slate-900">Pengaturan Pajak &amp; Batas Diskon Kasir</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Atur tarif pajak transaksi (misal PPN 11%) dan batas diskon maksimal yang boleh diberikan kasir di POS.</p>
         </div>
 
         <form action="{{ route('settings.tax-discount.update') }}" method="POST" class="p-6 space-y-6" x-data="{ taxEnabled: {{ $config['tax_enabled'] ? 'true' : 'false' }} }">
@@ -31,7 +31,7 @@
                 <div>
                     <label for="tax_name" class="block text-sm font-medium text-slate-700 mb-1.5">Nama / Label Pajak</label>
                     <input type="text" id="tax_name" name="tax_name" value="{{ old('tax_name', $config['tax_name']) }}" required maxlength="30"
-                           class="block w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-emerald-500 focus:border-emerald-500"
+                           class="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
                            placeholder="Contoh: PPN">
                     @error('tax_name') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
                 </div>
@@ -40,7 +40,7 @@
                     <label for="tax_rate" class="block text-sm font-medium text-slate-700 mb-1.5">Tarif Pajak (%)</label>
                     <div class="relative">
                         <input type="number" step="0.01" min="0" max="100" id="tax_rate" name="tax_rate" value="{{ old('tax_rate', $config['tax_rate']) }}" required
-                               class="block w-full px-3.5 py-2.5 pr-10 border border-slate-300 rounded-lg text-sm focus:ring-emerald-500 focus:border-emerald-500">
+                               class="block w-full px-3.5 py-2.5 pr-10 border border-slate-200 rounded-xl bg-[#F8FAFC] text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
                         <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 text-sm font-bold">%</span>
                     </div>
                     @error('tax_rate') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
@@ -51,7 +51,7 @@
                 <label for="max_discount_percent" class="block text-sm font-medium text-slate-700 mb-1.5">Batas Maksimal Diskon Kasir (%)</label>
                 <div class="relative max-w-xs">
                     <input type="number" step="0.01" min="0" max="100" id="max_discount_percent" name="max_discount_percent" value="{{ old('max_discount_percent', $config['max_discount_percent']) }}" required
-                           class="block w-full px-3.5 py-2.5 pr-10 border border-slate-300 rounded-lg text-sm focus:ring-emerald-500 focus:border-emerald-500">
+                           class="block w-full px-3.5 py-2.5 pr-10 border border-slate-200 rounded-xl bg-[#F8FAFC] text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
                     <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 text-sm font-bold">%</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1.5">

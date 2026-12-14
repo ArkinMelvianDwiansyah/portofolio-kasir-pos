@@ -33,11 +33,11 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Panel Kiri: Pilih Produk -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-5 print:hidden">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/80 p-5 space-y-5 print:hidden">
             <div>
                 <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Cari &amp; Tambah Produk</label>
                 <input type="text" x-model="search" placeholder="Ketik nama, SKU, atau barcode..."
-                       class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-slate-50 focus:ring-emerald-500 focus:border-emerald-500">
+                       class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm bg-[#F8FAFC] focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
 
                 <div class="mt-2 max-h-48 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100">
                     <template x-for="p in filteredCatalog.slice(0, 20)" :key="p.id">
@@ -98,7 +98,7 @@
 
             <div class="flex gap-2.5 pt-2">
                 <button type="button" @click="generatePreview()" :disabled="selectedItems.length === 0 || isLoading"
-                        class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white rounded-xl text-sm font-semibold transition-colors">
+                        class="flex-1 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-50 text-slate-800 rounded-xl text-sm font-semibold transition-colors">
                     <span x-text="isLoading ? 'Membuat Barcode...' : 'Buat Pratinjau Label'"></span>
                 </button>
                 <button type="button" @click="window.print()" :disabled="!previewHtml"
@@ -109,7 +109,7 @@
         </div>
 
         <!-- Panel Kanan: Preview Area -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 min-h-[420px]">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-6 min-h-[420px]">
             <div x-show="!previewHtml" class="h-full flex flex-col items-center justify-center text-slate-400 py-16 print:hidden">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h2m4 0h2m4 0h2m4 0h0M3 12h18M5 17h14" /></svg>
                 <p class="text-sm font-medium">Pilih produk di panel kiri lalu klik <strong>Buat Pratinjau Label</strong></p>

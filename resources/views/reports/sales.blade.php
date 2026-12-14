@@ -8,40 +8,40 @@
     <!-- Header Page & Date Filter -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-slate-800">Laporan Penjualan</h1>
-            <p class="text-slate-500 mt-1">Ringkasan transaksi dan pendapatan toko Anda.</p>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Laporan Penjualan</h1>
+            <p class="text-sm text-slate-600 mt-1">Ringkasan transaksi dan pendapatan outlet pada periode terpilih.</p>
         </div>
         
-        <form method="GET" action="{{ route('reports.sales') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 bg-white p-3 sm:p-2 rounded-xl border border-slate-200 shadow-sm w-full md:w-auto">
+        <form method="GET" action="{{ route('reports.sales') }}" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 bg-white p-2 rounded-2xl border border-slate-200/80 w-full md:w-auto">
             @if(request('per_page'))
                 <input type="hidden" name="per_page" value="{{ request('per_page') }}">
             @endif
-            <div class="flex items-center gap-2 justify-between sm:justify-start">
-                <span class="text-sm font-medium text-slate-500 sm:pl-2">Dari</span>
-                <input type="date" name="start_date" value="{{ $startDate->format('Y-m-d') }}" class="flex-1 sm:flex-none px-3 py-1.5 border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+            <div class="flex items-center gap-2 justify-between sm:justify-start px-2">
+                <span class="text-xs font-semibold text-slate-500">Dari</span>
+                <input type="date" name="start_date" value="{{ $startDate->format('Y-m-d') }}" class="flex-1 sm:flex-none px-3 py-1.5 border border-slate-200 rounded-xl bg-[#F8FAFC] focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
             </div>
-            <div class="flex items-center gap-2 justify-between sm:justify-start">
-                <span class="text-sm font-medium text-slate-500">Sampai</span>
-                <input type="date" name="end_date" value="{{ $endDate->format('Y-m-d') }}" class="flex-1 sm:flex-none px-3 py-1.5 border border-slate-300 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+            <div class="flex items-center gap-2 justify-between sm:justify-start px-2">
+                <span class="text-xs font-semibold text-slate-500">s/d</span>
+                <input type="date" name="end_date" value="{{ $endDate->format('Y-m-d') }}" class="flex-1 sm:flex-none px-3 py-1.5 border border-slate-200 rounded-xl bg-[#F8FAFC] focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm">
             </div>
-            <button type="submit" class="w-full sm:w-auto px-4 py-2 sm:py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-medium transition-colors">
+            <button type="submit" class="w-full sm:w-auto px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold transition-colors">
                 Filter
             </button>
         </form>
     </div>
 
     <!-- Summary Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         
         <!-- Total Pendapatan -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group hover:border-emerald-500 transition-colors">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 relative overflow-hidden group hover:border-emerald-500 transition-colors">
             <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-50 rounded-full group-hover:scale-150 transition-transform duration-500 ease-out z-0"></div>
             <div class="relative z-10 flex flex-col h-full">
-                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <div class="w-11 h-11 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                 </div>
-                <h3 class="text-slate-500 font-medium mb-1">Total Pendapatan</h3>
-                <p class="text-3xl font-black text-slate-800 tracking-tight">Rp {{ number_format($totalProductRevenue, 0, ',', '.') }}</p>
+                <h3 class="text-slate-500 text-sm font-medium mb-1">Total Pendapatan</h3>
+                <p class="text-3xl font-extrabold text-slate-900 tracking-tight tabular-nums">Rp {{ number_format($totalProductRevenue, 0, ',', '.') }}</p>
                 @if(isset($totalShipping) && $totalShipping > 0)
                 <p class="text-xs text-blue-500 font-medium mt-1">+ Rp {{ number_format($totalShipping, 0, ',', '.') }} (Ongkir)</p>
                 @else
@@ -95,15 +95,15 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         <!-- Daftar Transaksi -->
-        <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="px-6 py-4 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3 bg-slate-50">
-                <h3 class="font-bold text-slate-800">Daftar Transaksi ({{ $totalTransactions }})</h3>
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-200/80 flex flex-wrap justify-between items-center gap-3 bg-[#F8FAFC]">
+                <h3 class="font-bold text-slate-900">Daftar Transaksi ({{ $totalTransactions }})</h3>
                 <div class="flex items-center gap-3">
                     <form method="GET" action="{{ route('reports.sales') }}" class="flex items-center gap-2">
                         <input type="hidden" name="start_date" value="{{ $startDate->format('Y-m-d') }}">
                         <input type="hidden" name="end_date" value="{{ $endDate->format('Y-m-d') }}">
                         <label for="report_per_page" class="text-xs font-medium text-slate-500">Tampil:</label>
-                        <select id="report_per_page" name="per_page" onchange="this.form.submit()" class="px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
+                        <select id="report_per_page" name="per_page" onchange="this.form.submit()" class="px-2.5 py-1.5 border border-slate-200 rounded-xl bg-white text-slate-700 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 cursor-pointer">
                             <option value="10" {{ ($perPage ?? '10') == '10' ? 'selected' : '' }}>10 Baris</option>
                             <option value="20" {{ ($perPage ?? '10') == '20' ? 'selected' : '' }}>20 Baris</option>
                             <option value="30" {{ ($perPage ?? '10') == '30' ? 'selected' : '' }}>30 Baris</option>
@@ -112,22 +112,22 @@
                             <option value="all" {{ ($perPage ?? '10') == 'all' ? 'selected' : '' }}>Semua (Maks 250)</option>
                         </select>
                     </form>
-                    <a href="{{ route('reports.sales.export', request()->all()) }}" class="text-sm text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <a href="{{ route('reports.sales.export', request()->all()) }}" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 bg-white border border-slate-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                         Export CSV
                     </a>
                 </div>
             </div>
             
             <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left text-slate-500">
-                    <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+                <table class="w-full text-sm text-left text-slate-600">
+                    <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
                         <tr>
-                            <th scope="col" class="px-6 py-3 font-semibold">Tanggal & Waktu</th>
-                            <th scope="col" class="px-6 py-3 font-semibold">No. Struk</th>
-                            <th scope="col" class="px-6 py-3 font-semibold">Pelanggan</th>
-                            <th scope="col" class="px-6 py-3 font-semibold">Metode</th>
-                            <th scope="col" class="px-6 py-3 font-semibold text-right">Total</th>
+                            <th scope="col" class="px-6 py-3.5 font-bold">Tanggal &amp; Waktu</th>
+                            <th scope="col" class="px-6 py-3.5 font-bold">No. Struk</th>
+                            <th scope="col" class="px-6 py-3.5 font-bold">Pelanggan</th>
+                            <th scope="col" class="px-6 py-3.5 font-bold">Metode</th>
+                            <th scope="col" class="px-6 py-3.5 font-bold text-right">Total</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
@@ -171,9 +171,9 @@
         </div>
 
         <!-- Top Produk -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
-            <div class="px-6 py-4 border-b border-slate-100 bg-slate-50">
-                <h3 class="font-bold text-slate-800">Top 5 Produk Terlaris</h3>
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-200/80 bg-[#F8FAFC]">
+                <h3 class="font-bold text-slate-900">Top 5 Produk Terlaris</h3>
             </div>
             
             <div class="p-6 flex flex-col gap-4">

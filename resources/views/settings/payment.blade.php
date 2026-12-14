@@ -39,13 +39,13 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         <!-- Kolom Kiri: Transfer (Rekening Bank) -->
         <div class="space-y-6">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+            <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+                <div class="px-6 py-3.5 bg-[#F8FAFC] border-b border-slate-200/80 flex justify-between items-center">
                     <div class="flex items-center gap-2.5">
                         <div class="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center">
                             <svg class="w-3.5 h-3.5 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
                         </div>
-                        <h3 class="text-sm font-semibold text-slate-700">Daftar Rekening Bank (Transfer)</h3>
+                        <h3 class="text-sm font-bold text-slate-800">Daftar Rekening Bank (Transfer)</h3>
                     </div>
                 </div>
                 
@@ -60,7 +60,7 @@
                                     <div class="flex items-center gap-2">
                                         <h4 class="font-bold text-slate-800">{{ $account->bank_name }}</h4>
                                         @if($account->is_primary)
-                                            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 uppercase tracking-wide">Utama</span>
+                                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-green-100 text-green-700 uppercase tracking-wide">Utama</span>
                                         @endif
                                     </div>
                                     <p class="text-slate-600 font-mono mt-0.5 tracking-wide">{{ $account->account_number }}</p>

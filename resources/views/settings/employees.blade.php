@@ -38,42 +38,42 @@
     @include('settings.partials.tabs')
 
     <!-- Filter & Search Bar -->
-    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex items-center justify-between gap-4 mb-6">
-        <div class="relative w-full max-w-md">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg class="h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative w-full md:max-w-md">
+            <label for="employee-search" class="sr-only">Cari karyawan</label>
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
             </div>
-            <input type="text" x-model.debounce.500ms="searchQuery"
-                   class="block w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-lg bg-slate-50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" 
+            <input id="employee-search" type="text" x-model.debounce.500ms="searchQuery"
+                   class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm" 
                    placeholder="Cari nama atau email...">
         </div>
 
-        <button @click="openAddModal()" class="shrink-0 px-5 py-2.5 bg-emerald-500 hover:bg-emerald-600 rounded-lg text-sm font-medium text-white shadow-sm shadow-emerald-500/20 transition-colors flex items-center justify-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span class="hidden sm:inline">Tambah Karyawan</span>
-            <span class="sm:hidden">Tambah</span>
+        <button type="button" @click="openAddModal()" class="shrink-0 px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 rounded-xl text-sm font-semibold text-white shadow-sm shadow-emerald-500/20 transition-colors inline-flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            <span>Tambah Karyawan</span>
         </button>
     </div>
 
     <!-- Data Table -->
     <div id="table-container" class="relative" @click="handlePaginationClick($event)">
         <!-- Loading overlay -->
-        <div x-show="isTableLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-white/50 backdrop-blur-sm rounded-xl" style="display: none;">
+        <div x-show="isTableLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-white/60 backdrop-blur-xs rounded-2xl" style="display: none;">
             <svg class="w-8 h-8 text-emerald-500 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
         </div>
         
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left text-slate-500">
-                <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+            <table class="w-full text-sm text-left text-slate-600">
+                <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
                     <tr>
-                        <th scope="col" class="px-6 py-4 font-semibold">Karyawan</th>
-                        <th scope="col" class="px-6 py-4 font-semibold">Role</th>
-                        <th scope="col" class="px-6 py-4 font-semibold text-center">Status</th>
-                        <th scope="col" class="px-6 py-4 font-semibold text-right">Aksi</th>
+                        <th scope="col" class="px-6 py-3.5 font-bold">Karyawan</th>
+                        <th scope="col" class="px-6 py-3.5 font-bold">Role</th>
+                        <th scope="col" class="px-6 py-3.5 font-bold text-center">Status</th>
+                        <th scope="col" class="px-6 py-3.5 font-bold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -99,19 +99,19 @@
                                 $roleClass = 'bg-slate-100 text-slate-700';
                                 if ($roleName === 'Owner') $roleClass = 'bg-purple-100 text-purple-700';
                                 elseif ($roleName === 'Admin Toko') $roleClass = 'bg-blue-100 text-blue-700';
-                                elseif ($roleName === 'Kasir') $roleClass = 'bg-emerald-100 text-emerald-700';
+                                elseif ($roleName === 'Kasir') $roleClass = 'bg-green-100 text-green-700';
                             @endphp
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium border border-slate-200 {{ $roleClass }}">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200/80 {{ $roleClass }}">
                                 {{ $roleName }}
                             </span>
                         </td>
-                        <td class="px-6 py-4 text-center">
+                        <td class="px-6 py-3.5 text-center">
                             @if($employee->is_active)
-                                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-green-50 text-green-700 border border-green-200">
                                     Aktif
                                 </span>
                             @else
-                                <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-slate-100 text-slate-600 ring-1 ring-slate-400/20">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600">
                                     Nonaktif
                                 </span>
                             @endif

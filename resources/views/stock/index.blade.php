@@ -83,32 +83,33 @@
     <!-- Header Page -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-slate-800">Penyesuaian Stok (Stock Opname)</h1>
-            <p class="text-slate-500 mt-1">Pantau pergerakan dan sesuaikan fisik stok gudang dengan sistem.</p>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Manajemen Stok</h1>
+            <p class="text-sm text-slate-600 mt-1">Pantau pergerakan stok, riwayat mutasi, dan sesuaikan stok sistem.</p>
         </div>
     </div>
 
     <!-- Filter & Search -->
-    <div class="flex flex-col sm:flex-row justify-between gap-4">
-        <form @submit.prevent class="w-full flex-1 flex flex-col md:flex-row gap-3">
-            <div class="relative w-full md:max-w-md">
-                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                    <svg class="w-4 h-4 text-slate-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+        <form @submit.prevent class="w-full flex flex-col md:flex-row gap-3">
+            <div class="relative w-full flex-1">
+                <label for="stock-search" class="sr-only">Cari produk atau SKU</label>
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
                 </div>
-                <input type="text" x-model.debounce.500ms="searchQuery" class="bg-white border border-slate-200 text-slate-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full pl-10 p-2.5 shadow-sm" placeholder="Cari nama produk atau SKU...">
+                <input id="stock-search" type="text" x-model.debounce.500ms="searchQuery" class="bg-[#F8FAFC] border border-slate-200 text-slate-900 placeholder-slate-400 text-sm rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block w-full pl-10 pr-3 py-2.5" placeholder="Cari nama produk atau SKU...">
             </div>
             
             <!-- Status Filter -->
-            <select x-model="statusFilter" class="bg-white border border-slate-200 text-slate-700 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full md:w-48 shrink-0 p-2.5 shadow-sm font-medium">
+            <select x-model="statusFilter" class="bg-[#F8FAFC] border border-slate-200 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block w-full md:w-48 shrink-0 p-2.5 font-medium">
                 <option value="">Semua Status Stok</option>
                 <option value="aman">Stok Aman</option>
                 <option value="menipis">Stok Menipis</option>
                 <option value="habis">Stok Habis</option>
             </select>
             
-            <select x-model="perPage" class="bg-white border border-slate-200 text-slate-700 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block w-full md:w-40 shrink-0 p-2.5 shadow-sm font-medium">
+            <select x-model="perPage" class="bg-[#F8FAFC] border border-slate-200 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block w-full md:w-40 shrink-0 p-2.5 font-medium">
                 <option value="10">10 Baris</option>
                 <option value="20">20 Baris</option>
                 <option value="30">30 Baris</option>
@@ -122,55 +123,55 @@
     <!-- Data Table Stok -->
     <div id="table-container" class="relative" @click="handlePaginationClick($event)">
         <!-- Loading overlay -->
-        <div x-show="isTableLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-white/50 backdrop-blur-sm rounded-xl" style="display: none;">
+        <div x-show="isTableLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-white/60 backdrop-blur-xs rounded-2xl" style="display: none;">
             <svg class="w-8 h-8 text-emerald-500 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
             <div class="overflow-x-auto">
-                <table class="w-full text-sm text-left text-slate-500">
-                    <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+                <table class="w-full text-sm text-left text-slate-600">
+                    <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
                         <tr>
-                            <th scope="col" class="px-6 py-4 font-semibold">Produk</th>
-                            <th scope="col" class="px-6 py-4 font-semibold text-center">Stok Sistem</th>
-                            <th scope="col" class="px-6 py-4 font-semibold text-center">Update Terakhir</th>
-                            <th scope="col" class="px-6 py-4 font-semibold text-right">Penyesuaian</th>
+                            <th scope="col" class="px-6 py-3.5 font-bold">Produk</th>
+                            <th scope="col" class="px-6 py-3.5 font-bold text-center">Stok Sistem</th>
+                            <th scope="col" class="px-6 py-3.5 font-bold text-center">Update Terakhir</th>
+                            <th scope="col" class="px-6 py-3.5 font-bold text-right">Penyesuaian</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @forelse($stocks as $stock)
-                        <tr class="hover:bg-slate-50/70 transition-colors">
-                            <td class="px-6 py-4">
-                                <p class="font-bold text-slate-800">{{ $stock->product?->name ?? 'Produk Dihapus' }}</p>
-                                <p class="text-xs text-slate-500 mt-0.5">SKU: {{ $stock->product?->sku ?? '-' }} &bull; Batas Min: <strong class="text-slate-700">{{ $stock->product?->min_stock ?? 10 }}</strong></p>
+                        <tr class="hover:bg-slate-50/80 transition-colors">
+                            <td class="px-6 py-3.5">
+                                <p class="font-bold text-slate-900">{{ $stock->product?->name ?? 'Produk Dihapus' }}</p>
+                                <p class="text-xs text-slate-500 mt-0.5">SKU: {{ $stock->product?->sku ?? '-' }} &bull; Batas Min: <strong class="text-slate-700 tabular-nums">{{ $stock->product?->min_stock ?? 10 }}</strong></p>
                             </td>
-                            <td class="px-6 py-4 text-center">
+                            <td class="px-6 py-3.5 text-center">
                                 @if($stock->qty > 10)
-                                    <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums bg-green-50 text-green-700 border border-green-200">
                                         {{ tap($stock->product)->setAttribute('total_stock', $stock->qty)->formatted_stock ?? ($stock->qty . ' ' . ($stock->product?->unit?->name ?? 'Pcs')) }}
                                     </span>
                                 @elseif($stock->qty > 0)
-                                    <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-amber-50 text-amber-700 ring-1 ring-amber-600/20">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold tabular-nums bg-amber-50 text-amber-800 border border-amber-200">
                                         {{ tap($stock->product)->setAttribute('total_stock', $stock->qty)->formatted_stock ?? ($stock->qty . ' ' . ($stock->product?->unit?->name ?? 'Pcs')) }}
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-red-50 text-red-700 ring-1 ring-red-600/20">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-red-50 text-red-700 border border-red-200">
                                         Habis
                                     </span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 text-center text-xs text-slate-500 font-medium">
+                            <td class="px-6 py-3.5 text-center text-xs text-slate-500 font-medium tabular-nums">
                                 {{ $stock->updated_at->format('d M Y, H:i') }}
                             </td>
-                            <td class="px-6 py-4 text-right flex items-center justify-end gap-2">
-                                <button @click="openHistoryModal('{{ $stock->id }}', '{{ addslashes($stock->product?->name ?? 'Produk Dihapus') }}')" 
-                                        class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg transition-colors border border-slate-200" title="Riwayat Stok">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            <td class="px-6 py-3.5 text-right flex items-center justify-end gap-2">
+                                <button type="button" @click="openHistoryModal('{{ $stock->id }}', '{{ addslashes($stock->product?->name ?? 'Produk Dihapus') }}')" 
+                                        class="p-2 bg-white hover:bg-slate-50 text-slate-600 rounded-xl transition-colors border border-slate-200" title="Riwayat Stok" aria-label="Riwayat Stok">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                                 </button>
-                                <button @click="openAdjustModal(
+                                <button type="button" @click="openAdjustModal(
                                     '{{ $stock->id }}', 
                                     '{{ addslashes($stock->product?->name ?? 'Produk Dihapus') }}', 
                                     {{ $stock->qty }}, 
@@ -179,8 +180,8 @@
                                     '{{ addslashes($stock->product?->unit?->abbreviation ?? 'Ecer') }}',
                                     '{{ addslashes($stock->product?->altUnit?->name ?? 'Grosir') }}'
                                 )" 
-                                        class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded text-xs font-medium transition-colors border border-slate-300">
-                                    Sesuaikan Parameter
+                                        class="px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 rounded-xl text-xs font-semibold transition-colors border border-slate-200">
+                                    Sesuaikan Stok
                                 </button>
                             </td>
                         </tr>
