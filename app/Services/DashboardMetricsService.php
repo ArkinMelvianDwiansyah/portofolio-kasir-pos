@@ -171,18 +171,23 @@ class DashboardMetricsService
     {
         $dates = $this->getDateRange($filter);
 
-        $products = TransactionItem::whereHas('transaction', fn($q) => $q->where('status', 'completed')->whereBetween('created_at', [$dates['start'], $dates['end']]))
+        $rows = TransactionItem::whereHas('transaction', fn($q) => $q->where('status', 'completed')->whereBetween('created_at', [$dates['start'], $dates['end']]))
             ->join('products', 'transaction_items.product_id', '=', 'products.id')
-            ->selectRaw('products.name, SUM(transaction_items.subtotal) as total_revenue')
+            ->selectRaw('products.id, products.name, SUM(transaction_items.qty) as total_qty, SUM(transaction_items.subtotal) as total_revenue')
             ->groupBy('products.id', 'products.name')
             ->orderByDesc('total_revenue')
             ->limit($limit)
             ->get();
-            
-        return $products->map(function($item) {
+
+        $productModels = \App\Models\Product::whereIn('id', $rows->pluck('id'))->get()->keyBy('id');
+
+        return $rows->map(function ($item) use ($productModels) {
             return [
+                'id' => (int) $item->id,
                 'name' => $item->name,
-                'total_revenue' => (float) $item->total_revenue
+                'photo_url' => $productModels->get($item->id)?->photo_url,
+                'total_qty' => (float) $item->total_qty,
+                'total_revenue' => (float) $item->total_revenue,
             ];
         })->toArray();
     }
