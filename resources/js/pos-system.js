@@ -314,6 +314,10 @@ export function registerPosSystem(Alpine) {
                 } else if (this.editingNoteIndex !== null && this.editingNoteIndex > index) {
                     this.editingNoteIndex--;
                 }
+                if (this.cart.length === 0) {
+                    this.cashReceived = 0;
+                    this.cashReceivedFormatted = '';
+                }
             },
 
             updateQuantity(index, change) {
@@ -369,6 +373,21 @@ export function registerPosSystem(Alpine) {
                 }
             },
 
+            resetOrderState() {
+                this.cart = [];
+                this.editingNoteIndex = null;
+                this.noteDraft = '';
+                this.paymentMethod = 'cash';
+                this.cashReceived = 0;
+                this.cashReceivedFormatted = '';
+                this.discountInput = '';
+                this.discountInputFormatted = '';
+                this.shippingInput = '';
+                this.shippingInputFormatted = '';
+                this.showDiscount = false;
+                this.showShipping = false;
+            },
+
             clearCart() {
                 Swal.fire({
                     title: 'Kosongkan keranjang?',
@@ -388,15 +407,17 @@ export function registerPosSystem(Alpine) {
                     },
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        this.cart = [];
-                        this.editingNoteIndex = null;
-                        this.noteDraft = '';
+                        this.resetOrderState();
                     }
                 });
             },
 
             get subtotal() {
-                return this.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+                // Samakan pembulatan per baris dengan TransactionService::processCheckout
+                return this.cart.reduce(
+                    (total, item) => total + Math.round(Number(item.price || 0) * Number(item.quantity || 0)),
+                    0
+                );
             },
 
             get calculatedDiscount() {
@@ -406,7 +427,7 @@ export function registerPosSystem(Alpine) {
                 if (this.discountType === 'percent') {
                     discount = Math.round((input / 100) * this.subtotal);
                 } else {
-                    discount = input;
+                    discount = Math.round(input);
                 }
 
                 if (discount > this.subtotal) {
@@ -419,7 +440,7 @@ export function registerPosSystem(Alpine) {
                     }
                 }
 
-                return discount;
+                return Math.max(0, discount);
             },
 
             get taxAmount() {
@@ -429,12 +450,50 @@ export function registerPosSystem(Alpine) {
             },
 
             get total() {
-                const shipping = parseFloat(this.shippingInput) || 0;
+                const shipping = Math.round(parseFloat(this.shippingInput) || 0);
                 return Math.max(0, this.subtotal - this.calculatedDiscount) + this.taxAmount + shipping;
             },
 
             get changeAmount() {
-                return this.cashReceived - this.total;
+                return Math.round(Number(this.cashReceived || 0) - this.total);
+            },
+
+            get quickCashSuggestions() {
+                const t = Math.round(this.total);
+                if (t <= 0) return [];
+
+                const suggestions = [];
+                const addUnique = (val) => {
+                    if (val > t && !suggestions.includes(val)) {
+                        suggestions.push(val);
+                    }
+                };
+
+                const ceil50k = Math.ceil(t / 50000) * 50000;
+                const ceil100k = Math.ceil(t / 100000) * 100000;
+                addUnique(ceil50k);
+                addUnique(ceil100k);
+
+                if (suggestions.length < 2) {
+                    const base = suggestions[0] ?? ceil50k;
+                    addUnique(Math.ceil((base + 1) / 100000) * 100000);
+                }
+                if (suggestions.length < 2) {
+                    const base = suggestions[suggestions.length - 1] ?? ceil50k;
+                    addUnique(base + 50000);
+                }
+
+                return suggestions.slice(0, 2);
+            },
+
+            formatQuickCashLabel(amount) {
+                if (amount >= 1000000) {
+                    const jt = amount / 1000000;
+                    return Number.isInteger(jt)
+                        ? `${jt}jt`
+                        : `${jt.toFixed(2).replace(/\.?0+$/, '').replace('.', ',')}jt`;
+                }
+                return `${Math.round(amount / 1000)}rb`;
             },
 
             formatRupiahNumber(amount) {
@@ -565,7 +624,8 @@ export function registerPosSystem(Alpine) {
                     if (response.ok && result.success) {
                         this.pendingIdempotencyKey = null;
                         const serverTotal = Number(result.data.grand_total ?? this.total);
-                        const serverChange = this.cashReceived - serverTotal;
+                        const serverPaid = Number(result.data.amount_paid ?? (this.paymentMethod === 'cash' ? this.cashReceived : serverTotal));
+                        const serverChange = Number(result.data.change_amount ?? Math.max(0, serverPaid - serverTotal));
                         const orderLabel = result.data.order_type === 'dine_in'
                             ? ('Dine-In' + (result.data.table_number ? ` · Meja ${result.data.table_number}` : ''))
                             : (result.data.order_type === 'takeaway' ? 'Takeaway' : '');
@@ -614,7 +674,7 @@ export function registerPosSystem(Alpine) {
                                     ${this.paymentMethod === 'cash' ? `
                                     <div class="flex justify-between items-center pb-2 border-b border-slate-200">
                                         <span class="text-sm font-medium text-slate-500">Uang Diterima</span>
-                                        <span class="text-sm font-bold text-slate-700">${this.formatRupiah(this.cashReceived)}</span>
+                                        <span class="text-sm font-bold text-slate-700">${this.formatRupiah(serverPaid)}</span>
                                     </div>
                                     ` : ''}
                                     <div class="flex justify-between items-center pt-1">
@@ -656,21 +716,13 @@ export function registerPosSystem(Alpine) {
                             customClass: { popup: 'sa-popup-rounded shadow-xl' },
                         });
 
-                        this.cart = [];
+                        this.resetOrderState();
                         this.activePane = 'cart';
                         this.searchQuery = '';
                         this.customerId = '';
                         this.orderType = defaultOrderType;
                         this.tableNumber = '';
                         this.guestName = '';
-                        this.editingNoteIndex = null;
-                        this.noteDraft = '';
-                        this.discountInput = '';
-                        this.discountInputFormatted = '';
-                        this.shippingInput = '';
-                        this.shippingInputFormatted = '';
-                        this.showDiscount = false;
-                        this.showShipping = false;
                         this.mobileCartOpen = false;
                         this.refreshProducts(true);
                     } else {

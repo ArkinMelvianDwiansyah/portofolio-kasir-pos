@@ -143,7 +143,7 @@
          x-transition:leave-end="opacity-0"
          style="display: none;">
         
-        <div class="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-xl overflow-hidden mx-4" @click.away="isModalOpen = false"
+        <div class="bg-white rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-xl overflow-hidden mx-4" @click.away="isModalOpen = false"
              x-transition:enter="transition ease-out duration-200"
              x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
              x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
@@ -179,16 +179,16 @@
                                 Reset ke Default
                             </button>
                         </div>
-                        <div class="grid grid-cols-4 sm:grid-cols-5 gap-2">
+                        <div class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
                             @foreach($categoryIcons as $iconKey => $iconMeta)
                             <button type="button"
                                     @click="formIcon = formIcon === '{{ $iconKey }}' ? '' : '{{ $iconKey }}'"
                                     :class="formIcon === '{{ $iconKey }}' ? 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-2 ring-emerald-500/20' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'"
-                                    class="flex flex-col items-center justify-center gap-1.5 p-2 rounded-xl border transition-all text-center"
+                                    class="flex flex-col items-center justify-center gap-1.5 px-2 py-2.5 rounded-xl border transition-all text-center"
                                     title="{{ $iconMeta['label'] }}"
                                     aria-label="{{ $iconMeta['label'] }}">
                                 <x-category-icon :icon="$iconKey" class="w-5 h-5 shrink-0" />
-                                <span class="text-[10px] leading-tight line-clamp-1 w-full">{{ $iconMeta['label'] }}</span>
+                                <span class="text-[11px] leading-tight w-full">{{ $iconMeta['label'] }}</span>
                             </button>
                             @endforeach
                         </div>

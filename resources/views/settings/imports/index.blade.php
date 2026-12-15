@@ -7,12 +7,12 @@
 
     @include('settings.partials.tabs')
 
-    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+    <div class="space-y-6">
 
-        <!-- Kiri: Upload Form -->
-        <div class="xl:col-span-2">
+        <!-- Upload Form -->
+        <div>
             <!-- Card Upload -->
-            <div class="bg-white overflow-hidden rounded-2xl border border-slate-200/80 h-full">
+            <div class="bg-white overflow-hidden rounded-2xl border border-slate-200/80">
                 <div class="p-6 md:p-8">
                     <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
                         <div>
@@ -71,9 +71,9 @@
             </div>
         </div>
 
-        <!-- Kanan: Histori -->
-        <div class="xl:col-span-1">
-            <div class="bg-white overflow-hidden rounded-2xl border border-slate-200/80 h-full">
+        <!-- Histori Full Width -->
+        <div>
+            <div class="bg-white overflow-hidden rounded-2xl border border-slate-200/80">
                 <div class="px-6 py-4 border-b border-slate-200/80 bg-[#F8FAFC]">
                     <h3 class="text-base font-bold text-slate-900">Histori Import</h3>
                 </div>

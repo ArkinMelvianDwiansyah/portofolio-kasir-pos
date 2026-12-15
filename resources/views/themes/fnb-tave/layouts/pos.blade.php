@@ -68,8 +68,8 @@
                     </div>
                 @endif
                 <div class="min-w-0">
-                    <span class="block font-bold text-[13px] leading-tight text-slate-900 line-clamp-2">{{ $storeTitle }}</span>
-                    <span class="block text-[11px] font-medium text-sky-600 truncate">F&amp;B Point of Sale</span>
+                    <span class="block font-bold text-[12.5px] leading-snug text-slate-900 truncate" title="{{ $storeTitle }}">{{ $storeTitle }}</span>
+                    <span class="block text-[11px] font-medium text-sky-600 truncate leading-none mt-0.5">F&amp;B Point of Sale</span>
                 </div>
             </div>
 

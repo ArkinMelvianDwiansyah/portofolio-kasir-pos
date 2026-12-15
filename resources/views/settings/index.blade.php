@@ -79,7 +79,7 @@
                         <label class="block text-sm font-medium text-slate-700 mb-2">Gambar Banner Login (Besar)</label>
                         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                             <!-- Preview Box -->
-                            <div style="width: 140px; height: 80px; flex: 0 0 140px;" class="rounded-xl border-2 bg-slate-100 flex items-center justify-center overflow-hidden relative"
+                            <div style="width: 72px; height: 108px; flex: 0 0 72px;" class="rounded-xl border-2 bg-slate-100 flex items-center justify-center overflow-hidden relative"
                                  :class="bannerPreview ? 'border-emerald-200 border-solid' : 'border-dashed border-slate-200'">
                                 <template x-if="bannerPreview">
                                     <img :src="bannerPreview" class="w-full h-full object-cover">

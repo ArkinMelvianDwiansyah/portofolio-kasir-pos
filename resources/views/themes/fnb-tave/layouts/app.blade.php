@@ -50,14 +50,17 @@
     <!-- Tave Airy White Sidebar -->
     <aside :class="[
                sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',
-               sidebarCompact ? 'lg:w-20' : 'lg:w-64'
+               sidebarCompact ? 'lg:w-[72px]' : 'lg:w-64'
            ]"
            class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/90 flex flex-col shrink-0 transition-all duration-200 ease-out lg:static">
 
         <!-- Brand & Collapse -->
-        <div class="min-h-[62px] py-2 flex items-center justify-between px-3.5 border-b border-slate-100 shrink-0 gap-2">
+        <div :class="sidebarCompact ? 'lg:justify-center lg:px-2' : 'justify-between px-3'"
+             class="h-16 flex items-center border-b border-slate-200/80 shrink-0 gap-2">
             <a href="{{ auth()->user()->hasRole('Kasir') && !auth()->user()->hasRole('Owner|Admin Toko') ? route('pos.index') : route('dashboard') }}"
-               class="flex items-center gap-2.5 min-w-0 flex-1">
+               :class="sidebarCompact ? 'lg:flex-none lg:justify-center' : 'min-w-0 flex-1'"
+               class="flex items-center gap-2.5"
+               title="{{ $storeTitle }}">
                 @if(isset($globalStore) && $globalStore->logo_path)
                     <div class="w-8 h-8 rounded-lg bg-sky-50 border border-sky-200 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
                         <img src="{{ asset('storage/' . $globalStore->logo_path) }}" alt="Logo" class="w-full h-full object-contain">
@@ -68,16 +71,17 @@
                     </div>
                 @endif
                 <div x-show="!sidebarCompact" class="min-w-0">
-                    <span class="block font-bold text-[13px] leading-tight text-slate-900 line-clamp-2" title="{{ $storeTitle }}">{{ $storeTitle }}</span>
-                    <span class="block text-[10px] font-medium text-sky-600 truncate mt-0.5">F&amp;B POS Edition</span>
+                    <span class="block font-bold text-[12.5px] leading-snug text-slate-900 truncate" title="{{ $storeTitle }}">{{ $storeTitle }}</span>
+                    <span class="block text-[10.5px] font-medium text-sky-600 truncate leading-none mt-0.5">F&amp;B POS Edition</span>
                 </div>
             </a>
 
             <button type="button"
-                    @click="sidebarCompact = !sidebarCompact"
-                    class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
-                    title="Ciutkan / Lebarkan Sidebar"
-                    aria-label="Toggle Sidebar">
+                    x-show="!sidebarCompact"
+                    @click="sidebarCompact = true"
+                    class="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
+                    title="Ciutkan Sidebar"
+                    aria-label="Ciutkan Sidebar">
                 <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
             </button>
 
@@ -90,51 +94,56 @@
         </div>
 
         <!-- Grouped Menu -->
-        <nav class="flex-1 overflow-y-auto px-2.5 py-2.5 space-y-2.5">
+        <nav :class="sidebarCompact ? 'lg:px-2 lg:py-2 lg:space-y-1.5' : 'px-2.5 py-2.5 space-y-2.5'"
+             class="flex-1 overflow-y-auto px-2.5 py-2.5 space-y-2.5">
             <!-- Menu Utama -->
             <div>
                 <p x-show="!sidebarCompact" class="px-3 mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Menu Utama</p>
                 <div class="space-y-0.5">
                     @hasrole('Owner|Admin Toko')
                     <a href="{{ route('dashboard') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('dashboard') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('dashboard') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Overview">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('dashboard') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Overview</span>
                         @if(request()->routeIs('dashboard'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
                     @endhasrole
 
                     <a href="{{ route('pos.index') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('pos.index') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('pos.index') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Kasir (POS)">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('pos.index') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Kasir (POS)</span>
                         @if(request()->routeIs('pos.index'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
 
                     <a href="{{ route('transactions.index') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('transactions.*') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('transactions.*') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Riwayat Order">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('transactions.*') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Riwayat Order</span>
                         @if(request()->routeIs('transactions.*'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
 
                     @hasrole('Owner|Admin Toko')
                     <a href="{{ route('owner.display') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('owner.display') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('owner.display') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="TV Monitor">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('owner.display') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">TV Monitor</span>
                         @if(request()->routeIs('owner.display'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
                     @endhasrole
@@ -142,93 +151,105 @@
             </div>
 
             @hasrole('Owner|Admin Toko')
+            <div x-show="sidebarCompact" class="hidden lg:block w-8 mx-auto border-t border-slate-200/70"></div>
+
             <!-- Katalog & Inventori -->
             <div>
                 <p x-show="!sidebarCompact" class="px-3 mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Katalog &amp; Stok</p>
                 <div class="space-y-0.5">
                     <a href="{{ route('products.index') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('products.*') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('products.*') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Kelola Menu & Produk">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('products.*') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Kelola Menu</span>
                         @if(request()->routeIs('products.*'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
 
                     <a href="{{ route('categories.index') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('categories.*') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('categories.*') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Kategori">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('categories.*') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Kategori</span>
                         @if(request()->routeIs('categories.*'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
 
                     <a href="{{ route('units.index') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('units.*') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('units.*') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Satuan">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('units.*') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Satuan</span>
                         @if(request()->routeIs('units.*'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
 
                     <a href="{{ route('stock.index') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('stock.index') || request()->routeIs('stock.history') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('stock.index') || request()->routeIs('stock.history') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Manajemen Stok">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('stock.index') || request()->routeIs('stock.history') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Stok Bahan</span>
                         @if(request()->routeIs('stock.index') || request()->routeIs('stock.history'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
 
                     <a href="{{ route('stock-opname.index') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('stock-opname.*') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('stock-opname.*') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Stock Opname">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('stock-opname.*') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Stock Opname</span>
                         @if(request()->routeIs('stock-opname.*'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
                 </div>
             </div>
+
+            <div x-show="sidebarCompact" class="hidden lg:block w-8 mx-auto border-t border-slate-200/70"></div>
 
             <!-- Keuangan & Manajemen -->
             <div>
                 <p x-show="!sidebarCompact" class="px-3 mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">Keuangan &amp; Toko</p>
                 <div class="space-y-0.5">
                     <a href="{{ route('reports.sales') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('reports.*') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('reports.*') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Laporan">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('reports.*') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Laporan</span>
                         @if(request()->routeIs('reports.*'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
 
                     <a href="{{ route('customers.index') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('customers.*') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('customers.*') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Pelanggan">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('customers.*') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Pelanggan</span>
                         @if(request()->routeIs('customers.*'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
 
                     <a href="{{ route('settings.index') }}"
-                       class="relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] transition-colors {{ request()->routeIs('settings.*') ? 'bg-sky-50/90 text-slate-900 font-semibold border border-sky-100' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
+                       :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'gap-2.5 px-3 py-1.5'"
+                       class="relative flex items-center rounded-xl text-[13px] transition-colors {{ request()->routeIs('settings.*') ? 'bg-sky-50 text-slate-900 font-semibold border border-sky-200/80' : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 font-medium' }}"
                        title="Pengaturan">
                         <svg class="w-4 h-4 shrink-0 {{ request()->routeIs('settings.*') ? 'text-sky-600' : 'text-slate-500' }}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                         <span x-show="!sidebarCompact" class="truncate">Pengaturan</span>
                         @if(request()->routeIs('settings.*'))
-                            <span class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
+                            <span x-show="!sidebarCompact" class="absolute right-2 w-1 h-4 rounded-full bg-sky-500"></span>
                         @endif
                     </a>
                 </div>
@@ -237,22 +258,28 @@
         </nav>
 
         <!-- Bottom Profile & Logout -->
-        <div class="p-2.5 border-t border-slate-100 space-y-1.5 shrink-0">
-            <div x-show="!sidebarCompact" class="flex items-center gap-2 px-2 py-1.5 rounded-xl bg-slate-50 border border-slate-100">
+        <div :class="sidebarCompact ? 'lg:p-2 lg:space-y-1' : 'p-2.5 space-y-1.5'"
+             class="p-2.5 border-t border-slate-100 space-y-1.5 shrink-0">
+            <div :class="sidebarCompact ? 'lg:justify-center lg:p-0.5 lg:bg-transparent lg:border-transparent' : 'px-2 py-1.5 bg-slate-50 border-slate-100'"
+                 class="flex items-center gap-2 rounded-xl border transition-colors"
+                 title="{{ (auth()->user()->name ?? 'Admin') . (auth()->user()?->email ? ' (' . auth()->user()->email . ')' : '') }}">
                 @php
                     $userInitials = collect(explode(' ', trim(auth()->user()->name ?? 'Admin')))->filter()->map(fn ($p) => strtoupper(substr($p, 0, 1)))->take(2)->implode('');
                 @endphp
-                <div class="w-7 h-7 rounded-lg bg-sky-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">
+                <div class="w-8 h-8 rounded-lg bg-sky-600 text-white font-bold text-[11px] flex items-center justify-center shrink-0">
                     {{ $userInitials ?: 'A' }}
                 </div>
-                <div class="min-w-0 flex-1">
+                <div x-show="!sidebarCompact" class="min-w-0 flex-1">
                     <p class="text-xs font-semibold text-slate-900 truncate">{{ auth()->user()->name ?? 'Admin' }}</p>
                     <p class="text-[10.5px] text-slate-500 truncate">{{ auth()->user()->email ?? '' }}</p>
                 </div>
             </div>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-[13px] font-semibold text-red-600 hover:bg-red-50 transition-colors" title="Keluar">
+                <button type="submit"
+                        :class="sidebarCompact ? 'lg:justify-center lg:px-0 lg:w-9 lg:h-9 lg:mx-auto' : 'w-full gap-2.5 px-3 py-1.5'"
+                        class="flex items-center rounded-xl text-[13px] font-semibold text-red-600 hover:bg-red-50 transition-colors"
+                        title="Keluar">
                     <svg class="w-4 h-4 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                     <span x-show="!sidebarCompact">Keluar</span>
                 </button>
@@ -262,10 +289,19 @@
 
     <!-- Main Column -->
     <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
-        <header class="h-14 bg-white border-b border-slate-200/80 flex items-center justify-between px-4 lg:px-6 shrink-0 gap-3">
-            <div class="flex items-center gap-3 min-w-0">
+        <header class="h-16 bg-white border-b border-slate-200/80 flex items-center justify-between px-4 lg:px-6 shrink-0 gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
                 <button type="button" @click="sidebarOpen = true" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl lg:hidden" aria-label="Buka Menu">
                     <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <button type="button"
+                        x-show="sidebarCompact"
+                        @click="sidebarCompact = false"
+                        class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-slate-900 hover:bg-slate-50 transition-colors shrink-0"
+                        title="Lebarkan Sidebar"
+                        aria-label="Lebarkan Sidebar"
+                        style="display: none;">
+                    <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
                 </button>
                 <span class="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 truncate">
                     <span>F&amp;B POS</span>

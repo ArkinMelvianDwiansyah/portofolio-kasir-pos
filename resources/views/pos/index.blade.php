@@ -376,9 +376,12 @@
                         
                         <!-- Quick Cash Buttons -->
                         <div class="flex gap-2 mt-2">
-                            <button @click="cashReceived = total; cashReceivedFormatted = formatRupiahNumber(total)" class="flex-1 py-2 px-2 bg-slate-700 hover:bg-slate-600 rounded-lg border border-slate-600 text-xs font-semibold text-slate-300 transition-colors">Uang Pas</button>
-                            <button @click="let val = Math.ceil(total / 50000) * 50000; cashReceived = val; cashReceivedFormatted = formatRupiahNumber(val)" class="flex-1 py-2 px-2 bg-slate-700 hover:bg-slate-600 rounded-lg border border-slate-600 text-xs font-semibold text-slate-300 transition-colors">Bulat 50k</button>
-                            <button @click="let val = Math.ceil(total / 100000) * 100000; cashReceived = val; cashReceivedFormatted = formatRupiahNumber(val)" class="flex-1 py-2 px-2 bg-slate-700 hover:bg-slate-600 rounded-lg border border-slate-600 text-xs font-semibold text-slate-300 transition-colors">Bulat 100k</button>
+                            <button @click="applyQuickCash(total)" class="flex-1 py-2 px-2 bg-slate-700 hover:bg-slate-600 rounded-lg border border-slate-600 text-xs font-semibold text-slate-300 transition-colors">Uang Pas</button>
+                            <template x-for="quickAmt in quickCashSuggestions" :key="quickAmt">
+                                <button @click="applyQuickCash(quickAmt)"
+                                        class="flex-1 py-2 px-2 bg-slate-700 hover:bg-slate-600 rounded-lg border border-slate-600 text-xs font-semibold text-slate-300 transition-colors tabular-nums"
+                                        x-text="formatQuickCashLabel(quickAmt)"></button>
+                            </template>
                         </div>
                     </div>
 

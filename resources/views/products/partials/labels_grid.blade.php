@@ -27,10 +27,12 @@
     @foreach($labels as $label)
     <div class="border border-slate-400 rounded p-2 bg-white text-center flex flex-col items-center justify-between break-inside-avoid">
         <p class="text-[10px] font-bold text-slate-900 leading-tight line-clamp-2 w-full">{{ $label['name'] }}</p>
-        <div class="my-1 max-w-full overflow-hidden flex justify-center">{!! $label['svg'] !!}</div>
-        <div class="w-full flex justify-between items-center text-[9px] font-mono text-slate-700 pt-0.5 border-t border-slate-200">
-            <span class="truncate">{{ $label['code'] }}</span>
-            <span class="font-bold text-[10px] text-slate-900 shrink-0 ml-1">Rp{{ number_format($label['price'], 0, ',', '.') }}</span>
+        <div class="my-1 max-w-full overflow-hidden flex flex-col items-center">
+            {!! $label['svg'] !!}
+            <span class="text-[8.5px] font-mono tracking-wider text-slate-600 mt-0.5">{{ $label['code'] }}</span>
+        </div>
+        <div class="w-full text-center font-extrabold text-[11px] text-slate-900 pt-0.5 border-t border-slate-200 tabular-nums">
+            Rp {{ number_format($label['price'], 0, ',', '.') }}
         </div>
     </div>
     @endforeach

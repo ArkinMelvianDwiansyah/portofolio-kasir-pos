@@ -440,7 +440,7 @@
 
                 <div class="grid grid-cols-3 gap-2">
                     <button type="button"
-                            @click="paymentMethod = 'cash'; if (cashReceived < total) { cashReceived = total; cashReceivedFormatted = formatRupiahNumber(total); }"
+                            @click="paymentMethod = 'cash'"
                             :class="paymentMethod === 'cash' ? 'bg-sky-50 border-sky-500 text-sky-700 font-bold' : 'bg-[#F4F6F9] border-slate-200 text-slate-600 hover:bg-slate-100 font-medium'"
                             class="py-1.5 rounded-xl border text-xs transition-colors">
                         Tunai
@@ -492,11 +492,16 @@
                        aria-label="Nominal Tunai Diterima"
                        x-model="cashReceivedFormatted"
                        @input="formatCashInput($event)"
-                       placeholder="Nominal tunai"
+                       placeholder="Uang pas / isi nominal"
                        class="min-w-0 flex-1 px-2.5 py-1.5 text-xs font-bold text-slate-900 bg-[#F4F6F9] border border-slate-200 rounded-lg tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
                 <button type="button" @click="applyQuickCash(total)" aria-label="Uang Pas" title="Gunakan Uang Pas" class="px-2 py-1.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold hover:bg-sky-100 shrink-0">Pas</button>
-                <button type="button" @click="applyQuickCash(50000)" class="px-2 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold hover:bg-slate-200 shrink-0">50rb</button>
-                <button type="button" @click="applyQuickCash(100000)" class="px-2 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold hover:bg-slate-200 shrink-0">100rb</button>
+                <template x-for="quickAmt in quickCashSuggestions" :key="quickAmt">
+                    <button type="button"
+                            @click="applyQuickCash(quickAmt)"
+                            :title="'Bayar ' + formatRupiah(quickAmt)"
+                            class="px-2 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold hover:bg-slate-200 shrink-0 tabular-nums"
+                            x-text="formatQuickCashLabel(quickAmt)"></button>
+                </template>
             </div>
 
             <!-- Transfer Bank Selector -->
@@ -538,15 +543,15 @@
                     <span>Ongkir</span>
                     <span class="font-semibold text-slate-800 tabular-nums" x-text="formatRupiah(Number(shippingInput) || 0)"></span>
                 </div>
-                <div x-show="paymentMethod === 'cash' && cart.length > 0" style="display: none;" class="flex justify-between text-slate-600">
-                    <span x-text="cashReceived === 0 ? 'Pembayaran Tunai' : (changeAmount < 0 ? 'Kurang Bayar' : 'Kembalian')"></span>
-                    <span class="font-bold tabular-nums"
-                          :class="cashReceived === 0 ? 'text-sky-700' : (changeAmount >= 0 ? 'text-green-600' : 'text-red-600')"
-                          x-text="cashReceived === 0 ? ('Uang Pas (' + formatRupiah(total) + ')') : formatRupiah(Math.abs(changeAmount))"></span>
-                </div>
                 <div class="flex justify-between items-center pt-1.5 border-t border-slate-100">
                     <span class="text-sm font-bold text-slate-900">Total Tagihan</span>
                     <span class="text-lg font-extrabold text-slate-900 tabular-nums" x-text="formatRupiah(total)"></span>
+                </div>
+                <div x-show="paymentMethod === 'cash' && cart.length > 0" style="display: none;" class="flex justify-between text-slate-600">
+                    <span x-text="cashReceived === 0 ? 'Pembayaran Tunai' : (changeAmount < 0 ? 'Kurang Bayar' : 'Kembalian')"></span>
+                    <span class="font-bold tabular-nums"
+                          :class="cashReceived === 0 ? 'text-sky-700' : (changeAmount >= 0 ? 'text-emerald-600' : 'text-red-600')"
+                          x-text="cashReceived === 0 ? ('Uang Pas (' + formatRupiah(total) + ')') : formatRupiah(Math.abs(changeAmount))"></span>
                 </div>
             </div>
 
@@ -554,10 +559,7 @@
             <button type="button"
                     :disabled="isSubmitting || cart.length === 0 || (paymentMethod === 'cash' && cashReceived > 0 && changeAmount < 0) || (paymentMethod === 'transfer' && !selectedBankAccountId)"
                     @click="if (paymentMethod === 'cash' && cashReceived === 0) { cashReceived = total; cashReceivedFormatted = formatRupiahNumber(total); } confirmPayment()"
-                    :class="(isSubmitting || cart.length === 0 || (paymentMethod === 'cash' && cashReceived > 0 && changeAmount < 0) || (paymentMethod === 'transfer' && !selectedBankAccountId))
-                        ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                        : 'bg-sky-600 hover:bg-sky-700 text-white shadow-sm shadow-sky-600/25'"
-                    class="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                    class="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors bg-sky-600 hover:bg-sky-700 text-white shadow-sm shadow-sky-600/25 disabled:bg-slate-200 disabled:text-slate-500 disabled:shadow-none disabled:hover:bg-slate-200 disabled:cursor-not-allowed">
                 <svg x-show="isSubmitting" style="display: none;" class="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
                 <span x-text="isSubmitting ? 'Memproses...' : 'Konfirmasi &amp; Bayar'"></span>
             </button>

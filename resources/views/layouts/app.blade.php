@@ -59,8 +59,8 @@
                     </div>
                 @endif
                 <div class="min-w-0">
-                    <span class="block font-bold text-[13px] leading-tight text-white line-clamp-2">{{ isset($globalStore) && $globalStore->name ? $globalStore->name : 'NUSAINDAH' }}</span>
-                    <span class="block text-[10px] font-medium text-emerald-400">POS Retail</span>
+                    <span class="block font-bold text-[12.5px] leading-snug text-white truncate" title="{{ isset($globalStore) && $globalStore->name ? $globalStore->name : 'NUSAINDAH' }}">{{ isset($globalStore) && $globalStore->name ? $globalStore->name : 'NUSAINDAH' }}</span>
+                    <span class="block text-[10.5px] font-medium text-emerald-400 leading-none mt-0.5">POS Retail</span>
                 </div>
             </div>
             

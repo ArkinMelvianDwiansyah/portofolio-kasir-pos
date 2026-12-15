@@ -138,15 +138,17 @@
                                         <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
                                         <svg class="w-3 h-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                                     </button>
-                                    <div x-show="open"
-                                         style="display:none;"
-                                         :style="`top: ${menuTop}px; left: ${menuLeft}px;`"
-                                         x-transition
-                                         class="fixed w-48 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden z-50">
-                                        <button type="button" @click="window.open('{{ route('transactions.receipt', $trx->id) }}', 'receipt', 'width=400,height=600'); open = false" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 border-b border-slate-100 font-medium">Pop-up Browser</button>
-                                        <button type="button" @click="window.printRawReceipt('{{ $trx->id }}', 'qz'); open = false" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 border-b border-slate-100 font-medium">QZ Tray (PC)</button>
-                                        <button type="button" @click="window.printRawReceipt('{{ $trx->id }}', 'rawbt'); open = false" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 font-medium">RawBT (Android)</button>
-                                    </div>
+                                    <template x-teleport="body">
+                                        <div x-show="open"
+                                             style="display:none;"
+                                             :style="{ top: menuTop + 'px', left: menuLeft + 'px' }"
+                                             x-transition
+                                             class="fixed w-48 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden z-[70]">
+                                            <button type="button" @click="window.open('{{ route('transactions.receipt', $trx->id) }}', 'receipt', 'width=400,height=600'); open = false" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 border-b border-slate-100 font-medium">Pop-up Browser</button>
+                                            <button type="button" @click="window.printRawReceipt('{{ $trx->id }}', 'qz'); open = false" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 border-b border-slate-100 font-medium">QZ Tray (PC)</button>
+                                            <button type="button" @click="window.printRawReceipt('{{ $trx->id }}', 'rawbt'); open = false" class="w-full text-left px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 font-medium">RawBT (Android)</button>
+                                        </div>
+                                    </template>
                                 </div>
                                 <a href="{{ route('transactions.receipt', $trx->id) }}" target="_blank" class="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-lg transition-colors" title="Lihat Struk" aria-label="Lihat Struk">
                                     <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
