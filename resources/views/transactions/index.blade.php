@@ -8,12 +8,12 @@
     <!-- Header -->
     <div class="flex flex-wrap justify-between items-center gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-slate-800">Riwayat Transaksi Kasir</h1>
-            <p class="text-slate-500 mt-1">Pantau seluruh aktivitas penjualan dan cetak ulang struk.</p>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Riwayat Transaksi Kasir</h1>
+            <p class="text-sm text-slate-500 mt-1">Pantau seluruh aktivitas penjualan dan cetak ulang struk.</p>
         </div>
         <div class="flex items-center gap-3">
             <!-- Date Filter moved to filter bar -->
-            <a href="{{ route('transactions.export', request()->all()) }}" class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 rounded-lg text-sm font-medium text-slate-700 shadow-sm transition-colors whitespace-nowrap">
+            <a href="{{ route('transactions.export', request()->all()) }}" class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl text-sm font-semibold text-slate-700 shadow-xs transition-colors whitespace-nowrap">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-600"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 Unduh Laporan
             </a>
@@ -21,52 +21,52 @@
     </div>
 
     <!-- Filter Bar -->
-    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
         <form id="filterForm" method="GET" action="{{ route('transactions.index') }}">
-            <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
                 <!-- Search -->
-                <div class="relative flex-1" x-data>
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <svg class="h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
+                <div class="relative flex-1 min-w-[190px]" x-data>
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
                     </div>
                     <input type="text" name="search" value="{{ request('search') }}" 
                            @input.debounce.600ms="$event.target.form.submit()"
-                           class="block w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-lg bg-slate-50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm" 
-                           placeholder="Cari ID Transaksi...">
+                           class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl bg-slate-50 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm" 
+                           placeholder="Cari nomor struk...">
                 </div>
                 
                 <!-- Payment Method -->
-                <select name="payment_method" onchange="this.form.submit()" class="py-2.5 px-3 border border-slate-300 rounded-lg bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm lg:w-52">
-                    <option value="">Semua Metode Bayar</option>
-                    <option value="cash" {{ request('payment_method') == 'cash' ? 'selected' : '' }}>CASH</option>
+                <select name="payment_method" onchange="this.form.submit()" class="py-2.5 px-3 border border-slate-200 rounded-xl bg-slate-50 text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm font-medium w-full sm:w-auto shrink-0 whitespace-nowrap">
+                    <option value="">Semua Metode</option>
+                    <option value="cash" {{ request('payment_method') == 'cash' ? 'selected' : '' }}>Tunai</option>
                     <option value="qris" {{ request('payment_method') == 'qris' ? 'selected' : '' }}>QRIS</option>
-                    <option value="transfer" {{ request('payment_method') == 'transfer' ? 'selected' : '' }}>TRANSFER</option>
+                    <option value="transfer" {{ request('payment_method') == 'transfer' ? 'selected' : '' }}>Transfer</option>
                 </select>
                 
                 <!-- Per Page -->
-                <select name="per_page" onchange="this.form.submit()" class="py-2.5 px-3 border border-slate-300 rounded-lg bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm w-40">
+                <select name="per_page" onchange="this.form.submit()" class="py-2.5 px-3 border border-slate-200 rounded-xl bg-slate-50 text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 text-sm font-medium w-full sm:w-auto shrink-0 whitespace-nowrap">
                     <option value="10" {{ request('per_page', '10') == '10' ? 'selected' : '' }}>10 Baris</option>
                     <option value="20" {{ request('per_page') == '20' ? 'selected' : '' }}>20 Baris</option>
                     <option value="30" {{ request('per_page') == '30' ? 'selected' : '' }}>30 Baris</option>
                     <option value="40" {{ request('per_page') == '40' ? 'selected' : '' }}>40 Baris</option>
                     <option value="50" {{ request('per_page') == '50' ? 'selected' : '' }}>50 Baris</option>
-                    <option value="all" {{ request('per_page') == 'all' ? 'selected' : '' }}>Semua (Maks 250)</option>
+                    <option value="all" {{ request('per_page') == 'all' ? 'selected' : '' }}>Semua</option>
                 </select>
 
                 <!-- Date -->
-                <div class="flex items-center gap-2 border border-slate-300 rounded-lg bg-slate-50 px-3 py-2.5">
-                    <span class="text-sm text-slate-500 whitespace-nowrap">Dari</span>
-                    <input type="date" name="start_date" value="{{ request()->has('start_date') ? request('start_date') : date('Y-m-d') }}" onchange="this.form.submit()" class="border-none bg-transparent text-sm focus:ring-0 p-0 text-slate-700 flex-1 cursor-pointer">
-                    <span class="text-sm text-slate-500 whitespace-nowrap">Sampai</span>
-                    <input type="date" name="end_date" value="{{ request()->has('end_date') ? request('end_date') : date('Y-m-d') }}" onchange="this.form.submit()" class="border-none bg-transparent text-sm focus:ring-0 p-0 text-slate-700 flex-1 cursor-pointer">
+                <div class="flex items-center gap-1.5 border border-slate-200 rounded-xl bg-slate-50 px-2.5 py-2 w-full sm:w-auto shrink-0">
+                    <span class="text-xs font-medium text-slate-500 whitespace-nowrap">Dari</span>
+                    <input type="date" name="start_date" value="{{ request()->has('start_date') ? request('start_date') : date('Y-m-d') }}" onchange="this.form.submit()" class="border-none bg-transparent text-xs sm:text-sm focus:ring-0 p-0 text-slate-700 cursor-pointer">
+                    <span class="text-xs font-medium text-slate-500 whitespace-nowrap">s/d</span>
+                    <input type="date" name="end_date" value="{{ request()->has('end_date') ? request('end_date') : date('Y-m-d') }}" onchange="this.form.submit()" class="border-none bg-transparent text-xs sm:text-sm focus:ring-0 p-0 text-slate-700 cursor-pointer">
                 </div>
 
                 <!-- Buttons -->
-                <div class="flex items-center gap-2 w-full lg:w-auto">
-                    <button type="submit" class="flex-1 lg:flex-none px-5 py-2.5 bg-slate-800 text-white rounded-lg text-sm font-medium hover:bg-slate-900 transition-colors whitespace-nowrap">
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="submit" class="px-3.5 py-2.5 bg-emerald-500 text-white rounded-xl text-sm font-semibold hover:bg-emerald-600 transition-colors whitespace-nowrap">
                         Filter
                     </button>
-                    <a href="{{ route('transactions.index') }}" class="flex-1 lg:flex-none px-5 py-2.5 bg-white border border-slate-300 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors whitespace-nowrap text-center">
+                    <a href="{{ route('transactions.index') }}" class="px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap text-center">
                         Reset
                     </a>
                 </div>
@@ -75,24 +75,24 @@
     </div>
 
     <!-- Data Table -->
-    <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left text-slate-500">
-                <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+            <table class="w-full text-sm text-left text-slate-600">
+                <thead class="text-[11px] text-slate-500 uppercase tracking-wider bg-slate-50 border-b border-slate-200">
                     <tr>
-                        <th scope="col" class="px-6 py-4 font-semibold">ID Transaksi</th>
-                        <th scope="col" class="px-6 py-4 font-semibold">Tanggal & Waktu</th>
-                        <th scope="col" class="px-6 py-4 font-semibold">Kasir</th>
-                        <th scope="col" class="px-6 py-4 font-semibold">Metode Bayar</th>
-                        <th scope="col" class="px-6 py-4 font-semibold text-right">Total Transaksi</th>
-                        <th scope="col" class="px-6 py-4 font-semibold text-right">Aksi</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">ID Transaksi</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Tanggal &amp; Waktu</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Kasir</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Metode Bayar</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold text-right">Total Transaksi</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
                     
                     @forelse($transactions as $trx)
                     <tr class="hover:bg-slate-50/70 transition-colors">
-                        <td class="px-6 py-4 font-medium text-slate-800">
+                        <td class="px-6 py-3.5 font-semibold text-slate-900 whitespace-nowrap">
                             <div>{{ $trx->receipt_number }}</div>
                             @if($trx->order_type_label || $trx->guest_name)
                                 <div class="flex flex-wrap items-center gap-1.5 mt-1">
@@ -107,16 +107,16 @@
                                 </div>
                             @endif
                         </td>
-                        <td class="px-6 py-4">
-                            {{ $trx->created_at->format('d M Y - H:i') }}
+                        <td class="px-6 py-3.5 whitespace-nowrap tabular-nums text-slate-600">
+                            {{ $trx->created_at->format('d M Y · H:i') }}
                         </td>
-                        <td class="px-6 py-4">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+                        <td class="px-6 py-3.5 whitespace-nowrap">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                                 {{ $trx->user->name ?? 'Kasir' }}
                             </span>
                         </td>
-                        <td class="px-6 py-4">
+                        <td class="px-6 py-3.5 whitespace-nowrap">
                             @if($trx->payment_method == 'cash')
                                 <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/20 uppercase">CASH</span>
                             @elseif($trx->payment_method == 'qris')
@@ -125,7 +125,7 @@
                                 <span class="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-purple-50 text-purple-700 ring-1 ring-purple-600/20 uppercase">{{ $trx->payment_method === 'transfer' && $trx->storeBankAccount ? 'TRANSFER (' . $trx->storeBankAccount->bank_name . ')' : $trx->payment_method }}</span>
                             @endif
                         </td>
-                        <td class="px-6 py-4 text-right font-bold text-emerald-600">
+                        <td class="px-6 py-3.5 text-right font-bold text-emerald-600 whitespace-nowrap tabular-nums">
                             Rp {{ number_format($trx->grand_total, 0, ',', '.') }}
                         </td>
                         <td class="px-6 py-4 text-right">

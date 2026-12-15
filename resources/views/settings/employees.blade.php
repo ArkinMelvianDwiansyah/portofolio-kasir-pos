@@ -68,12 +68,12 @@
         <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left text-slate-600">
-                <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
+                <thead class="text-[11px] text-slate-500 uppercase tracking-wider bg-[#F8FAFC] border-b border-slate-200/80">
                     <tr>
-                        <th scope="col" class="px-6 py-3.5 font-bold">Karyawan</th>
-                        <th scope="col" class="px-6 py-3.5 font-bold">Role</th>
-                        <th scope="col" class="px-6 py-3.5 font-bold text-center">Status</th>
-                        <th scope="col" class="px-6 py-3.5 font-bold text-right">Aksi</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Karyawan</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Role</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold text-center">Status</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

@@ -90,7 +90,7 @@
 
     <!-- Filter & Search -->
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
-        <form @submit.prevent class="w-full flex flex-col md:flex-row gap-3">
+        <form @submit.prevent class="w-full flex flex-col md:flex-row md:items-center gap-3">
             <div class="relative w-full flex-1">
                 <label for="stock-search" class="sr-only">Cari produk atau SKU</label>
                 <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-400">
@@ -102,14 +102,14 @@
             </div>
             
             <!-- Status Filter -->
-            <select x-model="statusFilter" class="bg-[#F8FAFC] border border-slate-200 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block w-full md:w-48 shrink-0 p-2.5 font-medium">
+            <select x-model="statusFilter" class="bg-[#F8FAFC] border border-slate-200 text-slate-800 text-sm rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 w-full md:w-48 shrink-0 px-3 py-2.5 font-medium">
                 <option value="">Semua Status Stok</option>
                 <option value="aman">Stok Aman</option>
                 <option value="menipis">Stok Menipis</option>
                 <option value="habis">Stok Habis</option>
             </select>
             
-            <select x-model="perPage" class="bg-[#F8FAFC] border border-slate-200 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block w-full md:w-40 shrink-0 p-2.5 font-medium">
+            <select x-model="perPage" class="bg-[#F8FAFC] border border-slate-200 text-slate-800 text-sm rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 w-full md:w-40 shrink-0 px-3 py-2.5 font-medium">
                 <option value="10">10 Baris</option>
                 <option value="20">20 Baris</option>
                 <option value="30">30 Baris</option>
@@ -133,12 +133,12 @@
         <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left text-slate-600">
-                    <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
+                    <thead class="text-[11px] text-slate-500 uppercase tracking-wider bg-[#F8FAFC] border-b border-slate-200/80">
                         <tr>
-                            <th scope="col" class="px-6 py-3.5 font-bold">Produk</th>
-                            <th scope="col" class="px-6 py-3.5 font-bold text-center">Stok Sistem</th>
-                            <th scope="col" class="px-6 py-3.5 font-bold text-center">Update Terakhir</th>
-                            <th scope="col" class="px-6 py-3.5 font-bold text-right">Penyesuaian</th>
+                            <th scope="col" class="px-6 py-3.5 font-semibold">Produk</th>
+                            <th scope="col" class="px-6 py-3.5 font-semibold text-center">Stok Sistem</th>
+                            <th scope="col" class="px-6 py-3.5 font-semibold text-center">Update Terakhir</th>
+                            <th scope="col" class="px-6 py-3.5 font-semibold text-right">Penyesuaian</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">

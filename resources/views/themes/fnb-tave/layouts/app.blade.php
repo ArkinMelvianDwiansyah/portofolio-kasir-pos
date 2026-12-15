@@ -55,7 +55,7 @@
            class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200/90 flex flex-col shrink-0 transition-all duration-200 ease-out lg:static">
 
         <!-- Brand & Collapse -->
-        <div class="h-14 flex items-center justify-between px-3.5 border-b border-slate-100 shrink-0 gap-2">
+        <div class="min-h-[62px] py-2 flex items-center justify-between px-3.5 border-b border-slate-100 shrink-0 gap-2">
             <a href="{{ auth()->user()->hasRole('Kasir') && !auth()->user()->hasRole('Owner|Admin Toko') ? route('pos.index') : route('dashboard') }}"
                class="flex items-center gap-2.5 min-w-0 flex-1">
                 @if(isset($globalStore) && $globalStore->logo_path)
@@ -63,13 +63,13 @@
                         <img src="{{ asset('storage/' . $globalStore->logo_path) }}" alt="Logo" class="w-full h-full object-contain">
                     </div>
                 @else
-                    <div class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center shadow-sm shadow-sky-600/20 shrink-0 font-extrabold text-xs">
+                    <div class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center shadow-sm shadow-sky-600/20 shrink-0 font-bold text-xs">
                         {{ strtoupper(substr($storeTitle, 0, 1)) }}
                     </div>
                 @endif
                 <div x-show="!sidebarCompact" class="min-w-0">
                     <span class="block font-bold text-[13px] leading-tight text-slate-900 line-clamp-2" title="{{ $storeTitle }}">{{ $storeTitle }}</span>
-                    <span class="block text-[10.5px] font-medium text-sky-600 truncate">F&amp;B POS Edition</span>
+                    <span class="block text-[10px] font-medium text-sky-600 truncate mt-0.5">F&amp;B POS Edition</span>
                 </div>
             </a>
 
@@ -267,7 +267,12 @@
                 <button type="button" @click="sidebarOpen = true" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl lg:hidden" aria-label="Buka Menu">
                     <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                 </button>
-                <h2 class="text-base lg:text-lg font-bold text-slate-900 truncate">@yield('title', 'Dashboard')</h2>
+                <span class="hidden lg:inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 truncate">
+                    <span>F&amp;B POS</span>
+                    <span class="text-slate-300">/</span>
+                    <span class="text-slate-800 font-semibold">@yield('title', 'Overview')</span>
+                </span>
+                <h2 class="lg:hidden text-base font-bold text-slate-900 truncate">@yield('title', 'Dashboard')</h2>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 shrink-0">

@@ -31,62 +31,53 @@
     </div>
 
     <!-- Summary Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         
         <!-- Total Pendapatan -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 relative overflow-hidden group hover:border-emerald-500 transition-colors">
-            <div class="absolute -right-4 -top-4 w-24 h-24 bg-emerald-50 rounded-full group-hover:scale-150 transition-transform duration-500 ease-out z-0"></div>
-            <div class="relative z-10 flex flex-col h-full">
-                <div class="w-11 h-11 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pendapatan</span>
+                <div class="w-9 h-9 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-xl flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                 </div>
-                <h3 class="text-slate-500 text-sm font-medium mb-1">Total Pendapatan</h3>
-                <p class="text-3xl font-extrabold text-slate-900 tracking-tight tabular-nums">Rp {{ number_format($totalProductRevenue, 0, ',', '.') }}</p>
-                @if(isset($totalShipping) && $totalShipping > 0)
-                <p class="text-xs text-blue-500 font-medium mt-1">+ Rp {{ number_format($totalShipping, 0, ',', '.') }} (Ongkir)</p>
-                @else
-                <div class="mb-4"></div>
-                @endif
-                <div class="mt-auto pt-4 border-t border-slate-100">
-                    <p class="text-sm text-slate-500 flex items-center gap-1">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        Periode: {{ $startDate->format('d M') }} - {{ $endDate->format('d M Y') }}
-                    </p>
-                </div>
+            </div>
+            <p class="text-2xl font-bold text-slate-900 tracking-tight tabular-nums mt-3">Rp {{ number_format($totalProductRevenue, 0, ',', '.') }}</p>
+            @if(isset($totalShipping) && $totalShipping > 0)
+                <p class="text-xs text-blue-600 font-medium mt-1 tabular-nums">+ Rp {{ number_format($totalShipping, 0, ',', '.') }} (Ongkir)</p>
+            @endif
+            <div class="mt-3 pt-3 border-t border-slate-100">
+                <p class="text-xs text-slate-500 flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Periode: {{ $startDate->format('d M') }} &ndash; {{ $endDate->format('d M Y') }}
+                </p>
             </div>
         </div>
 
         <!-- Total Transaksi -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group hover:border-blue-500 transition-colors">
-            <div class="absolute -right-4 -top-4 w-24 h-24 bg-blue-50 rounded-full group-hover:scale-150 transition-transform duration-500 ease-out z-0"></div>
-            <div class="relative z-10 flex flex-col h-full">
-                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Transaksi</span>
+                <div class="w-9 h-9 bg-blue-50 text-blue-600 border border-blue-100 rounded-xl flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                 </div>
-                <h3 class="text-slate-500 font-medium mb-1">Total Transaksi Selesai</h3>
-                <p class="text-3xl font-black text-slate-800 tracking-tight">{{ number_format($totalTransactions) }} <span class="text-lg text-slate-400 font-medium">struk</span></p>
-                <div class="mt-4 pt-4 border-t border-slate-100">
-                    <p class="text-sm text-slate-500 flex items-center gap-1">
-                        Dari semua metode pembayaran
-                    </p>
-                </div>
+            </div>
+            <p class="text-2xl font-bold text-slate-900 tracking-tight tabular-nums mt-3">{{ number_format($totalTransactions) }} <span class="text-sm text-slate-500 font-semibold">struk</span></p>
+            <div class="mt-3 pt-3 border-t border-slate-100">
+                <p class="text-xs text-slate-500">Dari semua metode pembayaran</p>
             </div>
         </div>
 
         <!-- Rata-rata per Transaksi -->
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group hover:border-amber-500 transition-colors">
-            <div class="absolute -right-4 -top-4 w-24 h-24 bg-amber-50 rounded-full group-hover:scale-150 transition-transform duration-500 ease-out z-0"></div>
-            <div class="relative z-10 flex flex-col h-full">
-                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-4">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Rata-Rata Order</span>
+                <div class="w-9 h-9 bg-amber-50 text-amber-600 border border-amber-100 rounded-xl flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
                 </div>
-                <h3 class="text-slate-500 font-medium mb-1">Rata-Rata Nilai Belanja</h3>
-                <p class="text-3xl font-black text-slate-800 tracking-tight">Rp {{ $totalTransactions > 0 ? number_format($totalRevenue / $totalTransactions, 0, ',', '.') : '0' }}</p>
-                <div class="mt-4 pt-4 border-t border-slate-100">
-                    <p class="text-sm text-slate-500 flex items-center gap-1">
-                        Per satu kali checkout
-                    </p>
-                </div>
+            </div>
+            <p class="text-2xl font-bold text-slate-900 tracking-tight tabular-nums mt-3">Rp {{ $totalTransactions > 0 ? number_format($totalRevenue / $totalTransactions, 0, ',', '.') : '0' }}</p>
+            <div class="mt-3 pt-3 border-t border-slate-100">
+                <p class="text-xs text-slate-500">Per satu kali checkout</p>
             </div>
         </div>
     </div>
@@ -121,33 +112,33 @@
             
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left text-slate-600">
-                    <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
+                    <thead class="text-[11px] text-slate-500 uppercase tracking-wider bg-[#F8FAFC] border-b border-slate-200/80">
                         <tr>
-                            <th scope="col" class="px-6 py-3.5 font-bold">Tanggal &amp; Waktu</th>
-                            <th scope="col" class="px-6 py-3.5 font-bold">No. Struk</th>
-                            <th scope="col" class="px-6 py-3.5 font-bold">Pelanggan</th>
-                            <th scope="col" class="px-6 py-3.5 font-bold">Metode</th>
-                            <th scope="col" class="px-6 py-3.5 font-bold text-right">Total</th>
+                            <th scope="col" class="px-4 py-3 font-semibold whitespace-nowrap">Waktu</th>
+                            <th scope="col" class="px-4 py-3 font-semibold whitespace-nowrap">No. Struk</th>
+                            <th scope="col" class="px-4 py-3 font-semibold whitespace-nowrap">Pelanggan</th>
+                            <th scope="col" class="px-4 py-3 font-semibold whitespace-nowrap">Metode</th>
+                            <th scope="col" class="px-4 py-3 font-semibold text-right whitespace-nowrap">Total</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100">
                         @forelse($transactions as $tx)
                         <tr class="hover:bg-slate-50/70">
-                            <td class="px-6 py-3 whitespace-nowrap text-slate-600">
+                            <td class="px-4 py-3 whitespace-nowrap tabular-nums text-slate-600 text-xs sm:text-sm">
                                 {{ $tx->created_at->format('d/m/Y') }} <span class="text-slate-400 text-xs ml-1">{{ $tx->created_at->format('H:i') }}</span>
                             </td>
-                            <td class="px-6 py-3 font-medium text-slate-800">
+                            <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap tabular-nums">
                                 <a href="{{ route('transactions.receipt', $tx->id) }}" target="_blank" class="hover:text-emerald-600 underline decoration-dashed underline-offset-4">
                                     {{ $tx->receipt_number }}
                                 </a>
                             </td>
-                            <td class="px-6 py-3">
+                            <td class="px-4 py-3 whitespace-nowrap">
                                 {{ $tx->customer->name ?? 'Umum' }}
                             </td>
-                            <td class="px-6 py-3">
+                            <td class="px-4 py-3 whitespace-nowrap">
                                 <span class="uppercase text-xs font-bold">{{ $tx->payment_method === 'transfer' && $tx->storeBankAccount ? 'TRANSFER (' . $tx->storeBankAccount->bank_name . ')' : $tx->payment_method }}</span>
                             </td>
-                            <td class="px-6 py-3 text-right font-semibold text-slate-800">
+                            <td class="px-4 py-3 text-right font-bold text-slate-900 whitespace-nowrap tabular-nums">
                                 Rp {{ number_format($tx->grand_total, 0, ',', '.') }}
                             </td>
                         </tr>

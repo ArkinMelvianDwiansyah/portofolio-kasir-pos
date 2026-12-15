@@ -10,7 +10,7 @@ $tabs = [
         'route' => 'settings.receipt',
     ],
     [
-        'name' => 'Metode Pembayaran',
+        'name' => 'Pembayaran',
         'route' => 'settings.payment',
     ],
     [
@@ -29,7 +29,7 @@ $tabs = [
 
 if (auth()->user()?->hasRole('Owner')) {
     array_splice($tabs, 1, 0, [[
-        'name' => 'Akun Karyawan',
+        'name' => 'Karyawan',
         'route' => 'settings.employees.index',
     ]]);
     $tabs[] = [
@@ -37,27 +37,27 @@ if (auth()->user()?->hasRole('Owner')) {
         'route' => 'settings.activity-logs.index',
     ];
     $tabs[] = [
-        'name' => 'Backup Database',
+        'name' => 'Backup DB',
         'route' => 'settings.backup.index',
     ];
 }
 @endphp
 
 <!-- Header Page -->
-<div class="mb-5">
+<div class="mb-4">
     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Pengaturan Sistem</h1>
     <p class="text-sm text-slate-600 mt-1">Kelola identitas toko, akun karyawan, printer struk, pajak, audit aktivitas, dan cadangan sistem.</p>
 </div>
 
 <!-- Tabs Navigation -->
-<div class="bg-white p-1.5 rounded-2xl border border-slate-200/80 flex flex-wrap gap-1 mb-6">
+<div class="bg-white p-1 rounded-2xl border border-slate-200/80 flex flex-wrap gap-0.5 mb-5">
     @foreach($tabs as $tab)
         @php
             $isActive = $currentRoute === $tab['route'];
         @endphp
 
         <a href="{{ route($tab['route']) }}" 
-           class="px-3.5 py-2 rounded-xl text-[13px] font-semibold transition-all duration-150 whitespace-nowrap {{ $isActive ? 'bg-emerald-500 text-white shadow-sm shadow-emerald-500/20' : 'text-slate-600 hover:text-slate-900 hover:bg-[#F4F6F9]' }}">
+           class="px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all duration-150 whitespace-nowrap {{ $isActive ? 'bg-emerald-500 text-white shadow-xs shadow-emerald-500/20' : 'text-slate-600 hover:text-slate-900 hover:bg-[#F4F6F9]' }}">
             {{ $tab['name'] }}
         </a>
     @endforeach

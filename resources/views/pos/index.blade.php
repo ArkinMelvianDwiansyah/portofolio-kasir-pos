@@ -50,7 +50,7 @@
 
         <!-- Grid Produk -->
         <div class="flex-1 p-3 sm:p-4 overflow-y-auto bg-slate-900/50">
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-4 pb-24 lg:pb-4">
                 
                 <template x-for="product in paginatedProducts" :key="product.id">
                     <div :class="product.stock == 0 ? 'card-empty shadow-none' : 'bg-slate-800 border-slate-700 hover:border-emerald-500 hover:shadow-[0_0_15px_rgba(16,185,129,0.2)]'" class="rounded-xl border overflow-hidden transition-all group flex flex-col h-full relative">
@@ -242,7 +242,7 @@
             <div class="p-5 border-t border-slate-700 bg-slate-900 shadow-[0_-10px_20px_rgba(0,0,0,0.2)]">
                 <div class="mb-4">
                     <label class="block text-xs font-medium text-slate-400 mb-1">Pelanggan (Opsional)</label>
-                    <select x-model="customerId" class="block w-full px-3 py-2 border border-slate-700 bg-slate-800 text-slate-100 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 text-sm">
+                    <select x-model="customerId" class="w-full px-3 py-2 border border-slate-700 bg-slate-800 text-slate-100 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 text-sm">
                         <option value="">-- Pelanggan Umum --</option>
                         @foreach($customers as $customer)
                             <option value="{{ $customer->id }}">{{ $customer->name }} ({{ $customer->phone ?? 'Tidak ada No HP' }})</option>

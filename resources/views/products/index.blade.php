@@ -128,19 +128,19 @@
     </div>
 
     <!-- Filter & Search Bar -->
-    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-4 justify-between items-center">
-        <form @submit.prevent class="w-full flex-1 flex flex-col md:flex-row gap-4">
-            <div class="relative w-full md:w-96">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="h-4 w-4 text-slate-400" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
+        <form @submit.prevent class="w-full flex flex-col md:flex-row md:items-center gap-3">
+            <div class="relative w-full flex-1">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
                 </div>
                 <input type="text" x-model.debounce.500ms="searchQuery"
-                       class="block w-full pl-9 pr-3 py-2.5 border border-slate-300 rounded-lg bg-slate-50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm transition-all" 
+                       class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl bg-slate-50 text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm transition-all" 
                        placeholder="Cari nama, SKU, atau barcode...">
             </div>
             
-            <div class="w-full md:w-64">
-                <select x-model="statusFilter" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm transition-all cursor-pointer">
+            <div class="w-full md:w-56 shrink-0">
+                <select x-model="statusFilter" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm transition-all cursor-pointer font-medium">
                     <option value="">Semua Kategori</option>
                     @foreach($categories as $category)
                         <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -148,8 +148,8 @@
                 </select>
             </div>
             
-            <div class="w-full md:w-40">
-                <select x-model="perPage" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm transition-all cursor-pointer">
+            <div class="w-full md:w-40 shrink-0">
+                <select x-model="perPage" class="w-full px-3 py-2.5 border border-slate-200 rounded-xl bg-slate-50 text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm transition-all cursor-pointer font-medium">
                     <option value="10">10 Baris</option>
                     <option value="20">20 Baris</option>
                     <option value="30">30 Baris</option>
@@ -171,16 +171,16 @@
             </svg>
         </div>
         
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
         <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left text-slate-500">
-                <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+            <table class="w-full text-sm text-left text-slate-600">
+                <thead class="text-[11px] text-slate-500 uppercase tracking-wider bg-slate-50 border-b border-slate-200">
                     <tr>
-                        <th scope="col" class="px-6 py-4 font-semibold">Info Produk</th>
-                        <th scope="col" class="px-6 py-4 font-semibold">Kategori</th>
-                        <th scope="col" class="px-6 py-4 font-semibold">Harga Jual</th>
-                        <th scope="col" class="px-6 py-4 font-semibold text-center">Stok</th>
-                        <th scope="col" class="px-6 py-4 font-semibold text-right">Aksi</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Info Produk</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Kategori</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Harga Jual</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold text-center">Stok</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

@@ -12,7 +12,7 @@
     <div class="flex-1 min-w-0 flex flex-col h-full bg-[#F6F8FB] overflow-hidden">
 
         <!-- Top Bar -->
-        <header class="h-16 bg-white border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0">
+        <header class="h-16 bg-white border-b border-slate-200/80 px-5 sm:px-6 flex items-center justify-between gap-3 shrink-0">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <button type="button"
                         @click="posNavOpen = true"
@@ -62,7 +62,7 @@
         </header>
 
         <!-- Category Tabs (Tave Clean Rectangular Pills) -->
-        <div class="bg-white border-b border-slate-200/80 px-4 sm:px-6 py-3 shrink-0">
+        <div class="bg-white border-b border-slate-200/80 px-5 sm:px-6 py-3 shrink-0">
             <div class="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-0.5">
                 <button type="button"
                         @click="selectedCategory = 'all'"
@@ -85,7 +85,7 @@
         </div>
 
         <!-- Product Grid -->
-        <div class="flex-1 overflow-y-auto p-4 sm:p-5">
+        <div class="flex-1 overflow-y-auto px-5 sm:px-6 py-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 pb-24 lg:pb-4">
                 <template x-for="product in paginatedProducts" :key="product.id">
                     <article class="bg-white rounded-2xl border p-4 flex flex-col transition-all relative group"
@@ -138,7 +138,7 @@
                         <!-- Bottom Row -->
                         <div class="mt-auto pt-3 flex items-end justify-between gap-2">
                             <div class="min-w-0 flex-1">
-                                <h2 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2" x-text="product.name"></h2>
+                                <h2 class="text-sm font-bold text-slate-900 leading-snug line-clamp-2 min-h-[38px]" x-text="product.name"></h2>
                                 <p class="text-sm font-bold text-slate-700 tabular-nums mt-0.5" x-text="formatRupiah(product.price)"></p>
                             </div>
 
@@ -245,17 +245,17 @@
            class="fixed inset-y-0 right-0 z-50 w-full sm:w-[390px] lg:static lg:w-[355px] xl:w-[380px] bg-white border-l border-slate-200/90 flex flex-col shrink-0 transition-transform duration-200 ease-out h-full">
 
         <!-- Header -->
-        <div class="h-16 px-5 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+        <div class="h-14 px-4 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
-                <h2 class="text-base font-bold text-slate-900">Detail Order</h2>
-                <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md tabular-nums">#Shift-{{ $activeShift->id }}</span>
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Detail Order</h2>
+                <span class="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md tabular-nums">#Shift-{{ $activeShift->id }}</span>
             </div>
             <div class="flex items-center gap-1.5">
                 <button type="button"
                         x-show="cart.length > 0"
                         @click="clearCart()"
                         style="display: none;"
-                        class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors">
+                        class="px-2 py-1 rounded-lg text-xs font-semibold text-red-600 hover:bg-red-50 transition-colors">
                     Kosongkan
                 </button>
                 <button type="button"
@@ -268,48 +268,48 @@
         </div>
 
         <!-- F&B Order Context: Dine-In / Takeaway + Tamu / Meja -->
-        <div class="px-5 py-3.5 border-b border-slate-100 space-y-3 shrink-0 bg-white">
+        <div class="px-4 py-2.5 border-b border-slate-100 space-y-2 shrink-0 bg-white">
             <div class="bg-[#F4F6F9] p-1 rounded-xl grid grid-cols-2 gap-1" role="group" aria-label="Tipe Order">
                 <button type="button"
                         @click="setOrderType('dine_in')"
                         :class="orderType === 'dine_in' ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-semibold' : 'text-slate-600 hover:text-slate-900 font-medium'"
-                        class="py-2 rounded-lg text-xs sm:text-sm transition-all">
+                        class="py-1.5 rounded-lg text-xs transition-all">
                     Dine-In
                 </button>
                 <button type="button"
                         @click="setOrderType('takeaway')"
                         :class="orderType === 'takeaway' ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-semibold' : 'text-slate-600 hover:text-slate-900 font-medium'"
-                        class="py-2 rounded-lg text-xs sm:text-sm transition-all">
+                        class="py-1.5 rounded-lg text-xs transition-all">
                     Takeaway
                 </button>
             </div>
 
-            <div class="grid gap-2.5" :class="orderType === 'dine_in' ? 'grid-cols-3' : 'grid-cols-1'">
+            <div class="grid gap-2" :class="orderType === 'dine_in' ? 'grid-cols-3' : 'grid-cols-1'">
                 <div :class="orderType === 'dine_in' ? 'col-span-2' : 'col-span-1'">
-                    <label for="fnb-guest-name" class="block text-xs font-semibold text-slate-600 mb-1">Nama Tamu</label>
+                    <label for="fnb-guest-name" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Nama Tamu</label>
                     <input id="fnb-guest-name"
                            type="text"
                            x-model="guestName"
                            placeholder="Misal: Daffa / Umum"
-                           class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                           class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
                 </div>
 
                 <div x-show="orderType === 'dine_in'">
-                    <label for="fnb-table-number" class="block text-xs font-semibold text-slate-600 mb-1">No. Meja</label>
+                    <label for="fnb-table-number" class="block text-[11px] font-semibold text-slate-600 mb-0.5">No. Meja</label>
                     <input id="fnb-table-number"
                            type="text"
                            x-model="tableNumber"
                            placeholder="M-04"
-                           class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                           class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
                 </div>
             </div>
 
             @if($customers->count() > 0)
             <div>
-                <label for="fnb-customer-member" class="block text-[11px] font-medium text-slate-500 mb-1">Pelanggan Terdaftar (Opsional)</label>
+                <label for="fnb-customer-member" class="block text-[11px] font-medium text-slate-500 mb-0.5">Pelanggan Terdaftar (Opsional)</label>
                 <select id="fnb-customer-member"
                         x-model="customerId"
-                        class="w-full px-3 py-1.5 text-xs bg-[#F4F6F9] border border-slate-200 rounded-lg text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        class="w-full px-2.5 py-1.5 text-xs bg-[#F4F6F9] border border-slate-200 rounded-lg text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
                     <option value="">Pelanggan Umum (Non-Member)</option>
                     @foreach($customers as $customer)
                         <option value="{{ $customer->id }}">{{ $customer->name }}{{ $customer->phone ? ' — ' . $customer->phone : '' }}</option>
@@ -320,22 +320,22 @@
         </div>
 
         <!-- Daftar Pesanan (Cart Items) -->
-        <div class="flex-1 overflow-y-auto px-5 py-3 space-y-2.5">
+        <div class="flex-1 min-h-[190px] overflow-y-auto px-4 py-2.5 space-y-2">
             <div class="flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Daftar Pesanan</h3>
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Daftar Pesanan</h3>
                 <span class="text-xs font-semibold text-slate-600 tabular-nums" x-text="totalItemsCount + ' item'"></span>
             </div>
 
             <template x-if="cart.length === 0">
-                <div class="py-10 text-center px-4 rounded-2xl border border-dashed border-slate-200 bg-[#F8FAFC]">
-                    <svg class="w-10 h-10 mx-auto text-slate-300 mb-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <div class="py-8 text-center px-4 rounded-2xl border border-dashed border-slate-200 bg-[#F8FAFC]">
+                    <svg class="w-9 h-9 mx-auto text-slate-300 mb-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
                     <p class="text-sm font-semibold text-slate-700">Belum ada pesanan</p>
                     <p class="text-xs text-slate-500 mt-1">Ketuk tombol + pada kartu menu untuk menambahkan item.</p>
                 </div>
             </template>
 
             <template x-for="(item, index) in cart" :key="item.cartId">
-                <div class="p-3 rounded-xl border border-slate-200/80 bg-white space-y-2">
+                <div class="p-2.5 rounded-xl border border-slate-200/80 bg-white space-y-2">
                     <div class="flex items-start gap-3">
                         <div class="w-11 h-11 rounded-xl bg-[#F4F6F9] border border-slate-100 overflow-hidden flex items-center justify-center shrink-0">
                             <template x-if="item.photo_url">
@@ -389,6 +389,7 @@
 
                     <!-- Inline Note Editor -->
                     <div x-show="editingNoteIndex === index"
+                         x-effect="if (editingNoteIndex === index) $nextTick(() => $el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }))"
                          x-transition
                          style="display: none;"
                          class="pt-2 border-t border-slate-100 space-y-2">
@@ -421,7 +422,7 @@
         </div>
 
         <!-- Payment & Summary Footer -->
-        <div class="border-t border-slate-200/80 bg-white px-5 py-4 space-y-3 shrink-0">
+        <div class="border-t border-slate-200/80 bg-white px-4 py-3 space-y-2 shrink-0">
             <!-- Payment Method -->
             <div>
                 <div class="flex items-center justify-between mb-1.5">
@@ -441,19 +442,19 @@
                     <button type="button"
                             @click="paymentMethod = 'cash'; if (cashReceived < total) { cashReceived = total; cashReceivedFormatted = formatRupiahNumber(total); }"
                             :class="paymentMethod === 'cash' ? 'bg-sky-50 border-sky-500 text-sky-700 font-bold' : 'bg-[#F4F6F9] border-slate-200 text-slate-600 hover:bg-slate-100 font-medium'"
-                            class="py-2 rounded-xl border text-xs transition-colors">
+                            class="py-1.5 rounded-xl border text-xs transition-colors">
                         Tunai
                     </button>
                     <button type="button"
                             @click="paymentMethod = 'qris'"
                             :class="paymentMethod === 'qris' ? 'bg-sky-50 border-sky-500 text-sky-700 font-bold' : 'bg-[#F4F6F9] border-slate-200 text-slate-600 hover:bg-slate-100 font-medium'"
-                            class="py-2 rounded-xl border text-xs transition-colors">
+                            class="py-1.5 rounded-xl border text-xs transition-colors">
                         QRIS
                     </button>
                     <button type="button"
                             @click="paymentMethod = 'transfer'"
                             :class="paymentMethod === 'transfer' ? 'bg-sky-50 border-sky-500 text-sky-700 font-bold' : 'bg-[#F4F6F9] border-slate-200 text-slate-600 hover:bg-slate-100 font-medium'"
-                            class="py-2 rounded-xl border text-xs transition-colors">
+                            class="py-1.5 rounded-xl border text-xs transition-colors">
                         Transfer
                     </button>
                 </div>
@@ -485,21 +486,17 @@
             </div>
 
             <!-- Cash Input -->
-            <div x-show="paymentMethod === 'cash' && cart.length > 0" style="display: none;" class="space-y-1.5">
-                <div class="flex items-center gap-2">
-                    <label for="fnb-cash-input" class="text-xs font-semibold text-slate-600 shrink-0">Tunai:</label>
-                    <input id="fnb-cash-input"
-                           type="text"
-                           x-model="cashReceivedFormatted"
-                           @input="formatCashInput($event)"
-                           placeholder="Jumlah diterima"
-                           class="flex-1 px-2.5 py-1.5 text-sm font-bold text-slate-900 bg-[#F4F6F9] border border-slate-200 rounded-lg tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                    <button type="button" @click="applyQuickCash(total)" class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold hover:bg-sky-100">Uang Pas</button>
-                    <button type="button" @click="applyQuickCash(50000)" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold hover:bg-slate-200">Rp 50rb</button>
-                    <button type="button" @click="applyQuickCash(100000)" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold hover:bg-slate-200">Rp 100rb</button>
-                </div>
+            <div x-show="paymentMethod === 'cash' && cart.length > 0" style="display: none;" class="flex items-center gap-1.5">
+                <input id="fnb-cash-input"
+                       type="text"
+                       aria-label="Nominal Tunai Diterima"
+                       x-model="cashReceivedFormatted"
+                       @input="formatCashInput($event)"
+                       placeholder="Nominal tunai"
+                       class="min-w-0 flex-1 px-2.5 py-1.5 text-xs font-bold text-slate-900 bg-[#F4F6F9] border border-slate-200 rounded-lg tabular-nums focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+                <button type="button" @click="applyQuickCash(total)" aria-label="Uang Pas" title="Gunakan Uang Pas" class="px-2 py-1.5 rounded-lg bg-sky-50 text-sky-700 border border-sky-200 text-[11px] font-semibold hover:bg-sky-100 shrink-0">Pas</button>
+                <button type="button" @click="applyQuickCash(50000)" class="px-2 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold hover:bg-slate-200 shrink-0">50rb</button>
+                <button type="button" @click="applyQuickCash(100000)" class="px-2 py-1.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold hover:bg-slate-200 shrink-0">100rb</button>
             </div>
 
             <!-- Transfer Bank Selector -->
@@ -560,7 +557,7 @@
                     :class="(isSubmitting || cart.length === 0 || (paymentMethod === 'cash' && cashReceived > 0 && changeAmount < 0) || (paymentMethod === 'transfer' && !selectedBankAccountId))
                         ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
                         : 'bg-sky-600 hover:bg-sky-700 text-white shadow-sm shadow-sky-600/25'"
-                    class="w-full py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors">
+                    class="w-full py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-colors">
                 <svg x-show="isSubmitting" style="display: none;" class="w-4 h-4 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
                 <span x-text="isSubmitting ? 'Memproses...' : 'Konfirmasi &amp; Bayar'"></span>
             </button>

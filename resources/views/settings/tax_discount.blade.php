@@ -27,7 +27,7 @@
                 </label>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div>
                     <label for="tax_name" class="block text-sm font-medium text-slate-700 mb-1.5">Nama / Label Pajak</label>
                     <input type="text" id="tax_name" name="tax_name" value="{{ old('tax_name', $config['tax_name']) }}" required maxlength="30"
@@ -45,20 +45,21 @@
                     </div>
                     @error('tax_rate') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
                 </div>
+
+                <div>
+                    <label for="max_discount_percent" class="block text-sm font-medium text-slate-700 mb-1.5">Batas Maksimal Diskon Kasir (%)</label>
+                    <div class="relative">
+                        <input type="number" step="0.01" min="0" max="100" id="max_discount_percent" name="max_discount_percent" value="{{ old('max_discount_percent', $config['max_discount_percent']) }}" required
+                               class="block w-full px-3.5 py-2.5 pr-10 border border-slate-200 rounded-xl bg-[#F8FAFC] text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                        <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 text-sm font-bold">%</span>
+                    </div>
+                    @error('max_discount_percent') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
+                </div>
             </div>
 
-            <div class="pt-4 border-t border-slate-100">
-                <label for="max_discount_percent" class="block text-sm font-medium text-slate-700 mb-1.5">Batas Maksimal Diskon Kasir (%)</label>
-                <div class="relative max-w-xs">
-                    <input type="number" step="0.01" min="0" max="100" id="max_discount_percent" name="max_discount_percent" value="{{ old('max_discount_percent', $config['max_discount_percent']) }}" required
-                           class="block w-full px-3.5 py-2.5 pr-10 border border-slate-200 rounded-xl bg-[#F8FAFC] text-sm focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
-                    <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 text-sm font-bold">%</span>
-                </div>
-                <p class="text-xs text-slate-500 mt-1.5">
-                    Isi <strong>100</strong> bila tanpa batas, atau misal <strong>15</strong> untuk membatasi diskon kasir/admin maksimal 15% dari subtotal (akun <strong>Owner</strong> tidak dibatasi).
-                </p>
-                @error('max_discount_percent') <p class="text-xs text-red-600 mt-1">{{ $message }}</p> @enderror
-            </div>
+            <p class="text-xs text-slate-500">
+                Isi batas diskon <strong>100</strong> bila tanpa batas, atau misal <strong>15</strong> untuk membatasi diskon kasir/admin maksimal 15% dari subtotal (akun <strong>Owner</strong> tidak dibatasi).
+            </p>
 
             <div class="pt-4 border-t border-slate-100 flex justify-end">
                 <button type="submit" class="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-sm font-semibold shadow-sm shadow-emerald-500/20 transition-colors">

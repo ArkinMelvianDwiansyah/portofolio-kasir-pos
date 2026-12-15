@@ -43,14 +43,14 @@
     <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left text-slate-600">
-                <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
+                <thead class="text-[11px] text-slate-500 uppercase tracking-wider bg-[#F8FAFC] border-b border-slate-200/80">
                     <tr>
-                        <th class="px-6 py-3.5 font-bold">Waktu</th>
-                        <th class="px-6 py-3.5 font-bold">Pengguna</th>
-                        <th class="px-6 py-3.5 font-bold">Aksi</th>
-                        <th class="px-6 py-3.5 font-bold">Deskripsi</th>
-                        <th class="px-6 py-3.5 font-bold">IP</th>
-                        <th class="px-6 py-3.5 font-bold text-right">Detail</th>
+                        <th class="px-6 py-3.5 font-semibold">Waktu</th>
+                        <th class="px-6 py-3.5 font-semibold">Pengguna</th>
+                        <th class="px-6 py-3.5 font-semibold">Aksi</th>
+                        <th class="px-6 py-3.5 font-semibold">Deskripsi</th>
+                        <th class="px-6 py-3.5 font-semibold">IP</th>
+                        <th class="px-6 py-3.5 font-semibold text-right">Detail</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

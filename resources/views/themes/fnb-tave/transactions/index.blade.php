@@ -8,7 +8,7 @@
     <!-- Header -->
     <div class="flex flex-wrap justify-between items-center gap-4">
         <div>
-            <h1 class="text-2xl font-extrabold text-slate-900">Riwayat Order</h1>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Riwayat Order</h1>
             <p class="text-sm text-slate-600 mt-1">Pantau pesanan Dine-In, Takeaway, dan cetak ulang struk kasir.</p>
         </div>
         <a href="{{ route('transactions.export', request()->all()) }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl text-sm font-semibold text-slate-800 transition-colors whitespace-nowrap">
@@ -20,26 +20,26 @@
     <!-- Filter Bar -->
     <div class="bg-white p-4 rounded-2xl border border-slate-200/80">
         <form id="filterForm" method="GET" action="{{ route('transactions.index') }}">
-            <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
-                <div class="relative flex-1" x-data>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <div class="relative flex-1 min-w-[190px]" x-data>
                     <label for="trx-search" class="sr-only">Cari ID Transaksi</label>
-                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" /></svg>
                     </div>
                     <input id="trx-search" type="text" name="search" value="{{ request('search') }}"
                            @input.debounce.600ms="$event.target.form.submit()"
-                           class="block w-full pl-9 pr-3 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
+                           class="block w-full pl-10 pr-3 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm"
                            placeholder="Cari nomor struk...">
                 </div>
 
-                <select name="payment_method" onchange="this.form.submit()" class="py-2.5 px-3 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-800 focus:ring-2 focus:ring-sky-500 text-sm lg:w-48">
-                    <option value="">Semua Metode Bayar</option>
-                    <option value="cash" {{ request('payment_method') == 'cash' ? 'selected' : '' }}>TUNAI</option>
+                <select name="payment_method" onchange="this.form.submit()" class="py-2.5 px-3 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-800 focus:bg-white focus:ring-2 focus:ring-sky-500 text-sm font-medium w-full sm:w-auto shrink-0 whitespace-nowrap">
+                    <option value="">Semua Metode</option>
+                    <option value="cash" {{ request('payment_method') == 'cash' ? 'selected' : '' }}>Tunai</option>
                     <option value="qris" {{ request('payment_method') == 'qris' ? 'selected' : '' }}>QRIS</option>
-                    <option value="transfer" {{ request('payment_method') == 'transfer' ? 'selected' : '' }}>TRANSFER</option>
+                    <option value="transfer" {{ request('payment_method') == 'transfer' ? 'selected' : '' }}>Transfer</option>
                 </select>
 
-                <select name="per_page" onchange="this.form.submit()" class="py-2.5 px-3 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-800 focus:ring-2 focus:ring-sky-500 text-sm w-full lg:w-36">
+                <select name="per_page" onchange="this.form.submit()" class="py-2.5 px-3 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-800 focus:bg-white focus:ring-2 focus:ring-sky-500 text-sm font-medium w-full sm:w-auto shrink-0 whitespace-nowrap">
                     <option value="10" {{ request('per_page', '10') == '10' ? 'selected' : '' }}>10 Baris</option>
                     <option value="20" {{ request('per_page') == '20' ? 'selected' : '' }}>20 Baris</option>
                     <option value="30" {{ request('per_page') == '30' ? 'selected' : '' }}>30 Baris</option>
@@ -47,16 +47,16 @@
                     <option value="all" {{ request('per_page') == 'all' ? 'selected' : '' }}>Semua</option>
                 </select>
 
-                <div class="flex items-center gap-2 border border-slate-200 rounded-xl bg-[#F8FAFC] px-3 py-2">
-                    <span class="text-xs font-medium text-slate-500">Dari</span>
-                    <input type="date" name="start_date" value="{{ request()->has('start_date') ? request('start_date') : date('Y-m-d') }}" onchange="this.form.submit()" class="border-none bg-transparent text-xs sm:text-sm focus:ring-0 p-0 text-slate-800 flex-1">
-                    <span class="text-xs font-medium text-slate-500">s/d</span>
-                    <input type="date" name="end_date" value="{{ request()->has('end_date') ? request('end_date') : date('Y-m-d') }}" onchange="this.form.submit()" class="border-none bg-transparent text-xs sm:text-sm focus:ring-0 p-0 text-slate-800 flex-1">
+                <div class="flex items-center gap-1.5 border border-slate-200 rounded-xl bg-[#F8FAFC] px-2.5 py-2 w-full sm:w-auto shrink-0">
+                    <span class="text-xs font-medium text-slate-500 whitespace-nowrap">Dari</span>
+                    <input type="date" name="start_date" value="{{ request()->has('start_date') ? request('start_date') : date('Y-m-d') }}" onchange="this.form.submit()" class="border-none bg-transparent text-xs sm:text-sm focus:ring-0 p-0 text-slate-800">
+                    <span class="text-xs font-medium text-slate-500 whitespace-nowrap">s/d</span>
+                    <input type="date" name="end_date" value="{{ request()->has('end_date') ? request('end_date') : date('Y-m-d') }}" onchange="this.form.submit()" class="border-none bg-transparent text-xs sm:text-sm focus:ring-0 p-0 text-slate-800">
                 </div>
 
-                <div class="flex items-center gap-2">
-                    <button type="submit" class="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-semibold transition-colors">Filter</button>
-                    <a href="{{ route('transactions.index') }}" class="px-4 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors">Reset</a>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="submit" class="px-3.5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-sm font-semibold transition-colors whitespace-nowrap">Filter</button>
+                    <a href="{{ route('transactions.index') }}" class="px-3.5 py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap">Reset</a>
                 </div>
             </div>
         </form>
@@ -66,14 +66,14 @@
     <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-sm text-left text-slate-600">
-                <thead class="text-xs text-slate-600 uppercase bg-[#F8FAFC] border-b border-slate-200/80">
+                <thead class="text-[11px] text-slate-500 uppercase tracking-wider bg-[#F8FAFC] border-b border-slate-200/80">
                     <tr>
-                        <th scope="col" class="px-6 py-3.5 font-bold">Order / Struk</th>
-                        <th scope="col" class="px-6 py-3.5 font-bold">Waktu</th>
-                        <th scope="col" class="px-6 py-3.5 font-bold">Kasir</th>
-                        <th scope="col" class="px-6 py-3.5 font-bold">Pembayaran</th>
-                        <th scope="col" class="px-6 py-3.5 font-bold text-right">Total</th>
-                        <th scope="col" class="px-6 py-3.5 font-bold text-right">Aksi</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Order / Struk</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Waktu</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Kasir</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold">Pembayaran</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold text-right">Total</th>
+                        <th scope="col" class="px-6 py-3.5 font-semibold text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">

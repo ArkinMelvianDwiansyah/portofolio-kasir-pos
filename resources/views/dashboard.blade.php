@@ -10,122 +10,95 @@
     <!-- Welcome Header -->
     <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-slate-800">Selamat datang kembali, {{ auth()->user()->name ?? 'Administrator' }}! 👋</h1>
-            <p class="text-slate-500 mt-1">Berikut adalah ringkasan performa toko untuk periode: <span class="font-bold text-slate-700" x-text="label"></span></p>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Selamat datang kembali, {{ trim(auth()->user()->name ?? 'Administrator') }}</h1>
+            <p class="text-sm text-slate-500 mt-1">Ringkasan performa toko untuk periode: <span class="font-semibold text-slate-700" x-text="label"></span></p>
         </div>
         
-        <div class="flex flex-wrap gap-3 w-full md:w-auto">
-            <select x-model="filter" @change="fetchData()" class="flex-1 md:flex-none min-w-[150px] bg-white border border-slate-200 text-slate-700 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block p-2.5 shadow-sm font-medium">
+        <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+            <select x-model="filter" @change="fetchData()" class="flex-1 md:flex-none min-w-[160px] bg-white border border-slate-200 text-slate-800 text-sm rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 px-3 py-2 shadow-xs font-medium">
                 <option value="7_days">7 Hari Terakhir</option>
                 <option value="this_month">Bulan Ini</option>
                 <option value="this_year">Tahun Ini</option>
             </select>
-            <a href="{{ route('reports.sales') }}" class="flex-1 md:flex-none px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-medium shadow-sm transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Laporan
+            <a href="{{ route('reports.sales') }}" class="flex-1 md:flex-none px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-xl text-sm font-semibold shadow-xs transition-colors flex items-center justify-center gap-2 whitespace-nowrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-600"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Laporan Lengkap
             </a>
         </div>
     </div>
 
     <!-- Stat Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative">
         
         <!-- Loading Overlay for Stats -->
-        <div x-show="isLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-slate-50/50 backdrop-blur-sm rounded-2xl" style="display: none;">
-            <svg class="w-8 h-8 text-emerald-500 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        <div x-show="isLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-slate-50/60 backdrop-blur-xs rounded-2xl" style="display: none;">
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-600 shadow-xs">Memuat ringkasan...</span>
         </div>
 
         <!-- Pendapatan Card -->
-        <div class="bg-gradient-to-br from-white to-emerald-50/50 p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group hover:shadow-lg hover:-translate-y-1 hover:border-emerald-300 transition-all duration-300">
-            <!-- Dekorasi latar -->
-            <div class="absolute -right-6 -top-6 w-24 h-24 bg-emerald-50 rounded-full blur-xl group-hover:bg-emerald-100 transition-colors pointer-events-none z-0"></div>
-            
-            <div class="relative z-10">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shadow-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                    </div>
-                    <h3 class="text-slate-500 font-semibold text-sm uppercase tracking-wide">Pendapatan</h3>
+        <div class="bg-gradient-to-br from-white to-emerald-50/40 p-5 rounded-2xl border border-slate-200/80 shadow-xs relative overflow-hidden group hover:shadow-md hover:border-emerald-300 transition-all duration-200 flex flex-col justify-between">
+            <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                 </div>
-                <h2 class="text-2xl lg:text-3xl font-bold text-slate-800 mt-2 mb-0 tracking-tight" x-text="formatRp(summary.revenue)"></h2>
+                <h3 class="text-slate-500 font-semibold text-xs uppercase tracking-wider whitespace-nowrap truncate">Pendapatan</h3>
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold text-slate-900 tabular-nums tracking-tight" x-text="formatRp(summary.revenue)"></h2>
                 <template x-if="summary.shipping > 0">
-                    <p class="text-[11px] text-blue-500 font-medium mb-2 mt-1">+ <span x-text="formatRp(summary.shipping)"></span> (Ongkir)</p>
+                    <p class="text-[11px] text-blue-600 font-medium mt-0.5 tabular-nums">+ <span x-text="formatRp(summary.shipping)"></span> (Ongkir)</p>
                 </template>
-                <div class="mt-4 flex items-center gap-2 text-sm">
-                    <span class="flex items-center gap-1 font-semibold px-2 py-0.5 rounded text-xs" :class="summary.revenue_change >= 0 ? 'text-emerald-600 bg-emerald-50' : 'text-red-600 bg-red-50'">
-                        <svg x-show="summary.revenue_change >= 0" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-                        <svg x-show="summary.revenue_change < 0" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
-                        <span x-text="Math.abs(summary.revenue_change) + '%'"></span>
-                    </span>
-                    <span class="text-slate-400">vs periode lalu</span>
-                </div>
+            </div>
+            <div class="mt-3.5 flex items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md tabular-nums" :class="badgeClass(summary.revenue_change)" x-text="badgeLabel(summary.revenue_change)"></span>
+                <span class="text-slate-400">vs periode lalu</span>
             </div>
         </div>
 
         <!-- Transaksi Card -->
-        <div class="bg-gradient-to-br from-white to-blue-50/50 p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group hover:shadow-lg hover:-translate-y-1 hover:border-blue-300 transition-all duration-300">
-            <div class="absolute -right-6 -top-6 w-24 h-24 bg-blue-50 rounded-full blur-xl group-hover:bg-blue-100 transition-colors pointer-events-none z-0"></div>
-
-            <div class="relative z-10">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shadow-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
-                    </div>
-                    <h3 class="text-slate-500 font-semibold text-sm uppercase tracking-wide">Total Transaksi</h3>
+        <div class="bg-gradient-to-br from-white to-blue-50/40 p-5 rounded-2xl border border-slate-200/80 shadow-xs relative overflow-hidden group hover:shadow-md hover:border-blue-300 transition-all duration-200 flex flex-col justify-between">
+            <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                 </div>
-                <h2 class="text-2xl lg:text-3xl font-bold text-slate-800 mt-2 mb-1 tracking-tight" x-text="formatNumber(summary.transactions)"></h2>
-                <div class="mt-4 flex items-center gap-2 text-sm">
-                    <span class="flex items-center gap-1 font-semibold px-2 py-0.5 rounded text-xs" :class="summary.transactions_change >= 0 ? 'text-emerald-600 bg-emerald-50' : 'text-red-600 bg-red-50'">
-                        <svg x-show="summary.transactions_change >= 0" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-                        <svg x-show="summary.transactions_change < 0" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
-                        <span x-text="Math.abs(summary.transactions_change) + '%'"></span>
-                    </span>
-                    <span class="text-slate-400">vs periode lalu</span>
-                </div>
+                <h3 class="text-slate-500 font-semibold text-xs uppercase tracking-wider whitespace-nowrap truncate">Total Transaksi</h3>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 tabular-nums tracking-tight" x-text="formatNumber(summary.transactions)"></h2>
+            <div class="mt-3.5 flex items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md tabular-nums" :class="badgeClass(summary.transactions_change)" x-text="badgeLabel(summary.transactions_change)"></span>
+                <span class="text-slate-400">vs periode lalu</span>
             </div>
         </div>
         
         <!-- Barang Terjual Card -->
-        <div class="bg-gradient-to-br from-white to-amber-50/50 p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group hover:shadow-lg hover:-translate-y-1 hover:border-amber-300 transition-all duration-300">
-            <div class="absolute -right-6 -top-6 w-24 h-24 bg-amber-50 rounded-full blur-xl group-hover:bg-amber-100 transition-colors pointer-events-none z-0"></div>
-            
-            <div class="relative z-10">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shadow-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                    </div>
-                    <h3 class="text-slate-500 font-semibold text-sm uppercase tracking-wide">Barang Terjual</h3>
+        <div class="bg-gradient-to-br from-white to-amber-50/40 p-5 rounded-2xl border border-slate-200/80 shadow-xs relative overflow-hidden group hover:shadow-md hover:border-amber-300 transition-all duration-200 flex flex-col justify-between">
+            <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                 </div>
-                <h2 class="text-2xl lg:text-3xl font-bold text-slate-800 mt-2 mb-1 tracking-tight" x-text="formatNumber(summary.items_sold)"></h2>
-                <div class="mt-4 flex items-center gap-2 text-sm">
-                    <span class="flex items-center gap-1 font-semibold px-2 py-0.5 rounded text-xs" :class="summary.items_sold_change >= 0 ? 'text-emerald-600 bg-emerald-50' : 'text-red-600 bg-red-50'">
-                        <svg x-show="summary.items_sold_change >= 0" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
-                        <svg x-show="summary.items_sold_change < 0" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg>
-                        <span x-text="Math.abs(summary.items_sold_change) + '%'"></span>
-                    </span>
-                    <span class="text-slate-400">vs periode lalu</span>
-                </div>
+                <h3 class="text-slate-500 font-semibold text-xs uppercase tracking-wider whitespace-nowrap truncate">Barang Terjual</h3>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 tabular-nums tracking-tight" x-text="formatNumber(summary.items_sold)"></h2>
+            <div class="mt-3.5 flex items-center gap-2 text-xs">
+                <span class="inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-md tabular-nums" :class="badgeClass(summary.items_sold_change)" x-text="badgeLabel(summary.items_sold_change)"></span>
+                <span class="text-slate-400">vs periode lalu</span>
             </div>
         </div>
 
         <!-- Low Stock Card -->
-        <div class="bg-gradient-to-br from-white to-red-50/50 p-6 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden group hover:shadow-lg hover:-translate-y-1 hover:border-red-300 transition-all duration-300">
-            <div class="absolute -right-6 -top-6 w-24 h-24 bg-red-50 rounded-full blur-xl group-hover:bg-red-100 transition-colors pointer-events-none z-0"></div>
-
-            <div class="relative z-10">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shadow-sm">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                    </div>
-                    <h3 class="text-slate-500 font-semibold text-sm uppercase tracking-wide">Peringatan Stok</h3>
+        <div class="bg-gradient-to-br from-white to-red-50/40 p-5 rounded-2xl border border-slate-200/80 shadow-xs relative overflow-hidden group hover:shadow-md hover:border-red-300 transition-all duration-200 flex flex-col justify-between">
+            <div class="flex items-center gap-2.5 mb-3">
+                <div class="w-9 h-9 rounded-xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
                 </div>
-                <h2 class="text-2xl lg:text-3xl font-bold text-slate-800 mt-2 mb-1 tracking-tight">
-                    <span x-text="summary.low_stock_count"></span> 
-                    <span class="text-lg font-medium text-slate-500">Barang</span>
-                </h2>
-                <div class="mt-4 flex items-center gap-2 text-sm">
-                    <a href="{{ route('stock.index') }}" class="text-red-500 font-medium hover:text-red-600 transition-colors">Lihat detail stok &rarr;</a>
-                </div>
+                <h3 class="text-slate-500 font-semibold text-xs uppercase tracking-wider whitespace-nowrap truncate">Stok Menipis</h3>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-900 tabular-nums tracking-tight">
+                <span x-text="summary.low_stock_count"></span> 
+                <span class="text-sm font-medium text-slate-500">Barang</span>
+            </h2>
+            <div class="mt-3.5 flex items-center gap-2 text-xs">
+                <a href="{{ route('stock.index') }}" class="text-red-600 font-semibold hover:text-red-700 transition-colors">Lihat detail stok &rarr;</a>
             </div>
         </div>
     </div>
@@ -141,20 +114,21 @@
             
             <div class="flex-1 w-full overflow-x-auto pb-2">
                 <div class="flex flex-col justify-end min-h-[300px] min-w-[500px]">
-                    <div class="h-72 w-full flex justify-between gap-2 px-2 relative">
+                    <div class="h-64 w-full flex justify-between gap-2 px-2 relative border-b border-slate-200">
                         <!-- Empty State -->
                         <div x-show="trendData.current.length > 0 && Math.max(...trendData.current) === 0" class="absolute inset-0 flex items-center justify-center">
                             <span class="text-slate-400 text-sm">Belum ada data penjualan di periode ini</span>
                         </div>
 
                         <template x-for="(value, index) in trendData.current" :key="index">
-                            <div class="w-full h-full flex flex-col justify-end relative">
-                                <div class="w-full rounded-t-md relative group transition-all duration-500"
+                            <div class="w-full h-full flex flex-col justify-end items-center relative">
+                                <div x-show="maxTrend > 0 && value > 0"
+                                     class="w-full max-w-[34px] rounded-t-lg relative group transition-all duration-500"
                                      :class="getBarClass(value)"
-                                     :style="`height: ${getBarHeight(value)}%; min-height: 4px;`">
+                                     :style="`height: ${getBarHeight(value)}%;`">
                                     
                                     <!-- Tooltip -->
-                                    <div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs py-1.5 px-3 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 pointer-events-none shadow-lg"
+                                    <div class="hidden group-hover:block absolute -top-10 right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 bg-slate-800 text-white text-xs py-1.5 px-3 rounded-lg whitespace-nowrap z-50 pointer-events-none shadow-lg tabular-nums"
                                          x-text="trendData.labels[index] + ': ' + formatRp(value)">
                                     </div>
                                 </div>
@@ -265,6 +239,18 @@ function dashboardData() {
         },
         formatNumber(val) {
             return new Intl.NumberFormat('id-ID').format(val);
+        },
+        badgeClass(val) {
+            const num = Number(val || 0);
+            if (num > 0) return 'text-emerald-700 bg-emerald-50';
+            if (num < 0) return 'text-red-700 bg-red-50';
+            return 'text-slate-600 bg-slate-100';
+        },
+        badgeLabel(val) {
+            const num = Number(val || 0);
+            if (num > 0) return '+' + Math.abs(num) + '%';
+            if (num < 0) return '-' + Math.abs(num) + '%';
+            return '0%';
         },
         
         async fetchData() {
