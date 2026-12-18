@@ -63,6 +63,7 @@
             --tv-text-muted: #64748B;
             --tv-row-hover: #F8FAFC;
             --tv-pill-bg: #F4F6F9;
+            --tv-dropdown-bg: #FFFFFF;
             --tv-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
 
@@ -78,6 +79,7 @@
             --tv-text-muted: #94A3B8;
             --tv-row-hover: rgba(30, 41, 59, 0.65);
             --tv-pill-bg: #182338;
+            --tv-dropdown-bg: #162033;
             --tv-shadow: 0 4px 18px rgba(2, 6, 23, 0.35);
         }
 
@@ -93,6 +95,7 @@
             --tv-text-muted: #A1A1AA;
             --tv-row-hover: rgba(39, 39, 42, 0.55);
             --tv-pill-bg: #18181D;
+            --tv-dropdown-bg: #14151C;
             --tv-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
         }
 
@@ -108,6 +111,7 @@
             --tv-text-muted: #7DD3FC;
             --tv-row-hover: rgba(14, 165, 233, 0.12);
             --tv-pill-bg: #0E223D;
+            --tv-dropdown-bg: #0D223D;
             --tv-shadow: 0 6px 20px rgba(2, 12, 27, 0.45);
         }
 
@@ -123,6 +127,7 @@
             --tv-text-muted: #94A3B8;
             --tv-row-hover: rgba(255, 255, 255, 0.08);
             --tv-pill-bg: rgba(30, 41, 59, 0.75);
+            --tv-dropdown-bg: #121B2E;
             background-size: cover !important;
             background-position: center !important;
             background-attachment: fixed !important;
@@ -148,6 +153,12 @@
             background-color: var(--tv-surface);
             border: 1px solid var(--tv-border);
             box-shadow: var(--tv-shadow);
+        }
+
+        .tv-dropdown {
+            background-color: var(--tv-dropdown-bg);
+            border: 1px solid var(--tv-border);
+            box-shadow: 0 18px 40px -12px rgba(2, 6, 23, 0.35);
         }
 
         body.tv-layout-cinematic .tv-surface {
@@ -263,6 +274,13 @@
           get isDarkSurface() {
               return this.layout.startsWith('cinematic') || this.theme !== 'light';
           },
+          selectTheme(nextTheme) {
+              this.theme = nextTheme;
+              if (this.layout.startsWith('cinematic')) {
+                  this.layout = 'default';
+              }
+              this.showThemeMenu = false;
+          },
           get modeClass() {
               if (this.layout.startsWith('cinematic')) return '';
               if (this.theme === 'classic') return 'tv-mode-dark';
@@ -323,10 +341,9 @@
             </div>
 
             <!-- Theme Selector -->
-            <div class="relative">
+            <div class="relative" @click.outside="showThemeMenu = false">
                 <button type="button"
                         @click="showThemeMenu = !showThemeMenu; showLayoutMenu = false"
-                        @click.away="showThemeMenu = false"
                         class="h-9 px-3 rounded-xl tv-pill tv-text-secondary hover:opacity-90 text-xs font-semibold flex items-center gap-1.5 transition-all"
                         title="Pilih Tampilan TV">
                     <svg class="w-3.5 h-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -336,28 +353,28 @@
                 <div x-show="showThemeMenu"
                      style="display: none;"
                      x-transition
-                     class="absolute right-0 mt-2 w-48 tv-surface rounded-2xl p-1.5 z-50 text-xs shadow-xl">
-                    <button type="button" @click="theme = 'light'; showThemeMenu = false"
+                     class="absolute right-0 mt-2 w-48 tv-dropdown rounded-2xl p-1.5 z-50 text-xs">
+                    <button type="button" @click="selectTheme('light')"
                             class="w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 tv-row transition-colors"
-                            :class="theme === 'light' ? 'font-bold {{ $accentText }}' : 'tv-text-secondary font-medium'">
+                            :class="!layout.startsWith('cinematic') && theme === 'light' ? 'font-bold {{ $accentText }}' : 'tv-text-secondary font-medium'">
                         <span class="w-3 h-3 rounded-full bg-[#F6F8FB] border border-slate-300 shrink-0"></span>
                         Bento Light
                     </button>
-                    <button type="button" @click="theme = 'classic'; showThemeMenu = false"
+                    <button type="button" @click="selectTheme('classic')"
                             class="w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 tv-row transition-colors"
-                            :class="theme === 'classic' ? 'font-bold {{ $accentText }}' : 'tv-text-secondary font-medium'">
+                            :class="!layout.startsWith('cinematic') && theme === 'classic' ? 'font-bold {{ $accentText }}' : 'tv-text-secondary font-medium'">
                         <span class="w-3 h-3 rounded-full bg-[#0B111E] border border-slate-600 shrink-0"></span>
                         Executive Dark
                     </button>
-                    <button type="button" @click="theme = 'midnight'; showThemeMenu = false"
+                    <button type="button" @click="selectTheme('midnight')"
                             class="w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 tv-row transition-colors"
-                            :class="theme === 'midnight' ? 'font-bold {{ $accentText }}' : 'tv-text-secondary font-medium'">
+                            :class="!layout.startsWith('cinematic') && theme === 'midnight' ? 'font-bold {{ $accentText }}' : 'tv-text-secondary font-medium'">
                         <span class="w-3 h-3 rounded-full bg-black border border-zinc-700 shrink-0"></span>
                         AMOLED Night
                     </button>
-                    <button type="button" @click="theme = 'ocean'; showThemeMenu = false"
+                    <button type="button" @click="selectTheme('ocean')"
                             class="w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 tv-row transition-colors"
-                            :class="theme === 'ocean' ? 'font-bold {{ $accentText }}' : 'tv-text-secondary font-medium'">
+                            :class="!layout.startsWith('cinematic') && theme === 'ocean' ? 'font-bold {{ $accentText }}' : 'tv-text-secondary font-medium'">
                         <span class="w-3 h-3 rounded-full bg-[#0A1A30] border border-sky-500/60 shrink-0"></span>
                         Deep Ocean
                     </button>
@@ -365,10 +382,9 @@
             </div>
 
             <!-- Layout Selector -->
-            <div class="relative">
+            <div class="relative" @click.outside="showLayoutMenu = false">
                 <button type="button"
                         @click="showLayoutMenu = !showLayoutMenu; showThemeMenu = false"
-                        @click.away="showLayoutMenu = false"
                         class="h-9 px-3 rounded-xl tv-pill tv-text-secondary hover:opacity-90 text-xs font-semibold flex items-center gap-1.5 transition-all"
                         title="Pilih Susunan Grid">
                     <svg class="w-3.5 h-3.5 shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
@@ -378,7 +394,7 @@
                 <div x-show="showLayoutMenu"
                      style="display: none;"
                      x-transition
-                     class="absolute right-0 mt-2 w-52 tv-surface rounded-2xl p-1.5 z-50 text-xs shadow-xl">
+                     class="absolute right-0 mt-2 w-52 tv-dropdown rounded-2xl p-1.5 z-50 text-xs">
                     <button type="button" @click="layout = 'default'; showLayoutMenu = false"
                             class="w-full text-left px-3 py-2 rounded-xl flex items-center gap-2.5 tv-row transition-colors"
                             :class="layout === 'default' ? 'font-bold {{ $accentText }}' : 'tv-text-secondary font-medium'">
