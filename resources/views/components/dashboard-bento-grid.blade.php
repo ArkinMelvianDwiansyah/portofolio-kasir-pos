@@ -34,7 +34,7 @@
 
     <!-- Bento 1: Tren Penjualan (7 cols) -->
     <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between">
-        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-1">
             <div>
                 <div class="flex items-center gap-2">
                     <h3 class="text-sm font-bold text-slate-900">Tren Penjualan (Omzet)</h3>
@@ -70,7 +70,7 @@
 
         <!-- Mode Batang: Framed Bento Capsule Slots -->
         <div x-show="trendView === 'bars'" class="flex-1 flex flex-col justify-end w-full overflow-x-auto pb-1">
-            <div class="min-h-[235px] flex flex-col justify-end" :class="trendData.labels.length > 14 ? 'min-w-[560px]' : 'w-full'">
+            <div class="min-h-[256px] pt-14 flex flex-col justify-end" :class="trendData.labels.length > 14 ? 'min-w-[560px]' : 'w-full'">
                 <div class="h-48 relative flex items-stretch gap-1.5 sm:gap-2.5">
                     <!-- Subtle Empty Overlay when zero sales -->
                     <div x-show="trendData.current.length > 0 && maxTrend === 0"
@@ -86,12 +86,19 @@
 
                     <template x-for="(value, index) in trendData.current" :key="index">
                         <div class="flex-1 min-w-0 h-full flex flex-col justify-end items-center relative group">
+                            <!-- Hover Tooltip (kept cleanly inside pt-14 headroom so overflow-x-auto never clips it) -->
+                            <div class="hidden group-hover:flex flex-col items-center absolute bottom-full mb-2 bg-slate-900 text-white text-[11px] py-1.5 px-2.5 rounded-lg whitespace-nowrap z-30 pointer-events-none shadow-lg tabular-nums"
+                                 :class="index === 0 ? 'left-0' : (index === trendData.current.length - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2')">
+                                <span class="font-bold text-slate-300 text-[10px]" x-text="trendData.labels[index]"></span>
+                                <span class="font-extrabold text-white" x-text="formatRp(value)"></span>
+                            </div>
+
                             <!-- Vertical Capsule Track -->
-                            <div class="w-full h-full rounded-2xl bg-[#F4F6F9] border border-slate-200/50 p-1 flex flex-col justify-end items-center relative overflow-visible">
-                                <!-- Peak Floating Badge -->
+                            <div class="w-full h-full rounded-2xl bg-[#F4F6F9] border border-slate-200/50 p-1 flex flex-col justify-end items-center relative overflow-hidden">
+                                <!-- Peak Floating Badge (fades gently when hovering the peak bar to avoid double badge stack) -->
                                 <span x-show="isMaxTrend(value)"
                                       style="display: none;"
-                                      class="hidden sm:inline-flex mb-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-900 text-white whitespace-nowrap shadow-xs tabular-nums"
+                                      class="hidden sm:inline-flex mb-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-900 text-white whitespace-nowrap shadow-xs tabular-nums transition-opacity duration-150 group-hover:opacity-0"
                                       x-text="formatShortRp(value)"></span>
 
                                 <!-- Bar Fill -->
@@ -104,12 +111,6 @@
                                 <!-- Zero Slot Floor Baseline -->
                                 <div x-show="maxTrend === 0 || Number(value) === 0"
                                      class="w-full h-1.5 rounded-full bg-slate-200/80"></div>
-
-                                <!-- Hover Tooltip -->
-                                <div class="hidden group-hover:flex flex-col items-center absolute -top-11 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[11px] py-1 px-2.5 rounded-lg whitespace-nowrap z-30 pointer-events-none shadow-lg tabular-nums">
-                                    <span class="font-bold" x-text="trendData.labels[index]"></span>
-                                    <span x-text="formatRp(value)"></span>
-                                </div>
                             </div>
                         </div>
                     </template>
@@ -195,7 +196,7 @@
 
     <!-- Bento 3: Jam Ramai / Sibuk 24 Jam + Shift Summary (7 cols) -->
     <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 flex flex-col justify-between">
-        <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-1">
             <div>
                 <h3 class="text-sm font-bold text-slate-900">{{ $peakTitle }}</h3>
                 <p class="text-xs text-slate-500 mt-0.5">{{ $peakSubtitle }}</p>
@@ -217,7 +218,7 @@
         </div>
 
         <!-- 24 Hourly Capsule Tracks -->
-        <div class="space-y-2">
+        <div class="space-y-2 pt-9">
             <div class="h-32 grid gap-1 sm:gap-1.5 items-stretch" style="grid-template-columns: repeat(24, minmax(0, 1fr));">
                 <template x-for="(count, hour) in peakHourStats.values" :key="hour">
                     <div class="h-full rounded-lg bg-[#F4F6F9] border border-slate-200/40 p-0.5 flex flex-col justify-end relative group">
@@ -228,7 +229,8 @@
                         <div x-show="count === 0"
                              class="w-full h-1 rounded-full bg-slate-200/70"></div>
 
-                        <div class="hidden group-hover:flex flex-col items-center absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10.5px] py-1 px-2 rounded-md whitespace-nowrap z-30 pointer-events-none shadow-md tabular-nums">
+                        <div class="hidden group-hover:flex flex-col items-center absolute bottom-full mb-2 bg-slate-900 text-white text-[10.5px] py-1 px-2 rounded-md whitespace-nowrap z-30 pointer-events-none shadow-md tabular-nums"
+                             :class="hour <= 1 ? 'left-0' : (hour >= 22 ? 'right-0' : 'left-1/2 -translate-x-1/2')">
                             <span x-text="String(hour).padStart(2, '0') + ':00 — ' + count + ' trx'"></span>
                         </div>
                     </div>
