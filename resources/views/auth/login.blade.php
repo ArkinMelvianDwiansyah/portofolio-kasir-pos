@@ -58,12 +58,12 @@
         <!-- KIRI: Area Form -->
         <div class="w-full lg:w-[45%] flex flex-col relative form-scrollbar overflow-y-auto bg-transparent z-10">
             
-            <div class="flex flex-col px-6 py-10 md:px-10 lg:px-12 lg:py-10 h-full w-full">
+            <div class="flex flex-col px-6 py-7 md:px-10 lg:px-10 lg:py-8 h-full w-full">
                 
                 <!-- Header / Brand (Menempel di atas) -->
-                <div class="flex items-center mb-auto">
+                <div class="flex items-center mb-5">
                     @if($store && $store->logo_path)
-                        <img src="{{ asset('storage/' . $store->logo_path) }}" alt="Logo Toko" class="h-14 w-auto object-contain">
+                        <img src="{{ asset('storage/' . $store->logo_path) }}" alt="Logo Toko" class="h-12 w-auto object-contain">
                     @else
                         <div class="flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center font-bold text-white text-lg shadow-sm">
@@ -75,9 +75,9 @@
                 </div>
 
                 <!-- Form Area (Tengah secara vertikal) -->
-                <div class="my-auto py-6">
-                    <div class="mb-8">
-                        <h1 class="text-[28px] font-extrabold text-slate-900 tracking-tight mb-2 leading-tight">
+                <div class="my-auto py-2">
+                    <div class="mb-5">
+                        <h1 class="text-[26px] font-extrabold text-slate-900 tracking-tight mb-1.5 leading-tight">
                             Selamat Datang
                         </h1>
                         <p class="text-slate-500 text-sm font-medium">Silakan masuk ke akun kasir Anda.</p>
@@ -126,17 +126,39 @@
                         <button type="button" onclick="forgotPassword()" class="text-sm font-medium text-slate-500 hover:text-emerald-600 transition-colors focus:outline-none">Lupa Sandi?</button>
                     </div>
 
-                    <div class="pt-4">
-                        <button type="submit" class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl text-sm font-bold text-white bg-emerald-500 hover:bg-emerald-600 hover:-translate-y-0.5 hover:shadow-[0_10px_20px_-10px_rgba(16,185,129,0.5)] focus:outline-none focus:ring-4 focus:ring-emerald-500/20 transition-all duration-300">
+                    <div class="pt-2">
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl text-sm font-bold text-white bg-emerald-500 hover:bg-emerald-600 hover:-translate-y-0.5 hover:shadow-[0_10px_20px_-10px_rgba(16,185,129,0.5)] focus:outline-none focus:ring-4 focus:ring-emerald-500/20 transition-all duration-300">
                             Masuk Sekarang
                         </button>
                     </div>
                 </form>
+
+                <!-- Akun Demo Cepat -->
+                <div class="mt-5 p-3.5 rounded-2xl bg-slate-50/90 border border-slate-200/80">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Akun Demo</span>
+                        <span class="text-[11px] font-medium text-slate-500">Sandi: <code class="font-mono font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200/70">password123</code></span>
+                    </div>
+                    <div class="space-y-1.5">
+                        <button type="button" onclick="fillDemoLogin('owner@nusaindah.com', 'password123')" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 text-left transition-colors group">
+                            <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-700 shrink-0">Owner</span>
+                            <span class="text-xs font-mono text-slate-500 group-hover:text-emerald-700 truncate">owner@nusaindah.com</span>
+                        </button>
+                        <button type="button" onclick="fillDemoLogin('admin@nusaindah.com', 'password123')" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 text-left transition-colors group">
+                            <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-700 shrink-0">Admin</span>
+                            <span class="text-xs font-mono text-slate-500 group-hover:text-emerald-700 truncate">admin@nusaindah.com</span>
+                        </button>
+                        <button type="button" onclick="fillDemoLogin('kasir@nusaindah.com', 'password123')" class="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 text-left transition-colors group">
+                            <span class="text-xs font-bold text-slate-800 group-hover:text-emerald-700 shrink-0">Kasir</span>
+                            <span class="text-xs font-mono text-slate-500 group-hover:text-emerald-700 truncate">kasir@nusaindah.com</span>
+                        </button>
+                    </div>
+                </div>
                 </div> <!-- End Form Area -->
 
                 <!-- Footer (Menempel di bawah) -->
-                <div class="mt-auto pt-6 text-xs font-medium text-slate-400">
-                    &copy; {{ date('Y') }} {{ config('app.name', 'POS Grosir') }} &middot; v2.0.0
+                <div class="mt-auto pt-4 text-xs font-medium text-slate-400">
+                    &copy; {{ date('Y') }} {{ config('app.name', 'POS Grosir') }} &middot; v2.1.0
                 </div>
             </div>
         </div>
@@ -160,6 +182,14 @@
 
     <!-- Scripts -->
     <script>
+        function fillDemoLogin(email, password) {
+            const emailInput = document.getElementById('email');
+            const pwdInput = document.getElementById('password');
+            if (emailInput) emailInput.value = email;
+            if (pwdInput) pwdInput.value = password;
+            if (emailInput) emailInput.focus();
+        }
+
         function togglePassword() {
             const pwd = document.getElementById('password');
             const icon = document.getElementById('eye-icon');
