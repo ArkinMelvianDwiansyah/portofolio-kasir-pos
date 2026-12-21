@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name', 'NUSAINDAH Admin') }} - Dashboard</title>
+    <title>@yield('title', 'Dashboard') — {{ config('app.name', 'POS Grosir') }}</title>
     
     @if(isset($globalStore) && $globalStore->logo_path)
         <link rel="icon" href="{{ asset('storage/' . $globalStore->logo_path) }}" type="image/png">
@@ -99,6 +99,11 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
                 Stock Opname
             </a>
+
+            <a href="{{ route('purchases.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-all duration-200 {{ request()->routeIs('purchases.*') ? 'bg-gradient-to-r from-emerald-500/20 to-transparent text-emerald-400 font-semibold border-l-2 border-emerald-400' : 'text-slate-400 hover:text-white hover:bg-slate-800' }}">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                Pembelian (PO)
+            </a>
             @endhasrole
 
             <a href="{{ route('transactions.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-all duration-200 {{ request()->routeIs('transactions.index') ? 'bg-gradient-to-r from-emerald-500/20 to-transparent text-emerald-400 font-semibold border-l-2 border-emerald-400' : 'text-slate-400 hover:text-white hover:bg-slate-800' }}">
@@ -134,6 +139,10 @@
                     <a href="{{ route('customers.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-colors hover:bg-slate-800 hover:text-white {{ request()->routeIs('customers.*') ? 'bg-emerald-500/10 text-emerald-400 font-semibold' : 'text-slate-400' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         Pelanggan
+                    </a>
+                    <a href="{{ route('suppliers.index') }}" class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm transition-colors hover:bg-slate-800 hover:text-white {{ request()->routeIs('suppliers.*') ? 'bg-emerald-500/10 text-emerald-400 font-semibold' : 'text-slate-400' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9v.01"></path><path d="M9 12v.01"></path><path d="M9 15v.01"></path><path d="M9 18v.01"></path></svg>
+                        Supplier
                     </a>
                 </div>
             </div>

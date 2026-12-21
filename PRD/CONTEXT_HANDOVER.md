@@ -19,6 +19,8 @@ Dokumen ini merangkum status terkini repository **POS Retail** (`https://github.
 - **Bento Dashboard (`/dashboard`):** KPI Pendapatan (+ Ongkir), Total Transaksi, Barang Terjual, Stok Menipis, Tren Penjualan (Batang kapsul & Kurva spline), 5 Produk Terlaris, Jam Ramai 24 jam + 4 shift, Metode Pembayaran, **Komposisi Satuan (`Eceran (Base)` vs `Grosir (Paket)`)**, dan Transaksi Terakhir.
 - **Master Produk & Cetak Label (`/products`, `/products/labels`):** Upload foto produk, multi-satuan grosir, kategori berikon SVG (`App\Support\CategoryIcon`), cetak label barcode & rak harga (`ProductLabelController`), serta Import/Export Excel.
 - **TV Monitor Bento (`/owner-display`):** Pantauan real-time KPI, tren 7 hari, 3 panel stok (*auto-scroll* + modal detail), ticker aktivitas live, dan pemilih tema/layout TV.
+- **Supplier & Purchase Order / Kulakan (`/suppliers`, `/purchases`):** Master pemasok grosir + dokumen Purchase Order lengkap (Draft, Diterima, Dibatalkan, Cetak PO) dengan konversi satuan grosir (`alt`) ke stok dasar secara atomik (`PurchaseService`), opsi sinkronisasi HPP eceran & grosir otomatis, serta integrasi langsung ke Kartu Riwayat Stok (`Pembelian PO`) dan Audit Log.
+- **Seeder Demo Retail/Grosir (`php artisan pos:demo-retail {--clean}`):** Mengisi 5 kategori retail berikon SVG, satuan eceran-grosir, 12 produk multi-satuan, 3 supplier, dan 2 contoh PO (1 Diterima, 1 Draft); opsi `--clean` membersihkan sisa produk/kategori F&B secara aman.
 - **Backoffice & Keamanan:** Manajemen Stok + Stock Opname terjadwal, Pelanggan, Laporan Penjualan + CSV, Pengaturan Sistem (Bento Navigation Dock), Karyawan (`Owner`), Log Aktivitas (`Owner`), dan Backup Database Privat (`Owner`).
 
 ---
@@ -32,15 +34,17 @@ Dokumen ini merangkum status terkini repository **POS Retail** (`https://github.
 ---
 
 ## 4. Roadmap Pengembangan Retail Berikutnya (Opsional)
-1. **Manajemen Supplier & Purchase Order (PO)** dengan penerimaan barang otomatis menambah stok + HPP.
-2. **Multi-Tier Harga Grosir** berdasarkan jumlah beli.
-3. **Catatan Piutang / Tempo Pelanggan** untuk pelanggan grosir tetap.
+1. **Multi-Tier Harga Grosir** berdasarkan jumlah beli (misal beli ≥ 5 dus otomatis harga agen).
+2. **Catatan Piutang / Tempo Pelanggan & Hutang Supplier** untuk transaksi tempo grosir.
+3. **Retur Pembelian ke Supplier** terhubung langsung ke PO yang sudah diterima.
 
 ---
 
 ## 5. Catatan Deploy Server aaPanel
 - Setelah `git pull origin main` di server live:
   ```bash
+  php artisan migrate --force
+  php artisan pos:demo-retail --clean
   npm run build
   php artisan optimize:clear
   php artisan config:cache

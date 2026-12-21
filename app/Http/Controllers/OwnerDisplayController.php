@@ -54,9 +54,9 @@ class OwnerDisplayController extends Controller
 
         $trendData = [];
         for ($i = 6; $i >= 0; $i--) {
-            $date = Carbon::today()->subDays($i);
+            $date = Carbon::today()->subDays($i)->locale('id');
             $trendData[] = [
-                'day' => $date->format('D'),
+                'day' => $date->translatedFormat('D'),
                 'revenue' => (float) ($dailyTotals[$date->format('Y-m-d')] ?? 0),
             ];
         }

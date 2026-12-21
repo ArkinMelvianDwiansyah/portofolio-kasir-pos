@@ -254,9 +254,9 @@
             <template x-for="shift in shiftBuckets" :key="shift.key">
                 <div class="rounded-xl border px-3 py-2.5 transition-colors"
                      :class="shift.isPeak ? '{{ $shiftActiveClass }}' : 'border-slate-200/70 bg-[#F8FAFC]'">
-                    <div class="flex items-center justify-between gap-1">
-                        <span class="text-xs font-bold text-slate-800" x-text="shift.label"></span>
-                        <span class="text-[10px] font-medium text-slate-500 tabular-nums" x-text="shift.range"></span>
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-xs font-bold text-slate-800 truncate" x-text="shift.label"></span>
+                        <span class="text-[10px] font-medium text-slate-500 tabular-nums whitespace-nowrap shrink-0" x-text="shift.range"></span>
                     </div>
                     <div class="flex items-baseline justify-between gap-1 mt-1.5">
                         <span class="text-sm font-extrabold text-slate-900 tabular-nums" x-text="shift.count + ' trx'"></span>

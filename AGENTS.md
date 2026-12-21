@@ -15,11 +15,11 @@
 
 ## 2. Invarian Keamanan & Logika Bisnis (WAJIB DIPERTAHANKAN)
 1. **Server-Side Pricing & Atomic Checkout:** `App\Services\TransactionService::processCheckout()` mengurutkan item berdasarkan `product_id` di dalam `DB::transaction`, memakai `idempotency_key` untuk mencegah double-charge, serta menghitung harga eceran/grosir (`conversion_rate`), diskon, pajak, dan ongkir sepenuhnya di server.
-2. **Fitur Inti Retail:** Barcode scanner, **Multi-Satuan / Grosir** (`is_multi_unit`, `alt_unit_id`, `conversion_rate`, `alt_sell_price`), **Cetak Label Barcode & Rak Harga** (`ProductLabelController`), Ongkir (`shipping_cost`), Stock Opname terjadwal, Import/Export Excel, dan TV Monitor.
+2. **Fitur Inti Retail:** Barcode scanner, **Multi-Satuan / Grosir** (`is_multi_unit`, `alt_unit_id`, `conversion_rate`, `alt_sell_price`), **Supplier & Purchase Order (PO)** (`PurchaseService` dengan penerimaan atomik + konversi grosir + sinkronisasi HPP otomatis + riwayat stok terpadu), **Cetak Label Barcode & Rak Harga** (`ProductLabelController`), Ongkir (`shipping_cost`), Stock Opname terjadwal, Import/Export Excel, dan TV Monitor.
 3. **RBAC & Middleware (`routes/web.php`, `bootstrap/app.php`):**
    - Semua route terautentikasi wajib melewati `['auth', 'force_password_change']`.
    - `Owner|Admin Toko|Kasir`: POS (`/pos`, `/api/pos/products`, `/api/pos/stock-sync` dengan `throttle:30,1`), `/checkout`, dan `/transactions*`.
-   - `Owner|Admin Toko`: `/dashboard`, `/api/dashboard/chart-data`, `/products*` (termasuk `/products/labels*`), `/categories*`, `/units*`, `/customers*`, `/stock*`, `/stock-opname*`, `/owner-display`, `/reports/sales*`, dan `/settings*` (kecuali employees, activity-logs, backup).
+   - `Owner|Admin Toko`: `/dashboard`, `/api/dashboard/chart-data`, `/products*` (termasuk `/products/labels*`), `/categories*`, `/units*`, `/customers*`, `/suppliers*`, `/purchases*`, `/stock*`, `/stock-opname*`, `/owner-display`, `/reports/sales*`, dan `/settings*` (kecuali employees, activity-logs, backup).
    - `Owner` saja: `/settings/employees*`, `/settings/activity-logs`, `/settings/backup*`.
 4. **Rate Limiting & Error Pages:** `POST /login` memakai `throttle:5,1`; JSON API mengembalikan JSON untuk `api/*` atau `expectsJson()`; custom error views berada di `resources/views/errors/{403,404,419,429,500,layout}.blade.php`.
 

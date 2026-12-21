@@ -240,15 +240,6 @@
             border-color: rgba(16, 185, 129, 0.28) !important;
             color: #34D399 !important;
         }
-
-        body.theme-fnb-tave.tv-mode-dark .tv-status-pill-ok,
-        body.theme-fnb-tave.tv-mode-midnight .tv-status-pill-ok,
-        body.theme-fnb-tave.tv-mode-ocean .tv-status-pill-ok,
-        body.theme-fnb-tave.tv-layout-cinematic .tv-status-pill-ok {
-            background-color: rgba(14, 165, 233, 0.16) !important;
-            border-color: rgba(56, 189, 248, 0.3) !important;
-            color: #38BDF8 !important;
-        }
     </style>
 </head>
 <body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col transition-colors duration-300 relative {{ $isTave ? 'theme-fnb-tave' : '' }}"
@@ -543,8 +534,8 @@
                     </div>
                     <p class="text-3xl font-extrabold tv-text tabular-nums tracking-tight mt-3">{{ number_format($totalTransactions, 0, ',', '.') }}</p>
                     <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t tv-divider">
-                        <span class="text-[11px] font-medium tv-text-muted">Transaksi selesai</span>
-                        <span class="px-2 py-0.5 rounded-md tv-pill text-[10px] font-semibold tv-text-secondary tabular-nums">Hari ini</span>
+                        <span class="text-[11px] font-medium tv-text-muted truncate">Transaksi selesai</span>
+                        <span class="px-2 py-0.5 rounded-md tv-pill text-[10px] font-semibold tv-text-secondary tabular-nums whitespace-nowrap shrink-0">Hari ini</span>
                     </div>
                 </div>
 
@@ -558,8 +549,8 @@
                     </div>
                     <p class="text-3xl font-extrabold tv-text tabular-nums tracking-tight mt-3">{{ $formattedItemsSold }}</p>
                     <div class="flex items-center justify-between gap-2 mt-3 pt-3 border-t tv-divider">
-                        <span class="text-[11px] font-medium tv-text-muted">Total kuantitas keluar</span>
-                        <span class="px-2 py-0.5 rounded-md tv-pill text-[10px] font-semibold tv-text-secondary">Pcs / Porsi</span>
+                        <span class="text-[11px] font-medium tv-text-muted truncate">Total kuantitas keluar</span>
+                        <span class="px-2 py-0.5 rounded-md tv-pill text-[10px] font-semibold tv-text-secondary whitespace-nowrap shrink-0">Pcs / Dus</span>
                     </div>
                 </div>
 
@@ -577,13 +568,13 @@
                     </p>
                     <div class="flex items-center justify-between gap-1.5 mt-3 pt-3 border-t tv-divider">
                         @if($lowStockCount > 0)
-                            <span class="text-[11px] font-semibold text-red-500">Perlu restock</span>
-                            <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold tabular-nums tv-status-pill-danger bg-red-50 border-red-200 text-red-700">
+                            <span class="text-[11px] font-semibold text-red-500 truncate">Perlu restock</span>
+                            <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold tabular-nums whitespace-nowrap shrink-0 tv-status-pill-danger bg-red-50 border-red-200 text-red-700">
                                 {{ $habisProducts->count() }} Habis &middot; {{ $menipisProducts->count() }} Tipis
                             </span>
                         @else
-                            <span class="text-[11px] font-medium tv-text-muted">Kesehatan inventori</span>
-                            <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold tv-status-pill-ok bg-emerald-50 border-emerald-200 text-emerald-700">
+                            <span class="text-[11px] font-medium tv-text-muted truncate">Kesehatan inventori</span>
+                            <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold whitespace-nowrap shrink-0 tv-status-pill-ok bg-emerald-50 border-emerald-200 text-emerald-700">
                                 Semua Aman
                             </span>
                         @endif

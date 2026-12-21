@@ -57,7 +57,11 @@ class Product extends Model
 
         $normalized = ltrim($this->photo, '/');
         if (str_starts_with($normalized, 'images/')) {
-            return asset($normalized);
+            return file_exists(public_path($normalized)) ? asset($normalized) : null;
+        }
+
+        if (! \Illuminate\Support\Facades\Storage::disk('public')->exists($normalized)) {
+            return null;
         }
 
         return asset('storage/' . $normalized);

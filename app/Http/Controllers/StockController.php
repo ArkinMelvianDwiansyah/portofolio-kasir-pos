@@ -180,6 +180,7 @@ class StockController extends Controller
         $adjIds = $movements->where('reference_type', \App\Models\StockAdjustment::class)->pluck('reference_id')->filter();
         $txItemIds = $movements->where('reference_type', \App\Models\TransactionItem::class)->pluck('reference_id')->filter();
         $opnameItemIds = $movements->where('reference_type', \App\Models\StockOpnameItem::class)->pluck('reference_id')->filter();
+        $purchaseItemIds = $movements->where('reference_type', \App\Models\PurchaseItem::class)->pluck('reference_id')->filter();
 
         $adjustments = $adjIds->isNotEmpty()
             ? \App\Models\StockAdjustment::with('user:id,name')->whereIn('id', $adjIds)->get()->keyBy('id')
@@ -190,8 +191,11 @@ class StockController extends Controller
         $opnameItems = $opnameItemIds->isNotEmpty()
             ? \App\Models\StockOpnameItem::with(['opname.user:id,name'])->whereIn('id', $opnameItemIds)->get()->keyBy('id')
             : collect();
+        $purchaseItems = $purchaseItemIds->isNotEmpty()
+            ? \App\Models\PurchaseItem::with(['purchase.user:id,name', 'purchase.supplier:id,name'])->whereIn('id', $purchaseItemIds)->get()->keyBy('id')
+            : collect();
 
-        $history = $movements->map(function ($move) use ($product, $adjustments, $txItems, $opnameItems) {
+        $history = $movements->map(function ($move) use ($product, $adjustments, $txItems, $opnameItems, $purchaseItems) {
             $qty = (float) $move->qty;
             $formattedQty = $product
                 ? $product->formatQty($qty, false)
@@ -223,6 +227,14 @@ class StockController extends Controller
                 $op = $opItem?->opname;
                 $reason = $op ? "Stock Opname #{$op->opname_number}" : 'Stock Opname';
                 $userName = $op?->user?->name ?? 'Admin';
+            } elseif ($move->reference_type === \App\Models\PurchaseItem::class) {
+                $type = 'purchase';
+                $sourceLabel = 'Pembelian PO';
+                $poItem = $purchaseItems->get($move->reference_id);
+                $po = $poItem?->purchase;
+                $supplierSuffix = $po?->supplier?->name ? " ({$po->supplier->name})" : '';
+                $reason = $po ? "Pembelian PO #{$po->purchase_number}{$supplierSuffix}" : 'Pembelian PO';
+                $userName = $po?->user?->name ?? 'Admin';
             }
 
             return [

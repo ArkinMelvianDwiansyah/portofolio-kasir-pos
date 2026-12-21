@@ -67,6 +67,16 @@ Route::middleware(['auth', 'force_password_change'])->group(function () {
         Route::resource('categories', \App\Http\Controllers\CategoryController::class)->except(['create', 'show', 'edit']);
         Route::resource('units', \App\Http\Controllers\UnitController::class)->except(['create', 'show', 'edit']);
         Route::resource('customers', \App\Http\Controllers\CustomerController::class)->except(['create', 'edit']);
+        Route::resource('suppliers', \App\Http\Controllers\SupplierController::class)->except(['create', 'show', 'edit']);
+
+        // Pembelian / Purchase Order (PO)
+        Route::get('/purchases', [\App\Http\Controllers\PurchaseController::class, 'index'])->name('purchases.index');
+        Route::get('/purchases/create', [\App\Http\Controllers\PurchaseController::class, 'create'])->name('purchases.create');
+        Route::post('/purchases', [\App\Http\Controllers\PurchaseController::class, 'store'])->name('purchases.store');
+        Route::get('/purchases/{purchase}', [\App\Http\Controllers\PurchaseController::class, 'show'])->name('purchases.show');
+        Route::post('/purchases/{purchase}/receive', [\App\Http\Controllers\PurchaseController::class, 'receive'])->name('purchases.receive');
+        Route::post('/purchases/{purchase}/cancel', [\App\Http\Controllers\PurchaseController::class, 'cancel'])->name('purchases.cancel');
+        Route::delete('/purchases/{purchase}', [\App\Http\Controllers\PurchaseController::class, 'destroy'])->name('purchases.destroy');
         
         // Manajemen Stok
         Route::get('/stock', [\App\Http\Controllers\StockController::class, 'index'])->name('stock.index');

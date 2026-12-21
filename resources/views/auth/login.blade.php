@@ -136,7 +136,7 @@
 
                 <!-- Footer (Menempel di bawah) -->
                 <div class="mt-auto pt-6 text-xs font-medium text-slate-400">
-                    &copy; {{ date('Y') }} {{ config('app.name', 'NUSAINDAH POS') }}. &middot; v1.2.0
+                    &copy; {{ date('Y') }} {{ config('app.name', 'POS Grosir') }} &middot; v2.0.0
                 </div>
             </div>
         </div>

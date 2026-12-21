@@ -320,7 +320,7 @@
             <div class="sticky top-0 bg-white border-b border-slate-200 px-5 sm:px-6 py-4 flex items-start justify-between z-10 shrink-0">
                 <div>
                     <h2 class="text-base sm:text-lg font-semibold text-slate-900">Kartu Riwayat Stok</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5" x-text="historyProductName + ' &middot; Penyesuaian manual, penjualan POS &amp; opname (50 terakhir)'"></p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5" x-text="historyProductName + ' · Pembelian PO, penjualan POS, opname & penyesuaian (50 terakhir)'"></p>
                 </div>
                 <button @click="isHistoryModalOpen = false" class="text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg p-1.5 -mr-1.5 -mt-1 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -389,7 +389,10 @@
                                                 <svg x-show="item.change.startsWith('-')" class="w-3.5 h-3.5 text-red-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
                                                 
                                                 <span class="text-sm font-semibold text-slate-900" x-text="item.change.replace('-', '−')"></span>
-                                                <span x-show="item.source_label" class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-600" x-text="item.source_label"></span>
+                                                <span x-show="item.source_label"
+                                                      class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded"
+                                                      :class="item.type === 'purchase' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : (item.type === 'sale' ? 'bg-blue-50 text-blue-700 border border-blue-200' : (item.type === 'opname' ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-slate-100 text-slate-600'))"
+                                                      x-text="item.source_label"></span>
                                             </div>
                                             <p class="text-sm text-slate-500 mt-0.5" x-text="item.reason || 'Penyesuaian Manual'"></p>
                                             <div class="flex items-center gap-2 mt-1.5">

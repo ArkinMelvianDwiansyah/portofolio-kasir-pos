@@ -161,7 +161,7 @@
             <div class="p-6 flex-1 flex flex-col justify-between">
                 <div>
                     <label class="block text-sm font-medium text-slate-700 mb-1.5">Pesan Penutup Nota</label>
-                    <textarea name="receipt_footer" rows="5" class="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm resize-none" placeholder="Misal: Terima kasih atas kunjungan Anda, selamat menikmati hidangan!">{{ old('receipt_footer', $store->receipt_footer) }}</textarea>
+                    <textarea name="receipt_footer" rows="5" class="block w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-[#F8FAFC] text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 sm:text-sm resize-none" placeholder="Misal: Terima kasih telah berbelanja! Barang yang sudah dibeli tidak dapat ditukar/dikembalikan.">{{ old('receipt_footer', $store->receipt_footer) }}</textarea>
                     <p class="mt-2 text-xs text-slate-500 leading-relaxed">Teks ini muncul di bagian bawah struk cetak. Kosongkan untuk menggunakan pesan bawaan sistem.</p>
                 </div>
             </div>

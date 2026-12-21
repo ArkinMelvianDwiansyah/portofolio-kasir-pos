@@ -2,6 +2,21 @@
 
 Semua perubahan penting pada proyek **POS Retail** (`portofolio-kasir-pos`) didokumentasikan di file ini.
 
+## [2.1.0] - 2026-12-21
+
+### Ditambahkan
+- **Modul Supplier & Purchase Order (PO) Kulakan Grosir:**
+  - Migrasi tambahan `2026_12_21_000001_add_unit_columns_to_purchase_items_table` (`qty` desimal, `purchase_unit`, `base_qty`, serta flag `update_product_buy_price` pada `purchases`).
+  - Model `Supplier`, `Purchase`, `PurchaseItem`, layanan atomik `PurchaseService` (`createPurchase`, `receivePurchase` dengan `lockForUpdate` + urutan kunci `product_id`, `cancelPurchase`), `SupplierController`, dan `PurchaseController` dengan RBAC `Owner|Admin Toko` serta isolasi `store_id`.
+  - 4 halaman Blade Classic Emerald Bento (`suppliers/index`, `purchases/index`, `purchases/create` interaktif multi-satuan, `purchases/show` printable) beserta tautan sidebar **Pembelian (PO)** dan **Supplier**.
+  - Integrasi mutasi stok PO (`PurchaseItem::class`) ke Kartu Riwayat Stok (`/stock/{stock}/history`) dengan lencana **Pembelian PO**.
+- **Seeder & Command Demo Retail/Grosir:** `RetailGrosirDemoSeeder` dan `php artisan pos:demo-retail {--clean}` untuk mengisi 12 produk multi-satuan grosir, 3 supplier, dan 2 PO contoh sekaligus membersihkan sisa data F&B secara aman.
+- **Pengujian Regresi:** `SupplierAndPurchaseOrderTest` (RBAC, proteksi hapus supplier, konversi grosir + auto-HPP + idempotensi penerimaan PO, isolasi toko, guard foto hilang, dan command `pos:demo-retail --clean`).
+
+### Diperbaiki (Hasil Audit Live `pos.jalaninweb.com`)
+- `Product::getPhotoUrlAttribute()` kini memverifikasi keberadaan file di `public/` maupun `Storage::disk('public')` agar foto yang sudah dihapus tidak menghasilkan HTTP 404.
+- Perbaikan `<title>` dinamis pada `layouts/app.blade.php`, teks footer login (`v2.0.0`), placeholder pencarian kasir POS, placeholder footer struk retail, label shift anti-wrap pada `dashboard-bento-grid`, serta TV Monitor (`Pcs / Dus`, hari Bahasa Indonesia `Sen–Min`, badge satu baris, dan pembersihan CSS F&B lama).
+
 ## [2.0.0] - 2026-12-21
 
 ### Diubah
