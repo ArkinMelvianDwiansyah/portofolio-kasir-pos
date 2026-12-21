@@ -1,10 +1,9 @@
 @php
-    $activeTheme = \App\Support\ThemeManager::resolve(request());
-    $isTave = $activeTheme === 'fnb-tave';
+    $isTave = false;
 
     $storeName = isset($globalStore) && $globalStore->name ? $globalStore->name : config('app.name', 'NUSAINDAH');
     $storeMonogram = strtoupper(substr($storeName, 0, 1));
-    $editionLabel = $isTave ? 'F&B POS Edition' : 'Retail POS Edition';
+    $editionLabel = 'Retail POS Edition';
 
     $itemsSoldFloat = (float) ($itemsSold ?? 0);
     $formattedItemsSold = fmod($itemsSoldFloat, 1.0) == 0.0

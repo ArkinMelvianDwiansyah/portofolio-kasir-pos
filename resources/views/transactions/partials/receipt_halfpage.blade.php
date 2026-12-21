@@ -10,7 +10,6 @@ foreach($transaction->items as $idx => $it) {
         'idx' => $idx + 1,
         'kode' => $it->product->sku ?? '',
         'nama' => $it->product->name ?? 'Produk Terhapus',
-        'notes' => $it->notes ?? null,
         'qty' => rtrim(rtrim(number_format($it->qty, 3, '.', ''), '0'), '.') . ' ' . ($it->product->unit->name ?? 'PCS'),
         'harga' => $it->sell_price_snapshot,
         'disc' => 0, // No item disc currently in DB
@@ -157,13 +156,7 @@ $carry = 0;
           </div>
           <div class="party-col" style="text-align:right">
             <div class="party-label">LAPORAN UNTUK</div>
-            <div class="party-name">{{ $transaction->customer ? $transaction->customer->name : ($transaction->guest_name ?: 'Umum') }}</div>
-            @if($transaction->customer && $transaction->guest_name)
-                <div class="party-line"><b>Tamu:</b> {{ $transaction->guest_name }}</div>
-            @endif
-            @if($transaction->order_type_label)
-                <div class="party-line"><b>Tipe:</b> {{ $transaction->order_type_label }}@if($transaction->table_number) (Meja {{ $transaction->table_number }})@endif</div>
-            @endif
+            <div class="party-name">{{ $transaction->customer ? $transaction->customer->name : 'Umum' }}</div>
             @if($transaction->customer && $transaction->customer->address)
                 <div class="party-line">{{ $transaction->customer->address }}</div>
             @endif
@@ -214,12 +207,7 @@ $carry = 0;
               <tr>
                 <td class="c-no">{{ $r['idx'] }}</td>
                 <td class="c-kode">{{ $r['kode'] }}</td>
-                <td class="c-nama">
-                    {{ $r['nama'] }}
-                    @if(!empty($r['notes']))
-                        <div style="font-size: 7.5pt; color: #444; font-style: italic;">* {{ $r['notes'] }}</div>
-                    @endif
-                </td>
+                <td class="c-nama">{{ $r['nama'] }}</td>
                 <td class="c-jml">{{ $r['qty'] }}</td>
                 <td class="c-harga">{{ number_format($r['harga'], 0, ',', '.') }}</td>
                 <td class="c-disc">{{ number_format($r['disc'], 0, ',', '.') }}</td>

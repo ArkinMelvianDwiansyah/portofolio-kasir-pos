@@ -126,9 +126,4 @@ class Product extends Model
 
         return trim("{$stock} {$unitName}");
     }
-
-    public function unitConversions(): HasMany
-    {
-        return $this->hasMany(UnitConversion::class);
-    }
 }

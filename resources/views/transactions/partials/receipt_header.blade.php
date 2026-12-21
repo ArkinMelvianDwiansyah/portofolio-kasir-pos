@@ -16,19 +16,6 @@
         <span>{{ $transaction->created_at->format('d/m/y H:i') }}</span>
     </div>
     <div class="meta-row" style="margin-top: 2px;">
-        <span>Pelanggan: {{ $transaction->customer ? $transaction->customer->name . ($transaction->customer->phone ? ' (' . $transaction->customer->phone . ')' : '') : ($transaction->guest_name ?: 'Umum') }}</span>
+        <span>Pelanggan: {{ $transaction->customer ? $transaction->customer->name . ($transaction->customer->phone ? ' (' . $transaction->customer->phone . ')' : '') : 'Umum' }}</span>
     </div>
-    @if($transaction->customer && $transaction->guest_name)
-    <div class="meta-row" style="margin-top: 1px;">
-        <span>Tamu: {{ $transaction->guest_name }}</span>
-    </div>
-    @endif
-    @if($transaction->order_type_label)
-    <div class="meta-row" style="margin-top: 1px;">
-        <span>Tipe: {{ $transaction->order_type_label }}</span>
-        @if($transaction->table_number)
-        <span>Meja: {{ $transaction->table_number }}</span>
-        @endif
-    </div>
-    @endif
     <div class="divider"></div>

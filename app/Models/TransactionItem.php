@@ -16,7 +16,6 @@ class TransactionItem extends Model
         'buy_price_snapshot',
         'sell_price_snapshot',
         'subtotal',
-        'notes',
     ];
 
     public function transaction(): BelongsTo

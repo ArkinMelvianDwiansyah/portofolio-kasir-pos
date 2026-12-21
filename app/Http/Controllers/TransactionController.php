@@ -162,25 +162,12 @@ class TransactionController extends Controller
         if ($transaction->customer) {
             $lines[] = $padStr("Plg: " . $transaction->customer->name, $width);
         }
-        if ($transaction->guest_name) {
-            $lines[] = $padStr("Tamu: " . $transaction->guest_name, $width);
-        }
-        if ($transaction->order_type_label) {
-            $orderMeta = "Tipe: " . $transaction->order_type_label;
-            if ($transaction->table_number) {
-                $orderMeta .= " (Meja " . $transaction->table_number . ")";
-            }
-            $lines[] = $padStr($orderMeta, $width);
-        }
         $lines[] = str_repeat("-", $width);
 
         // Items
         foreach ($transaction->items as $item) {
             $name = $item->product_name ?? ($item->product->name ?? 'Item');
             $lines[] = $padStr($name, $width);
-            if ($item->notes) {
-                $lines[] = $padStr("  * " . $item->notes, $width);
-            }
             
             $unitName = $item->sale_unit === 'alt' && $item->product && $item->product->altUnit ? $item->product->altUnit->abbreviation : ($item->product && $item->product->unit ? $item->product->unit->abbreviation : 'Pcs');
             $qtyPrice = $item->formatted_qty . " " . $unitName . " x " . number_format($item->sell_price_snapshot, 0, ',', '.');
@@ -264,9 +251,6 @@ class TransactionController extends Controller
                 'nullable',
                 Rule::exists('customers', 'id')->where('is_active', true)->whereNull('deleted_at'),
             ],
-            'order_type' => 'nullable|string|in:dine_in,takeaway',
-            'table_number' => 'nullable|string|max:30',
-            'guest_name' => 'nullable|string|max:100',
             'payment_method' => 'required|string|in:cash,qris,transfer',
             'amount_paid' => 'required_if:payment_method,cash|nullable|numeric|min:0',
             'store_bank_account_id' => [
@@ -281,7 +265,6 @@ class TransactionController extends Controller
             ],
             'items.*.qty' => 'required|numeric|min:0.01',
             'items.*.sale_unit' => 'nullable|string|in:base,alt',
-            'items.*.notes' => 'nullable|string|max:255',
             'items.*.buy_price' => 'nullable|numeric|min:0',
             'items.*.sell_price' => 'nullable|numeric|min:0',
             'discount' => 'nullable|numeric|min:0',

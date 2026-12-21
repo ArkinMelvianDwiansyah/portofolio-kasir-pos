@@ -3,19 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
-use App\Services\ProductImportService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    protected ProductImportService $importService;
-
-    public function __construct(ProductImportService $importService)
-    {
-        $this->importService = $importService;
-    }
-
     public function index(Request $request)
     {
         $query = Product::with(['category', 'unit', 'altUnit', 'productStocks']);
@@ -166,17 +158,5 @@ class ProductController extends Controller
         if ($path && Storage::disk('public')->exists($path)) {
             Storage::disk('public')->delete($path);
         }
-    }
-
-    public function import(Request $request)
-    {
-        $request->validate([
-            'file' => 'required|file|mimes:csv,xlsx,xls',
-        ]);
-
-        return response()->json([
-            'success' => false,
-            'message' => 'Fitur Impor Produk belum sepenuhnya diimplementasikan (Masih dalam tahap pengembangan / Stub).'
-        ], 501);
     }
 }

@@ -2,7 +2,6 @@ export function registerPosSystem(Alpine) {
     Alpine.data('posSystem', (inlineConfig = null) => {
         const config = { ...(window.__POS_CONFIG__ || {}), ...(inlineConfig || {}) };
         const routes = config.routes || {};
-        const defaultOrderType = config.defaultOrderType ?? '';
 
         return {
             allProducts: Array.isArray(config.allProducts) ? config.allProducts : [],
@@ -26,14 +25,6 @@ export function registerPosSystem(Alpine) {
             cashReceived: 0,
             customerId: '',
             selectedBankAccountId: config.primaryBankAccountId ?? null,
-
-            // F&B Light Fields
-            orderType: defaultOrderType,
-            tableNumber: '',
-            guestName: '',
-            editingNoteIndex: null,
-            noteDraft: '',
-            quickNoteTags: ['Less Ice', 'Less Sugar', 'Normal', 'Hangat', 'Pedas', 'Pisah Kuah'],
 
             showDiscount: false,
             discountType: 'nominal',
@@ -136,9 +127,6 @@ export function registerPosSystem(Alpine) {
                 this.$watch('paymentMethod', () => { this.pendingIdempotencyKey = null; });
                 this.$watch('customerId', () => { this.pendingIdempotencyKey = null; });
                 this.$watch('selectedBankAccountId', () => { this.pendingIdempotencyKey = null; });
-                this.$watch('orderType', () => { this.pendingIdempotencyKey = null; });
-                this.$watch('tableNumber', () => { this.pendingIdempotencyKey = null; });
-                this.$watch('guestName', () => { this.pendingIdempotencyKey = null; });
 
                 document.addEventListener('visibilitychange', () => {
                     if (document.hidden) {
@@ -222,51 +210,6 @@ export function registerPosSystem(Alpine) {
                 return Math.max(1, Math.ceil(this.filteredProducts.length / size));
             },
 
-            setOrderType(type) {
-                this.orderType = type;
-                if (type === 'takeaway') {
-                    this.tableNumber = '';
-                }
-            },
-
-            openNoteEditor(index) {
-                if (this.editingNoteIndex === index) {
-                    this.editingNoteIndex = null;
-                    this.noteDraft = '';
-                    return;
-                }
-                this.editingNoteIndex = index;
-                this.noteDraft = this.cart[index]?.notes || '';
-            },
-
-            updateCartItemNote(index, value) {
-                if (!this.cart[index]) return;
-                this.noteDraft = value;
-                this.cart[index].notes = value;
-            },
-
-            toggleQuickNote(index, tag) {
-                if (!this.cart[index]) return;
-                const current = (this.cart[index].notes || '')
-                    .split(',')
-                    .map((s) => s.trim())
-                    .filter(Boolean);
-                const existsIdx = current.findIndex((t) => t.toLowerCase() === tag.toLowerCase());
-                if (existsIdx > -1) {
-                    current.splice(existsIdx, 1);
-                } else {
-                    current.push(tag);
-                }
-                const next = current.join(', ');
-                this.noteDraft = next;
-                this.cart[index].notes = next;
-            },
-
-            hasQuickNote(index, tag) {
-                const raw = this.cart[index]?.notes || '';
-                return raw.split(',').some((s) => s.trim().toLowerCase() === tag.toLowerCase());
-            },
-
             addToCart(product, saleUnit = 'base') {
                 const requiredStock = Number(saleUnit === 'alt' ? product.conversion_rate : 1);
                 const reservedBaseQty = this.getProductReservedBaseQty(product.id);
@@ -301,19 +244,12 @@ export function registerPosSystem(Alpine) {
                         sale_unit: saleUnit,
                         base_qty_multiplier: saleUnit === 'alt' ? product.conversion_rate : 1,
                         quantity: 1,
-                        notes: '',
                     });
                 }
             },
 
             removeFromCart(index) {
                 this.cart.splice(index, 1);
-                if (this.editingNoteIndex === index) {
-                    this.editingNoteIndex = null;
-                    this.noteDraft = '';
-                } else if (this.editingNoteIndex !== null && this.editingNoteIndex > index) {
-                    this.editingNoteIndex--;
-                }
                 if (this.cart.length === 0) {
                     this.cashReceived = 0;
                     this.cashReceivedFormatted = '';
@@ -375,8 +311,6 @@ export function registerPosSystem(Alpine) {
 
             resetOrderState() {
                 this.cart = [];
-                this.editingNoteIndex = null;
-                this.noteDraft = '';
                 this.paymentMethod = 'cash';
                 this.cashReceived = 0;
                 this.cashReceivedFormatted = '';
@@ -594,9 +528,6 @@ export function registerPosSystem(Alpine) {
                     payment_method: this.paymentMethod,
                     amount_paid: this.paymentMethod === 'cash' ? this.cashReceived : this.total,
                     customer_id: this.customerId ? this.customerId : null,
-                    order_type: this.orderType ? this.orderType : null,
-                    table_number: this.orderType === 'dine_in' && this.tableNumber.trim() !== '' ? this.tableNumber.trim() : null,
-                    guest_name: this.guestName.trim() !== '' ? this.guestName.trim() : null,
                     store_bank_account_id: this.paymentMethod === 'transfer' ? this.selectedBankAccountId : null,
                     discount: this.calculatedDiscount,
                     shipping_cost: parseFloat(this.shippingInput) || 0,
@@ -604,7 +535,6 @@ export function registerPosSystem(Alpine) {
                         product_id: item.id,
                         qty: item.quantity,
                         sale_unit: item.sale_unit,
-                        notes: item.notes && item.notes.trim() !== '' ? item.notes.trim() : null,
                     })),
                 };
 
@@ -626,9 +556,6 @@ export function registerPosSystem(Alpine) {
                         const serverTotal = Number(result.data.grand_total ?? this.total);
                         const serverPaid = Number(result.data.amount_paid ?? (this.paymentMethod === 'cash' ? this.cashReceived : serverTotal));
                         const serverChange = Number(result.data.change_amount ?? Math.max(0, serverPaid - serverTotal));
-                        const orderLabel = result.data.order_type === 'dine_in'
-                            ? ('Dine-In' + (result.data.table_number ? ` · Meja ${result.data.table_number}` : ''))
-                            : (result.data.order_type === 'takeaway' ? 'Takeaway' : '');
 
                         if (this.autoPrint) {
                             this.printReceipt(result.data.id);
@@ -645,18 +572,6 @@ export function registerPosSystem(Alpine) {
                                         <span class="text-sm font-medium text-slate-500">No. Transaksi</span>
                                         <span class="text-sm font-bold text-slate-700">${result.data.receipt_number}</span>
                                     </div>
-                                    ${orderLabel ? `
-                                    <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                                        <span class="text-sm font-medium text-slate-500">Tipe Order</span>
-                                        <span class="text-sm font-bold text-slate-700">${orderLabel}</span>
-                                    </div>
-                                    ` : ''}
-                                    ${result.data.guest_name ? `
-                                    <div class="flex justify-between items-center pb-2 border-b border-slate-200">
-                                        <span class="text-sm font-medium text-slate-500">Nama Tamu</span>
-                                        <span class="text-sm font-bold text-slate-700">${result.data.guest_name}</span>
-                                    </div>
-                                    ` : ''}
                                     <div class="flex justify-between items-center pb-2 border-b border-slate-200">
                                         <span class="text-sm font-medium text-slate-500">Total Tagihan</span>
                                         <span class="text-sm font-bold text-slate-700">${this.formatRupiah(serverTotal)}</span>
@@ -720,9 +635,6 @@ export function registerPosSystem(Alpine) {
                         this.activePane = 'cart';
                         this.searchQuery = '';
                         this.customerId = '';
-                        this.orderType = defaultOrderType;
-                        this.tableNumber = '';
-                        this.guestName = '';
                         this.mobileCartOpen = false;
                         this.refreshProducts(true);
                     } else {
